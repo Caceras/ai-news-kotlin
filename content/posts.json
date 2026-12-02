@@ -2068,8 +2068,32 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-01T06:43:23Z",
+      "checkedAt": "2026-12-02T06:43:03Z",
       "entries": [
+        {
+          "name": "GLM 5.4",
+          "maker": "Z.ai",
+          "listedAt": "2026-12-02",
+          "note": "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning…",
+          "url": "https://openrouter.ai/z-ai/glm-5.4",
+          "stealth": false
+        },
+        {
+          "name": "Amazon Ergo",
+          "maker": "amazon",
+          "listedAt": "2026-12-01",
+          "note": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work.",
+          "url": "https://openrouter.ai/amazon/ergo-1.0",
+          "stealth": false
+        },
+        {
+          "name": "Toolcall (free)",
+          "maker": "ScaleDown",
+          "listedAt": "2026-12-01",
+          "note": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown.",
+          "url": "https://openrouter.ai/scaledown/toolcall",
+          "stealth": false
+        },
         {
           "name": "Gemini Hydrogen Latest",
           "maker": "Google",
@@ -2108,30 +2132,6 @@
           "listedAt": "2026-11-30",
           "note": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total…",
           "url": "https://openrouter.ai/stepfun/step-5",
-          "stealth": false
-        },
-        {
-          "name": "LingSante 3.1 Air VL",
-          "maker": "inclusionAI",
-          "listedAt": "2026-11-26",
-          "note": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE.",
-          "url": "https://openrouter.ai/inclusionai/lingsante-3.1-air-vl",
-          "stealth": false
-        },
-        {
-          "name": "Ling 3.2 Air",
-          "maker": "inclusionAI",
-          "listedAt": "2026-11-25",
-          "note": "Ling-3.2-air is an open-weight, native multimodal model from inclusionAI designed to combine computational efficiency with strong reasoning,…",
-          "url": "https://openrouter.ai/inclusionai/ling-3.2-air",
-          "stealth": false
-        },
-        {
-          "name": "Solar Mini 4.5 (Preview)",
-          "maker": "Upstage",
-          "listedAt": "2026-11-24",
-          "note": "Solar Mini 4.5 is Upstage's compact language model, built on a proprietary mixture-of-experts architecture with 35B total and 3B active parameters…",
-          "url": "https://openrouter.ai/upstage/solar-mini-4-5",
           "stealth": false
         }
       ]
