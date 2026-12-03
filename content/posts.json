@@ -2068,8 +2068,24 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-02T06:43:03Z",
+      "checkedAt": "2026-12-03T06:44:12Z",
       "entries": [
+        {
+          "name": "Flint Latest (free)",
+          "maker": "Recursive",
+          "listedAt": "2026-12-02",
+          "note": "This model always redirects to the latest model in the Flint family.",
+          "url": "https://openrouter.ai/~recursive/flint-latest",
+          "stealth": false
+        },
+        {
+          "name": "Flint 1.1 (free)",
+          "maker": "Recursive",
+          "listedAt": "2026-12-02",
+          "note": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents.",
+          "url": "https://openrouter.ai/recursive/flint-v1.1",
+          "stealth": false
+        },
         {
           "name": "GLM 5.4",
           "maker": "Z.ai",
@@ -2116,22 +2132,6 @@
           "listedAt": "2026-11-30",
           "note": "This model always redirects to the latest model in the Gemini Neon family.",
           "url": "https://openrouter.ai/~google/gemini-neon-latest",
-          "stealth": false
-        },
-        {
-          "name": "Kimi Pro Latest",
-          "maker": "MoonshotAI",
-          "listedAt": "2026-11-30",
-          "note": "This model always redirects to the latest model in the Kimi Pro family.",
-          "url": "https://openrouter.ai/~moonshotai/kimi-pro-latest",
-          "stealth": false
-        },
-        {
-          "name": "Step 5",
-          "maker": "StepFun",
-          "listedAt": "2026-11-30",
-          "note": "Step 5 is StepFun’s latest flagship model for agentic work, built on a sparse Mixture-of-Experts (MoE) architecture with 27B active and 600B total…",
-          "url": "https://openrouter.ai/stepfun/step-5",
           "stealth": false
         }
       ]
