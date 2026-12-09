@@ -2068,15 +2068,23 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-05T06:29:51Z",
+      "checkedAt": "2026-12-09T06:38:36Z",
       "entries": [
         {
-          "name": "Tinsel Alpha",
-          "maker": "Unannounced",
-          "listedAt": "2026-12-04",
-          "note": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks.",
-          "url": "https://openrouter.ai/stealth/tinsel-alpha",
-          "stealth": true
+          "name": "Nano Banana 3",
+          "maker": "Google",
+          "listedAt": "2026-12-08",
+          "note": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1.",
+          "url": "https://openrouter.ai/google/gemini-nano-banana-3",
+          "stealth": false
+        },
+        {
+          "name": "Muse Ember 1.1 (free)",
+          "maker": "Meta",
+          "listedAt": "2026-12-08",
+          "note": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to Muse Ember.",
+          "url": "https://openrouter.ai/meta/muse-ember-1.1",
+          "stealth": false
         },
         {
           "name": "Qwen4 35B A3B",
@@ -2124,14 +2132,6 @@
           "listedAt": "2026-12-01",
           "note": "Amazon Ergo is an open-weight agentic reasoning model built for enterprise agent and software development work.",
           "url": "https://openrouter.ai/amazon/ergo-1.0",
-          "stealth": false
-        },
-        {
-          "name": "Toolcall (free)",
-          "maker": "ScaleDown",
-          "listedAt": "2026-12-01",
-          "note": "Toolcall is a Constrained Decoding Model (CDM) from ScaleDown.",
-          "url": "https://openrouter.ai/scaledown/toolcall",
           "stealth": false
         }
       ]
