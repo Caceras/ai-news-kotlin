@@ -2068,8 +2068,16 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-12T06:35:14Z",
+      "checkedAt": "2026-12-15T06:38:37Z",
       "entries": [
+        {
+          "name": "DeepSeek V4.1 Flash 1214",
+          "maker": "DeepSeek",
+          "listedAt": "2026-12-14",
+          "note": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use.",
+          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+          "stealth": false
+        },
         {
           "name": "GPT-6.3 Astra",
           "maker": "OpenAI",
@@ -2124,14 +2132,6 @@
           "listedAt": "2026-12-02",
           "note": "Flint 1.1 is an open-weight mixture-of-experts model from Recursive, with about 2.5B active parameters out of 39.8B total, built for coding agents.",
           "url": "https://openrouter.ai/recursive/flint-v1.1",
-          "stealth": false
-        },
-        {
-          "name": "GLM 5.4",
-          "maker": "Z.ai",
-          "listedAt": "2026-12-02",
-          "note": "GLM-5.4 is Z.ai's first flagship model with native vision capabilities, featuring Z.ai's first Loop Transformer architecture with enhanced reasoning…",
-          "url": "https://openrouter.ai/z-ai/glm-5.4",
           "stealth": false
         }
       ]
