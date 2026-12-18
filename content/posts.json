@@ -2068,8 +2068,24 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-17T06:29:22Z",
+      "checkedAt": "2026-12-18T06:28:53Z",
       "entries": [
+        {
+          "name": "Mistral 5 Flash",
+          "maker": "Mistral",
+          "listedAt": "2026-12-17",
+          "note": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic…",
+          "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+          "stealth": false
+        },
+        {
+          "name": "Mistral 5 Nano",
+          "maker": "Mistral",
+          "listedAt": "2026-12-17",
+          "note": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic…",
+          "url": "https://openrouter.ai/mistralai/mistral-5-nano",
+          "stealth": false
+        },
         {
           "name": "Lyria 4",
           "maker": "Google",
@@ -2116,22 +2132,6 @@
           "listedAt": "2026-12-08",
           "note": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1.",
           "url": "https://openrouter.ai/google/gemini-nano-banana-3",
-          "stealth": false
-        },
-        {
-          "name": "Muse Ember 1.1",
-          "maker": "Meta",
-          "listedAt": "2026-12-08",
-          "note": "Muse Ember 1.1 is a lightweight execution model from Meta and the successor to Muse Ember.",
-          "url": "https://openrouter.ai/meta/muse-ember-1.1",
-          "stealth": false
-        },
-        {
-          "name": "Qwen4 35B A3B",
-          "maker": "Qwen",
-          "listedAt": "2026-12-04",
-          "note": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max.",
-          "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
           "stealth": false
         }
       ]
