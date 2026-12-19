@@ -2068,8 +2068,32 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-18T06:28:53Z",
+      "checkedAt": "2026-12-19T06:26:55Z",
       "entries": [
+        {
+          "name": "INTELLECT-4",
+          "maker": "Prime Intellect",
+          "listedAt": "2026-12-19",
+          "note": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for…",
+          "url": "https://openrouter.ai/prime-intellect/intellect-4",
+          "stealth": false
+        },
+        {
+          "name": "Gemini Helium Latest",
+          "maker": "Google",
+          "listedAt": "2026-12-18",
+          "note": "This model always redirects to the latest model in the Gemini Helium family.",
+          "url": "https://openrouter.ai/~google/gemini-helium-latest",
+          "stealth": false
+        },
+        {
+          "name": "Gemini Helium",
+          "maker": "Google",
+          "listedAt": "2026-12-18",
+          "note": "Gemini Helium is Google’s successor to Gemini Hydrogen.",
+          "url": "https://openrouter.ai/google/gemini-helium",
+          "stealth": false
+        },
         {
           "name": "Mistral 5 Flash",
           "maker": "Mistral",
@@ -2087,6 +2111,14 @@
           "stealth": false
         },
         {
+          "name": "Nex-IC",
+          "maker": "Nex AGI",
+          "listedAt": "2026-12-17",
+          "note": "Nex-IC is a multimodal agentic model from Nex-AGI, built on DeepSeek-V4.1-Flash-1017 for the semiconductor industry.",
+          "url": "https://openrouter.ai/nex-agi/nex-ic",
+          "stealth": false
+        },
+        {
           "name": "Lyria 4",
           "maker": "Google",
           "listedAt": "2026-12-15",
@@ -2100,38 +2132,6 @@
           "listedAt": "2026-12-15",
           "note": "Juice 1 is a design model from MagicPath.",
           "url": "https://openrouter.ai/juice/juice-1",
-          "stealth": false
-        },
-        {
-          "name": "Toolcall Fast (free)",
-          "maker": "ScaleDown",
-          "listedAt": "2026-12-15",
-          "note": "Toolcall-Fast is the same Constrained Decoding Model (CDM) as ScaleDown Toolcall, with input capped at 100k tokens so it responds with lower latency.",
-          "url": "https://openrouter.ai/scaledown/toolcall-fast",
-          "stealth": false
-        },
-        {
-          "name": "DeepSeek V4.1 Flash 1214",
-          "maker": "DeepSeek",
-          "listedAt": "2026-12-14",
-          "note": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use.",
-          "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-          "stealth": false
-        },
-        {
-          "name": "GPT-6.3 Astra",
-          "maker": "OpenAI",
-          "listedAt": "2026-12-11",
-          "note": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work.",
-          "url": "https://openrouter.ai/openai/gpt-6.3-astra",
-          "stealth": false
-        },
-        {
-          "name": "Nano Banana 3",
-          "maker": "Google",
-          "listedAt": "2026-12-08",
-          "note": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1.",
-          "url": "https://openrouter.ai/google/gemini-nano-banana-3",
           "stealth": false
         }
       ]
