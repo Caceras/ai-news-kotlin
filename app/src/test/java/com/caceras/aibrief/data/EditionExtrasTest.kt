@@ -67,4 +67,14 @@ class EditionExtrasTest {
         assertNull(parse("""{"id": "x", "title": "T", "part": 4, "of": 3}"""))
         assertNull(parse("""{"id": "Bad Id", "title": "T", "part": 1, "of": 3}"""))
     }
+
+    @Test
+    fun olderCacheCannotReplaceNewerRankingsOrDropDirectory() {
+        val raw = java.io.File("../content/posts.json").readText()
+        val fresh = EditionExtras.parse(raw)
+        val old = EditionExtras(rankings = fresh.rankings!!.copy(checkedAt = java.time.Instant.EPOCH))
+        assertEquals(fresh.rankings, old.withNewerDataFrom(fresh).rankings)
+        assertEquals(fresh.directory, old.withNewerDataFrom(fresh).directory)
+        assertEquals(fresh.rankings, fresh.withNewerDataFrom(old).rankings)
+    }
 }

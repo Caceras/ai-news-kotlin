@@ -261,7 +261,8 @@ fun LeadStory(article: NewsArticle, onClick: () -> Unit) {
 @Composable
 fun RowCard(article: NewsArticle, onClick: () -> Unit) {
     val c = Brief.colors
-    Column(Modifier.fillMaxWidth().story(onClick).padding(horizontal = Space.l)) {
+    // Cover the swipe-to-remove layer until the reader actually swipes.
+    Column(Modifier.fillMaxWidth().background(c.card).story(onClick).padding(horizontal = Space.l)) {
         Row(Modifier.fillMaxWidth().padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Headline(article, Brief.type.rowTitle, maxLines = Int.MAX_VALUE)
