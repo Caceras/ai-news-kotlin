@@ -45,10 +45,19 @@ class Desk(unittest.TestCase):
             with self.assertRaises(ValueError):
                 named_actions(text, 'A journalist tested an agent on a phone.')
 
-    @patch('write.complete',return_value={'attribution_correct':True,'test_conditions_preserved':False})
-    def test_missing_review_setup(self, model):
-        with self.assertRaises(ValueError):
-            confirm('Phone mirrored on a Mac',{'headline':'A standalone phone app'})
+    @patch('write.complete')
+    def test_require_supported_draft(self, model):
+        source='{"report":"The lab released a model"}'
+        draft={'headline':'Lab releases model'}
+        for result in (None, {}, {'publish':False,'error':''}, {'publish':True},
+                       {'publish':'true','error':''}, {'publish':True,'error':'wrong person'}):
+            model.return_value=result
+            with self.assertRaises(ValueError):
+                confirm(source,draft)
+        model.return_value={'publish':True,'error':''}
+        confirm(source,draft)
+        with self.assertRaisesRegex(ValueError,'missing test setup'):
+            confirm('{"report":"Phone mirrored on a Mac"}',{'headline':'A standalone phone app'})
 
     def test_duplicates(self):
         self.assertTrue(similar('OpenAI releases new ChatGPT desktop app','New ChatGPT desktop app launches at OpenAI'))
