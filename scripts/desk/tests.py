@@ -4,7 +4,9 @@ from sources import classify, safe
 from voice import script, digest, needed, ROOT
 from write import check, named_actions, confirm
 from unittest.mock import patch
-from edition import similar
+from datetime import datetime, timezone, timedelta
+from edition import similar, select_reports
+from delivery import changed_posts, verify_public
 
 
 class Desk(unittest.TestCase):
@@ -66,6 +68,43 @@ class Desk(unittest.TestCase):
                       'There is no way to remove the tag.', 'Users cannot opt out.'):
             with self.assertRaisesRegex(ValueError, 'user control'):
                 named_actions(claim,evidence)
+
+    def test_late_reports_keep_original_dates_after_fresh_ones(self):
+        now=datetime(2026,12,21,0,23,tzinfo=timezone.utc)
+        last=(now-timedelta(hours=3)).isoformat()
+        def report(name,hours,kind='NEWS'):
+            return dict(id=name,title=name,url='https://example.com/'+name,source='Example',
+                        kind=kind,date=(now-timedelta(hours=hours)).isoformat())
+        new=report('fresh',2)
+        delayed=report('delayed',16)
+        issued=report('already',12)
+        items=[delayed,report('future',-1),report('expired',37),report('speculation',9,'RUMOUR'),
+               new,issued,dict(issued,id='another',url=issued['url']+'/'),dict(delayed)]
+        old=[dict(id='some-id',title='Prior report',blocks=[dict(type='link',url=issued['url'])])]
+        self.assertEqual([(new,False)],select_reports(items,old,now,last,False))
+        self.assertEqual([(new,False),(delayed,True)],select_reports(items,old,now,last,True))
+        self.assertEqual((now-timedelta(hours=16)).isoformat(),delayed['date'])
+
+    def test_changed_reports_ignore_reordering_and_owner_posts(self):
+        original={'id':'desk-one'}
+        updated=dict(original,title='Edited')
+        second={'id':'desk-two'}
+        before={'posts':[original,second]}
+        self.assertEqual([],changed_posts(before,{'posts':[second,original,{'id':'manual'}]}))
+        self.assertEqual([updated],changed_posts(before,{'posts':[second,updated]}))
+
+    @patch('delivery.read_public', return_value=b'{"posts":[]}')
+    def test_stale_feed_fails_delivery_check(self, download):
+        with self.assertRaisesRegex(ValueError, 'current edition'):
+            verify_public([{'id':'desk-missing'}])
+
+    @patch('delivery.cover',return_value=b'correct')
+    @patch('delivery.read_public')
+    def test_incorrect_cover_fails_delivery_check(self, download, local):
+        post={'id':'desk-new','imageUrl':'https://example.com/image'}
+        download.side_effect=[b'{"posts":[{"id":"desk-new","imageUrl":"https://example.com/image"}]}',b'wrong']
+        with self.assertRaisesRegex(ValueError, 'cover differs'):
+            verify_public([post])
 
     def test_duplicates(self):
         self.assertTrue(similar('OpenAI releases new ChatGPT desktop app','New ChatGPT desktop app launches at OpenAI'))
