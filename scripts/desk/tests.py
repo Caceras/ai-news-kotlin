@@ -1,6 +1,7 @@
 import unittest
 from art import headline_mark
-from sources import classify, safe
+from sources import classify, safe, fetch, candidates, records
+from urllib.error import HTTPError, URLError
 from voice import script, digest, needed, ROOT
 from write import check, named_actions, confirm
 from unittest.mock import patch
@@ -14,6 +15,38 @@ class Desk(unittest.TestCase):
         for url in ('http://wired.com/x','https://wired.com.example.net','https://wired.com@evil.org','file:///'):
             self.assertFalse(safe(url,'wired.com'))
         self.assertTrue(safe('https://www.wired.com/ai','wired.com'))
+
+    @patch('sources.time.sleep')
+    @patch('sources.read_once')
+    def test_feed_retries_are_bounded(self, read, wait):
+        url='https://www.example.org/feed'
+        read.side_effect=[URLError('temporary'), b'feed']
+        self.assertEqual(fetch(url), b'feed')
+        self.assertEqual(read.call_count,2)
+        wait.assert_called_once_with(2)
+        for status in (403,404,429,503):
+            read.reset_mock()
+            read.side_effect=HTTPError(url,status,'unavailable',{},None)
+            with self.assertRaises(HTTPError):
+                fetch(url)
+            self.assertEqual(read.call_count,2 if status==503 else 1)
+
+    @patch('sources.records')
+    def test_unavailable_is_distinct_from_quiet(self, read):
+        now=datetime.now(timezone.utc)
+        read.return_value=None
+        with self.assertRaises(RuntimeError):
+            candidates(now)
+        read.return_value=[]
+        self.assertEqual(candidates(now),[])
+
+    @patch('sources.fetch')
+    def test_quote_only_is_not_news(self, fetch_feed):
+        fetch_feed.return_value=b"""<rss version="2.0"><channel><item>
+            <title>Quoting an AI researcher</title><link>https://simonwillison.net/quote/</link>
+            <pubDate>Sun, 20 Dec 2026 18:30:00 GMT</pubDate>
+            </item></channel></rss>"""
+        self.assertEqual([],records('Simon Willison',datetime(2026,12,21,tzinfo=timezone.utc)))
 
     def test_labelling(self):
         self.assertEqual('RUMOUR', classify('New model launches','Leaked slides'))

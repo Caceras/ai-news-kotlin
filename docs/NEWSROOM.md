@@ -16,7 +16,7 @@ The [News desk](../.github/workflows/desk.yml) runs in GitHub Actions at minute 
 
 ## Operate and correct
 
-- Check the [run log](https://github.com/Caceras/ai-news-kotlin/actions/workflows/desk.yml) for eligible entries, skips, generated posts and recording results. The run summary lists changed reports with cover and audio links and explicitly marks quiet cycles. An individual source outage does not block the rest. If generation, upload or validation fails, fix the failure and run News desk again on main. Existing audio assets can be reused.
+- Check the [run log](https://github.com/Caceras/ai-news-kotlin/actions/workflows/desk.yml) for eligible entries, skips, generated posts and recording results. The run summary lists changed reports with cover and audio links and explicitly marks quiet cycles. A temporary connection or server failure gets one retry. A single outage raises a warning and the other publishers still run. If every feed fails, the job reports a failure. Posts consisting of a quoted opinion alone stay out of automatic news. If generation, upload or validation fails, fix the failure and run News desk again on main. Existing audio assets can be reused.
 - Edit the source list and tests together. Never feed untrusted prose into a workflow shell or change the matching-host check to accept arbitrary redirects.
 - For a correction to automated copy, retain the post ID and link, edit the affected fields in a local checkout, set a later updatedAt, run the audio step and validate before committing. For issues created through the owner form, use the normal issue edit path.
 - To suspend automation disable News desk in Actions. This leaves existing articles readable. Disable publishing from the account separately if required.

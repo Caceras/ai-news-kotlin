@@ -35,7 +35,7 @@ def script(post):
         line = re.sub(r'\bOpenRouter\b', 'Open Router', line)
         line = re.sub(r'\bDenis Villeneuve\b', 'Dennee Veel-nuv', line)
         line = re.sub(r'\bVilleneuve\b', 'Veel-nuv', line)
-        line = re.sub(r'\b(Chat)?(GPT|API|LLM|GPU|CPU|CEO|ASR|TTS|MIT|ML|URL)(s?)\b',
+        line = re.sub(r'\b(Chat)?(GPT|API|LLM|GPU|CPU|CEO|SNL|ASR|TTS|MIT|ML|URL)(s?)\b',
                       lambda m: (m[1] or '') + ' ' + '-'.join(m[2]) + m[3], line)
         line = re.sub(r'(?<=\d),(?=\d{3}\b)', '', line)
         line = re.sub(r'\s+', ' ', line).strip()

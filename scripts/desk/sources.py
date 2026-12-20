@@ -6,6 +6,8 @@ from hashlib import sha256
 import re
 from urllib.parse import urlsplit, urlunsplit
 import urllib.request
+from urllib.error import HTTPError, URLError
+import time
 import feedparser
 import gzip
 import io
@@ -93,6 +95,20 @@ class SamePublisher(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url):
+    # One bounded retry for transient publisher/network failures. Never retry
+    # access restrictions, rate limits or redirects to another publisher.
+    try:
+        return read_once(url)
+    except HTTPError as exc:
+        if exc.code not in (408,500,502,503,504) or exc.headers.get("Retry-After"):
+            raise
+    except (TimeoutError, ConnectionError, URLError):
+        pass
+    time.sleep(2)
+    return read_once(url)
+
+
+def read_once(url):
     request = urllib.request.Request(url, headers={'User-Agent':'AIBrief/3.1 (+https://github.com/Caceras/ai-news-kotlin)'})
     with urllib.request.build_opener(SamePublisher).open(request,timeout=12) as res:
         data = res.read(4_000_000)
@@ -130,6 +146,9 @@ def records(source, now):
             u = urlsplit(e.link)
             url = urlunsplit(('https',u.netloc,u.path,'',''))
             title = plain(e.get('title',''))
+            # A quotation alone is commentary, not an independently reported event.
+            if title.casefold().startswith('quoting '):
+                continue
             body = plain(e.get('summary',''))[:2600]
             text = title+' '+body
             if not 14 <= len(title) <= 200 or SKIP.search(text) or re.search(r'loans?|insolvency|bankrupt|stock price|layoffs?|allegations?|whistleblower|court filing|indicted', title, re.I):
@@ -142,8 +161,8 @@ def records(source, now):
         print(source, len(feed.entries), 'entries,', len(items), 'eligible', flush=True)
         return items
     except Exception as exc:
-        print(source, type(exc).__name__, flush=True)
-        return []
+        print('::warning::Feed unavailable', source, type(exc).__name__, flush=True)
+        return None
 
 
 def evidence(item):
@@ -161,7 +180,9 @@ def evidence(item):
 def candidates(now):
     with concurrent.futures.ThreadPoolExecutor(5) as pool:
         groups = list(pool.map(lambda s: records(s,now), FEEDS))
-    return sorted((entry for group in groups for entry in group),key=lambda x:x['date'],reverse=True)
+    if all(group is None for group in groups):
+        raise RuntimeError('No news sources could be reached')
+    return sorted((entry for group in groups if group for entry in group),key=lambda x:x['date'],reverse=True)
 
 
 if __name__ == '__main__':
