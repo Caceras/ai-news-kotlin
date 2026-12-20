@@ -33,6 +33,10 @@ jobs:
           # Untrusted prose is data, never interpolated into shell commands.
           POST_DRAFT_JSON: ${{ inputs.briefing }}
         run: python scripts/publish-post.py
+      - name: Narrate the edition before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/desk/audio.sh
       - name: Publish the edition
         run: |
           set -euo pipefail
