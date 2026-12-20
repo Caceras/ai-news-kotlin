@@ -140,7 +140,11 @@ def validate_presentation(post, author, published):
         require(not post.get("sponsor"), "Only sponsored posts name a sponsor")
     if post.get("updatedAt"):
         require(instant(post["updatedAt"]) > published, "An update must come after publication")
-    if kind == "REVIEW":
+    if post.get("audioUrl"):
+        require(re.fullmatch(r"https://github[.]com/Caceras/ai-news-kotlin/releases/download/audio-[0-9]{4}-[0-9]{2}/[0-9a-f]{32}[.]mp3", post["audioUrl"]), "Invalid narration asset")
+    # A linked external review has no AI Brief star rating.
+    external = author == "AI Brief · Automated" and post["id"].startswith("desk-")
+    if kind == "REVIEW" and not external:
         require(isinstance(post.get("rating"), int) and 1 <= post["rating"] <= 5, "A review is rated 1 to 5 stars")
     else:
         require(post.get("rating") is None, "Only reviews carry a rating")
