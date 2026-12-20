@@ -2068,7 +2068,7 @@
       "title": "On the radar",
       "source": "OpenRouter",
       "sourceUrl": "https://openrouter.ai/models",
-      "checkedAt": "2026-12-19T06:26:55Z",
+      "checkedAt": "2026-12-20T06:27:37Z",
       "entries": [
         {
           "name": "INTELLECT-4",
@@ -2076,6 +2076,14 @@
           "listedAt": "2026-12-19",
           "note": "INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect, post-trained from DeepSeek-V4-Flash-Base for…",
           "url": "https://openrouter.ai/prime-intellect/intellect-4",
+          "stealth": false
+        },
+        {
+          "name": "Muse Glimmer 1.5",
+          "maker": "Meta",
+          "listedAt": "2026-12-18",
+          "note": "Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs, built for agentic and coding workflows that run…",
+          "url": "https://openrouter.ai/meta/muse-glimmer-1.5",
           "stealth": false
         },
         {
@@ -2124,14 +2132,6 @@
           "listedAt": "2026-12-15",
           "note": "Full-length songs are priced at $0.10 per song.",
           "url": "https://openrouter.ai/google/lyria-4",
-          "stealth": false
-        },
-        {
-          "name": "Juice 1",
-          "maker": "MagicPath",
-          "listedAt": "2026-12-15",
-          "note": "Juice 1 is a design model from MagicPath.",
-          "url": "https://openrouter.ai/juice/juice-1",
           "stealth": false
         }
       ]
