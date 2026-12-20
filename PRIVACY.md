@@ -6,17 +6,17 @@ AI Brief (Android package `com.caceras.aibrief`) is published by Caceras. Contac
 
 ## Reader accounts and permissions
 
-AI Brief does not require an account. It does not request location, contacts, microphone, camera, advertising ID, or access to shared files. The Play-compatible edition uses the normal Internet permission. It has no advertising or analytics SDKs and does not generate content from reader prompts.
+AI Brief does not require an account. It does not request location, contacts, microphone, camera, advertising ID, or access to shared files. The app uses Internet access, a media playback foreground service and a wake lock for uninterrupted narration. Android may show the playing article title on your lock screen. It has no advertising or analytics SDKs and does not generate content from reader prompts.
 
 ## Your device
 
-Saved articles, their text, cached editions, and the list of stories you have opened (used to mark them as read), and the story text size you choose are kept in private app storage on your device. Search is performed on your device; search queries are not sent to a search service. Article images may be cached in private app storage. Android cloud backup is disabled for app data.
+Saved articles, their text, cached editions, and the list of stories you have opened (used to mark them as read), and the story text size you choose are kept in private app storage on your device. Search is performed on your device; search queries are not sent to a search service. Images and narration can be cached in private app storage. The audio cache keeps up to 96 MiB of recent playback. Android cloud backup is disabled for app data.
 
-We do not upload your bookmarks, reading history, or search queries. Local data remains until you remove a saved article, tap Clear reading history on the About page, clear the app’s storage in Android Settings, uninstall the app, or the system removes a cache. These actions do not delete copies of our public articles from the publication.
+We do not upload your bookmarks, reading history, or search queries. Local data remains until you remove a saved article, tap Clear reading history in the News menu, clear the app’s storage in Android Settings, uninstall the app, or the system removes a cache. These actions do not delete copies of our public articles from the publication.
 
 ## Network requests and hosting
 
-When you tap Listen, AI Brief passes the public article text to your configured Android text-to-speech engine. Depending on your installed voice and engine settings, the speech provider may process text online. AI Brief does not record audio. The app downloads public articles, model listings and rankings from GitHub’s raw content hosting over HTTPS. If a story has a cover image, the app requests it from the image URL chosen by the publisher. The bundled illustrative artwork needs no image request. The Play-compatible edition does not request third-party RSS feeds.
+When you tap Listen, the app requests a public MP3 from GitHub Releases and its delivery network. The publisher prepares this audio with Kokoro in GitHub Actions. No article text is sent from the phone for synthesis. AI Brief does not record audio. The app downloads public articles, model listings and rankings from GitHub’s raw content hosting over HTTPS. If a story has a cover image, the app requests it from the image URL chosen by the publisher. The bundled illustrative artwork needs no image request. The Play-compatible edition does not request third-party RSS feeds.
 
 Normal Internet requests disclose connection information to the receiving host, including the requesting IP address, the requested URL, the request time, and an app user-agent. Hosting providers may retain this information for content delivery, reliability, security and abuse prevention under their own policies. We do not use these requests to build reader profiles or to show targeted advertising. Provider retention is controlled by the provider, not by clearing app storage.
 

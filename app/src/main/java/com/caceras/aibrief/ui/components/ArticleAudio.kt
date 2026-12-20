@@ -1,200 +1,217 @@
 package com.caceras.aibrief.ui.components
 
-import android.content.Context
-import android.media.AudioAttributes
-import android.media.AudioFocusRequest
-import android.media.AudioManager
-import android.os.Handler
-import android.os.Looper
-import android.speech.tts.TextToSpeech
-import android.speech.tts.UtteranceProgressListener
+import android.content.ComponentName
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.*
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.core.content.ContextCompat
+import androidx.media3.common.MediaItem
+import androidx.media3.common.MediaMetadata
+import androidx.media3.common.Player
+import androidx.media3.session.MediaController
+import androidx.media3.session.SessionToken
 import com.caceras.aibrief.data.NewsArticle
-import com.caceras.aibrief.data.PostBlock
 import com.caceras.aibrief.ui.theme.Brief
 import com.caceras.aibrief.ui.theme.BriefShapes
 import com.caceras.aibrief.ui.theme.Space
-import java.text.BreakIterator
-import java.util.Locale
-import kotlin.math.roundToInt
+import com.caceras.aibrief.ui.theme.Measure
+import kotlinx.coroutines.delay
 
-/** Short utterances make pause/resume work even on engines without word callbacks. */
-internal fun narration(article: NewsArticle): List<String> {
-    val passages = buildList {
-        add(article.sectionLabel())
-        add(article.title)
-        add(article.summary)
-        article.blocks.forEach { block ->
-            when (block) {
-                is PostBlock.Paragraph -> add(block.text)
-                is PostBlock.Heading -> if (!block.text.startsWith("Sources", true)) add(block.text)
-                is PostBlock.Quote -> { add(block.text); block.attribution?.let(::add) }
-                is PostBlock.Bullets -> addAll(block.items)
-                is PostBlock.Image, is PostBlock.Link, is PostBlock.Video -> Unit
-            }
-        }
-    }
-    val sentences = BreakIterator.getSentenceInstance(Locale.US)
-    return buildList {
-        for (text in passages) {
-            val spoken = text.replace("→", " to ")
-            sentences.setText(spoken)
-            var start = sentences.first()
-            var end = sentences.next()
-            while (end != BreakIterator.DONE) {
-                val line = spoken.substring(start, end).trim()
-                if (line.isNotEmpty()) addAll(line.chunked(2800))
-                start = end
-                end = sentences.next()
-            }
-        }
-    }
-}
-
-internal class Narrator(private val context: Context, val parts: List<String>) {
-    private val handler = Handler(Looper.getMainLooper())
-    private val audio = context.getSystemService(AudioManager::class.java)
-    private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
-        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build()
-    private val focus = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-        .setAudioAttributes(attributes).setOnAudioFocusChangeListener({ if (it < 0) pause() }, handler).build()
-    private var engine: TextToSpeech? = null
-    private var sequence = 0
-    private var index by mutableIntStateOf(0)
+class Radio : Player.Listener {
+    var controller by mutableStateOf<MediaController?>(null)
+    var id by mutableStateOf<String?>(null)
+    var title by mutableStateOf("")
     var playing by mutableStateOf(false)
-        private set
-    var pending by mutableStateOf(false)
-        private set
+    var buffering by mutableStateOf(false)
     var failed by mutableStateOf(false)
-        private set
-    var paused by mutableStateOf(false)
-        private set
-    val progress get() = index.toFloat() / parts.size.coerceAtLeast(1)
-    val minutes = (parts.sumOf { it.split(Regex("\\s+")).size } / 155f).roundToInt().coerceAtLeast(1)
+    var duration by mutableLongStateOf(0)
+    var position by mutableLongStateOf(0)
+    var expanded by mutableStateOf(false)
+
+    fun sync(player: Player) {
+        id = player.currentMediaItem?.mediaId
+        title = player.mediaMetadata.title?.toString().orEmpty()
+        failed = player.playerError != null
+        buffering = player.playbackState == Player.STATE_BUFFERING
+        playing = player.playWhenReady && !failed && player.playbackState != Player.STATE_ENDED
+        duration = player.duration.coerceAtLeast(0)
+        position = player.currentPosition.coerceIn(0, duration)
+        if (id == null) expanded = false
+    }
+
+    override fun onEvents(player: Player, events: Player.Events) = sync(player)
+
+    fun select(article: NewsArticle) {
+        val url = article.audioUrl ?: return
+        val player = controller ?: return
+        if (article.id == id) return toggle()
+        val metadata = MediaMetadata.Builder().setTitle(article.title).setArtist("AI Brief").build()
+        player.setMediaItem(MediaItem.Builder().setMediaId(article.id).setUri(url)
+            .setMediaMetadata(metadata).build())
+        player.prepare()
+        player.play()
+    }
 
     fun toggle() {
-        if (playing) return pause()
-        if (pending) return
-        failed = false
-        if (engine != null) return play()
-        pending = true
-        val attempt = ++sequence
-        engine = TextToSpeech(context) { status ->
-            handler.post {
-                if (sequence != attempt) return@post
-                pending = false
-                val tts = engine ?: return@post fail()
-                if (status != TextToSpeech.SUCCESS || tts.setLanguage(Locale.US) < 0) return@post fail()
-                tts.setAudioAttributes(attributes)
-                tts.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
-                    override fun onStart(id: String) = Unit
-                    override fun onDone(id: String) {
-                        handler.post {
-                            if (id == sequence.toString() && playing) {
-                                index++
-                                if (index >= parts.size) stop() else speak()
-                            }
-                        }
-                    }
-                    @Deprecated("Required by the Android speech service")
-                    override fun onError(id: String) {
-                        handler.post { if (id == sequence.toString()) fail() }
-                    }
-                })
-                play()
-            }
+        val player = controller ?: return
+        if (playing) player.pause() else {
+            if (player.playbackState == Player.STATE_ENDED) player.seekTo(0)
+            if (player.playbackState == Player.STATE_IDLE) player.prepare()
+            player.play()
         }
-        handler.postDelayed({ if (pending && sequence == attempt) fail() }, 10000)
-    }
-
-    private fun play() {
-        if (audio?.requestAudioFocus(focus) != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return fail()
-        playing = true
-        paused = false
-        speak()
-    }
-
-    private fun speak() {
-        if (engine?.speak(parts[index], TextToSpeech.QUEUE_FLUSH, null, (++sequence).toString())
-            != TextToSpeech.SUCCESS) fail()
-    }
-
-    fun pause() {
-        if (!playing && !pending) return
-        ++sequence
-        paused = true
-        playing = false
-        engine?.stop()
-        if (pending) { engine?.shutdown(); engine = null; pending = false }
-        audio?.abandonAudioFocusRequest(focus)
     }
 
     fun stop() {
-        pause()
-        index = 0
-        paused = false
-    }
-
-    fun close() {
-        stop()
-        engine?.shutdown()
-        engine = null
-        handler.removeCallbacksAndMessages(null)
-    }
-
-    private fun fail() {
-        close()
-        failed = true
+        controller?.stop()
+        controller?.clearMediaItems()
+        expanded = false
     }
 }
 
 @Composable
-internal fun rememberNarrator(article: NewsArticle): Narrator {
+fun rememberRadio(): Radio {
     val context = LocalContext.current.applicationContext
-    val narrator = remember(article) { Narrator(context, narration(article)) }
-    DisposableEffect(narrator) { onDispose { narrator.close() } }
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { narrator.pause() }
-    return narrator
+    val radio = remember { Radio() }
+    DisposableEffect(context) {
+        val token = SessionToken(context, ComponentName(context, AudioService::class.java))
+        val future = MediaController.Builder(context, token).buildAsync()
+        var disposed = false
+        future.addListener({
+            if (!disposed) runCatching { future.get() }.onSuccess {
+                radio.controller = it
+                it.addListener(radio)
+                radio.sync(it)
+            }.onFailure { radio.failed = true }
+        }, ContextCompat.getMainExecutor(context))
+        onDispose {
+            disposed = true
+            radio.controller?.removeListener(radio)
+            MediaController.releaseFuture(future)
+        }
+    }
+    LaunchedEffect(radio.playing, radio.id) {
+        while (radio.playing) {
+            delay(450)
+            radio.controller?.let { radio.position = it.currentPosition.coerceIn(0, radio.duration) }
+        }
+    }
+    return radio
 }
 
 @Composable
-internal fun ListenControl(player: Narrator) {
+fun ListenControl(article: NewsArticle, radio: Radio) {
+    if (article.audioUrl == null) return
     val c = Brief.colors
-    Column {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Button(onClick = player::toggle, enabled = !player.pending, shape = BriefShapes.pill,
-                colors = ButtonDefaults.buttonColors(containerColor = c.ink, contentColor = c.card),
-                contentPadding = PaddingValues(horizontal = Space.gutter, vertical = Space.m)) {
-                Icon(if (player.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(18.dp))
-                Spacer(Modifier.width(Space.s))
-                Text(when {
-                    player.pending -> "Starting…"
-                    player.playing -> "Pause"
-                    player.paused -> "Resume"
-                    player.failed -> "Retry"
-                    else -> "Listen  ·  ~${player.minutes} min"
-                }, style = Brief.type.button)
+    val same = radio.id == article.id
+    val paused = same && !radio.playing
+    Button(onClick = { radio.select(article) }, enabled = radio.controller != null,
+        colors = ButtonDefaults.buttonColors(containerColor = c.ink, contentColor = c.paper),
+        shape = BriefShapes.pill, contentPadding = PaddingValues(horizontal = Space.m)) {
+        Icon(if (same && radio.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(19.dp))
+        Spacer(Modifier.width(Space.xs))
+        Text(when {
+            !same -> "Listen"
+            radio.failed -> "Retry"
+            paused -> "Play"
+            else -> "Pause"
+        }, style = Brief.type.button)
+    }
+}
+
+private fun clock(ms: Long): String = "${ms / 60000}:${(ms / 1000 % 60).toString().padStart(2, '0')}"
+
+@Composable
+private fun Transport(radio: Radio, large: Boolean = false) {
+    val c = Brief.colors
+    FilledIconButton(onClick = radio::toggle, modifier = Modifier.size(if (large) 64.dp else 48.dp),
+        colors = IconButtonDefaults.filledIconButtonColors(containerColor = c.ink, contentColor = c.paper)) {
+        if (radio.failed) Icon(Icons.Filled.Refresh, "Retry audio")
+        else if (radio.playing) Icon(Icons.Filled.Pause, "Pause narration")
+        else Icon(Icons.Filled.PlayArrow, "Play narration")
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun FloatingRadio(radio: Radio, modifier: Modifier, articles: List<NewsArticle>, open: (NewsArticle) -> Unit) {
+    val c = Brief.colors
+    if (radio.id == null) return
+    Surface(modifier.widthIn(max = Measure.text).fillMaxWidth(), shape = BriefShapes.card, color = c.card,
+        border = BorderStroke(Space.hairline, c.rule), shadowElevation = 4.dp) {
+        Row(Modifier.padding(start = Space.m, end = Space.xs, top = Space.s, bottom = Space.s),
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = "Open player") {
+                radio.expanded = true
+            }.padding(vertical = Space.xs, horizontal = Space.xs)) {
+                Text(radio.title, style = Brief.type.button, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(Space.xs))
+                if (radio.failed || radio.buffering || radio.duration == 0L) {
+                    Text(if (radio.failed) "Audio unavailable · Retry" else "Loading audio…",
+                        style = Brief.type.meta, color = c.inkMuted)
+                } else {
+                    Box(Modifier.fillMaxWidth().height(2.dp).background(c.rule)) {
+                        Box(Modifier.fillMaxWidth((radio.position.toFloat()/radio.duration).coerceIn(0f,1f))
+                            .fillMaxHeight().background(c.ink))
+                    }
+                }
             }
-            if (player.playing || player.paused) {
-                Spacer(Modifier.width(Space.m))
-                LinearProgressIndicator(progress = { player.progress }, modifier = Modifier.weight(1f),
-                    color = c.ink, trackColor = c.rule)
-                IconButton(onClick = player::stop) { Icon(Icons.Filled.Stop, "Stop listening", tint = c.ink) }
-            }
+            Spacer(Modifier.width(Space.m))
+            Transport(radio)
+            IconButton(onClick = radio::stop) { Icon(Icons.Filled.Close, "Close player", tint = c.inkMuted) }
         }
-        if (player.failed) Text("Couldn’t play audio. Check the English voice in Android’s text-to-speech settings, then retry.",
-            style = Brief.type.meta, color = c.inkMuted)
+    }
+    if (radio.expanded) ModalBottomSheet(onDismissRequest = { radio.expanded = false }, containerColor = c.card,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        var dragging by remember(radio.id) { mutableStateOf<Float?>(null) }
+        val value = dragging ?: radio.position.toFloat()
+        Column(Modifier.fillMaxWidth().padding(horizontal = Space.l).navigationBarsPadding()) {
+            Text(radio.title, style = Brief.type.headline, color = c.ink,
+                modifier = Modifier.clickable(role = Role.Button, onClickLabel = "Open article") {
+                    articles.find { it.id == radio.id }?.let { radio.expanded = false; open(it) }
+                })
+            Spacer(Modifier.height(Space.m))
+            Slider(value, { dragging = it }, enabled = radio.duration > 0,
+                valueRange = 0f..radio.duration.coerceAtLeast(1).toFloat(),
+                onValueChangeFinished = {
+                    dragging?.let { radio.controller?.seekTo(it.toLong()) }
+                    dragging = null
+                }, modifier = Modifier.semantics { contentDescription = "Seek" },
+                colors = SliderDefaults.colors(thumbColor = c.ink, activeTrackColor = c.ink, inactiveTrackColor = c.rule))
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text(clock(value.toLong()), style = Brief.type.meta, color = c.inkMuted)
+                Text("−"+clock((radio.duration-value.toLong()).coerceAtLeast(0)), style = Brief.type.meta, color = c.inkMuted)
+            }
+            Row(Modifier.fillMaxWidth().padding(vertical = Space.l), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceEvenly) {
+                TextButton(onClick = { radio.controller?.seekBack() }, modifier = Modifier.semantics {
+                    contentDescription = "Back 15 seconds"
+                }) { Text("−15 s", style = Brief.type.button, color = c.ink) }
+                Transport(radio, large = true)
+                TextButton(onClick = { radio.controller?.seekForward() }, modifier = Modifier.semantics {
+                    contentDescription = "Forward 15 seconds"
+                }) { Text("+15 s", style = Brief.type.button, color = c.ink) }
+            }
+            articles.filter { it.audioUrl != null && it.id != radio.id }.take(2).forEach { next ->
+                Rule()
+                Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { radio.select(next) }
+                    .padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.PlayArrow, null, tint = c.ink)
+                    Spacer(Modifier.width(Space.s))
+                    Text(next.title, style = Brief.type.button, color = c.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                }
+            }
+            Spacer(Modifier.height(Space.m))
+        }
     }
 }

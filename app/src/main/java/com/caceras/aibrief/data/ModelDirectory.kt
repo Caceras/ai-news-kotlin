@@ -49,44 +49,4 @@ data class ModelDirectory(val checked: Instant, val listings: List<ModelListing>
             return ModelDirectory(Instant.parse(json.getString("checkedAt")), models)
         }
     }
-
-    /** A dated, sourced listing digest. Never present a router listing as a vendor launch. */
-    fun briefing(): NewsArticle? {
-        val recent = listings.filter { it.listed != null && !it.id.startsWith("~") &&
-            !it.id.startsWith("openrouter/") && ':' !in it.id }.distinctBy { it.id }.take(4)
-        val first = recent.firstOrNull() ?: return null
-        val date = first.listed ?: return null
-        val detail = recent.map { model ->
-            val outputs = model.outputs.joinToString(" and ")
-            val inputs = model.inputs.joinToString(", ")
-            val size = model.context?.let { " · ${"%,d".format(java.util.Locale.US, it)} tokens" }.orEmpty()
-            "${model.maker} · ${model.name} — $inputs → $outputs$size"
-        }
-        val summary = when {
-            first.context != null && first.outputs == listOf("text") -> {
-                val tokens = "%,d".format(java.util.Locale.US, first.context)
-                val kind = if (first.openWeights) "open-weight " else ""
-                "${first.maker}’s ${kind}model has a $tokens-token context window."
-            }
-            else -> "${first.maker}’s model produces ${first.outputs.joinToString(" and ")} from ${first.inputs.joinToString(", ")}."
-        }
-        return NewsArticle(
-            id = "listing-${first.id}-${date.epochSecond}", title = "OpenRouter adds ${first.name}",
-            source = "OpenRouter", author = "AI Brief · Automated roundup", url = "",
-            publishedAt = date, category = NewsCategory.PRODUCTS, format = StoryFormat.RELEASE,
-            imageUrl = "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-model-card.webp",
-            imageCredit = "Illustration by AI Brief",
-            summary = summary,
-            blocks = buildList {
-                if (first.inputPrice != null && first.outputPrice != null) {
-                    add(PostBlock.Paragraph("OpenRouter lists ${first.name} at $${first.inputPrice} per million input tokens and $${first.outputPrice} per million output tokens for text. Other media may cost extra."))
-                }
-                add(PostBlock.Paragraph("The date above marks the newest OpenRouter listing. A model may have been available elsewhere earlier."))
-                add(PostBlock.Heading("New on OpenRouter"))
-                add(PostBlock.Bullets(detail))
-                add(PostBlock.Paragraph("Token counts show the published context window. Each listing below has the provider’s current pricing and limits."))
-                recent.forEach { add(PostBlock.Link(it.name, it.source)) }
-            },
-        )
-    }
 }

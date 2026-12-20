@@ -2,13 +2,13 @@
 
 ## Reading order
 
-A centered wordmark and search open a single column. Show one 16:10 image, a date and format, the lead headline and a short deck. Latest begins immediately below. Each row has a full headline, quiet metadata and a trailing arrow. Every story appears once. Keep the whole row tappable. Sponsored and unconfirmed items stay out of the lead. A breaking story takes priority for 24 hours, then loses its flag.
+A centered wordmark and search open a single column. Show one 16:10 image, a date and format, and the lead headline. Latest begins immediately below. The first two rows have thumbnails. The remaining rows use headlines and quiet metadata. Omit reading-time estimates everywhere. Every story appears once. Keep the whole row tappable. Sponsored and unconfirmed items stay out of the lead. A breaking story takes priority for 24 hours, then loses its flag.
 
-All story formats share a reader. The headline, date, byline and Listen button come before the image. The active player stays accessible as the text scrolls. A matching inline cover is omitted. Preserve rating, sponsorship, opinion and uncertainty disclosures. Series navigation belongs inside the article.
+All story formats share a reader. The headline, date, byline and Listen button come before the image. The active player floats above the bottom edge across articles and tabs. Tap the title to expand it. A matching inline cover is omitted. Preserve rating, sponsorship, opinion and uncertainty disclosures. Series navigation belongs inside the article.
 
 ## Navigation
 
-News, Models, Saved and About are the primary destinations. Keep search and filters local. Group rankings and selected non-router entries under Models. Show dates and attribution, expose details on tap and keep the source one tap away from details.
+News and Models are the only primary destinations. Saved articles and settings share a sheet. Search locally and expose a single sorting menu in Models. Show dates and attribution, expose details on tap and keep the source one tap away from details.
 
 ## Layout
 
@@ -29,4 +29,4 @@ needs something new, add a named token or role for it first.
 
 ## Checks
 
-Run `./gradlew testReleaseUnitTest lintRelease assembleInternalSharing`. Check the first screen, article, listening, model filtering, saved items and dark theme in an emulator. ContrastTest checks text pairings at 4.5:1. Manually check large font scale, TalkBack and speech output on a physical phone before a store submission.
+Run `./gradlew testReleaseUnitTest lintRelease assembleInternalSharing`. Check the first screen, article, listening, model sorting, saved items and dark theme in an emulator. ContrastTest checks text pairings at 4.5:1. Manually check large font scale, TalkBack and speech output on a physical phone before a store submission.

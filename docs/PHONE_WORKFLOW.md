@@ -18,11 +18,11 @@ Use [Publish a story](https://github.com/Caceras/ai-news-kotlin/issues/new?templ
 
 - News shows the lead and Latest in publication order.
 - The search action searches headlines and article bodies on your device.
-- Tap Listen in any story. Install an English Android voice to listen offline.
-- Models lets you search by company or name, choose an output type and see benchmarks.
-- Open a story, tap its bookmark, then find it in Saved.
+- Tap Listen in any story. Start online to stream the English recording. Tap the player title for seeking and 15-second skips.
+- Models lets you search by company or name, and sort the full list by name, maker, date, context, price or Intelligence score.
+- Open a story, tap its bookmark, then open … on News to read it again.
 - Source links open in your browser; Share uses Android's share sheet.
-- About contains publisher, contact/corrections and privacy links, plus the installed version.
+- The News menu contains publisher, contact/corrections and privacy links, plus the installed version.
 
 If offline, the app shows bundled or cached original writing and labels that state. Saved article bodies remain readable without an account.
 

@@ -86,14 +86,13 @@ internal fun Instant.readerTime(use24Hour: Boolean, zone: ZoneId = ZoneId.system
 private fun use24HourClock(): Boolean = DateFormat.is24HourFormat(LocalContext.current)
 
 /**
- * "By Name · March 4, 2026 · Updated Mar 5, 14:05 · 5 min read". An update
+ * "By Name · March 4, 2026 · Updated Mar 5, 14:05". An update
  * stamp that is not later than publication says nothing and is left out.
  */
 fun NewsArticle.bylineText(use24Hour: Boolean = true, zone: ZoneId = ZoneId.systemDefault()): String = listOfNotNull(
-    author?.let { "By $it" } ?: source,
+    author?.let { if (it == "AI Brief · Automated") "Automated brief" else "By $it" } ?: source,
     publishedAt.readerDate(zone),
     updatedAt?.takeIf { it.isAfter(publishedAt) }?.let { "Updated ${it.readerTime(use24Hour, zone)}" },
-    "$readingTimeMinutes min read",
 ).joinToString(" · ")
 
 /** The full story. Each format opens with its own header; the body is the same blocks everywhere. */
@@ -101,6 +100,7 @@ fun NewsArticle.bylineText(use24Hour: Boolean = true, zone: ZoneId = ZoneId.syst
 fun ArticleReader(
     article: NewsArticle,
     isSaved: Boolean,
+    radio: Radio,
     onToggleSaved: () -> Unit,
     onShare: () -> Unit,
     onOpenSource: () -> Unit,
@@ -120,9 +120,7 @@ fun ArticleReader(
 ) {
     val c = Brief.colors
     val haptic = LocalHapticFeedback.current
-    val player = rememberNarrator(article)
     val blocks = remember(article) { article.blocks.filterNot { it is PostBlock.Image && it.url == article.imageUrl } }
-    val active = player.playing || player.paused || player.pending
     Column(Modifier.fillMaxSize().background(c.card).wrapContentWidth().widthIn(max = Measure.page)) {
         Row(Modifier.fillMaxWidth().background(c.card).padding(horizontal = Space.xs),
             verticalAlignment = Alignment.CenterVertically) {
@@ -143,29 +141,28 @@ fun ArticleReader(
             }
             IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, "Share article", tint = c.ink) }
         }
-        if (active) Box(Modifier.readingMeasure().padding(horizontal = Space.l, vertical = Space.xs)) {
-            ListenControl(player)
-        }
         ReadingProgressBar(listState)
-        LazyColumn(Modifier.weight(1f), state = listState, contentPadding = PaddingValues(bottom = Space.section)) {
+        LazyColumn(Modifier.weight(1f), state = listState, contentPadding = PaddingValues(bottom = if (radio.id == null) Space.section else 120.dp)) {
             item("header") {
                 Column(Modifier.readingMeasure().padding(horizontal = Space.l, vertical = Space.m)) {
                     ScaledText(textSize) {
-                        Text(listOfNotNull(article.sectionLabel(), article.series?.label).joinToString(" · "),
+                        Text(listOfNotNull(if (article.format == StoryFormat.OPINION) "Opinion" else article.sectionLabel(), article.series?.label).joinToString(" · "),
                             style = Brief.type.meta,
                             color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
                         Spacer(Modifier.height(Space.s))
                         Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
                         Spacer(Modifier.height(Space.s))
-                        Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted,
+                                modifier = Modifier.weight(1f).padding(end = Space.s))
+                            ListenControl(article, radio)
+                        }
                         if (article.format == StoryFormat.OPINION)
                             Text("The views in this column are the author’s own.", style = Brief.type.meta, color = c.inkMuted)
                     }
-                    Spacer(Modifier.height(Space.s))
-                    if (!active) ListenControl(player)
                     Spacer(Modifier.height(Space.m))
                     Collage(article)
-                    (article.imageCredit ?: "AI-generated editorial illustration".takeIf { article.imageUrl == null })?.let {
+                    (article.imageCredit?.takeUnless { it == "Illustration by AI Brief" } ?: "AI-generated editorial illustration".takeIf { article.imageUrl == null })?.let {
                         Text(it, style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(top = Space.xs))
                     }
                     if (article.isOriginalPost && article.summary.isNotBlank()) {

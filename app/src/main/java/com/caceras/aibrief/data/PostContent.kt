@@ -140,6 +140,7 @@ data class OwnerPost(
     val series: SeriesInfo? = null,
     /** Stars out of five, for reviews only. */
     val rating: Int? = null,
+    val audioUrl: String? = null,
 )
 
 /** Reads `content/posts.json`, the document that carries every original post. */
@@ -209,6 +210,7 @@ object OwnerPosts {
             updatedAt = parseInstant(json.optString("updatedAt"))?.takeIf { it.isAfter(publishedAt) },
             imageCredit = json.cleanText("imageCredit", MAX_CREDIT),
             series = parseSeries(json.optJSONObject("series")),
+            audioUrl = recordingUrl(json.optString("audioUrl")),
             rating = json.optInt("rating", 0).takeIf { format == StoryFormat.REVIEW && it in 1..5 },
         )
     }
@@ -375,3 +377,8 @@ object OwnerPosts {
     private fun parseInstant(raw: String): Instant? =
         runCatching { Instant.parse(raw.trim()) }.getOrNull()
 }
+
+private val audioAsset = Regex(
+    """https://github[.]com/Caceras/ai-news-kotlin/releases/download/audio-[0-9]{4}-[0-9]{2}/[0-9a-f]{32}[.]mp3"""
+)
+internal fun recordingUrl(url: String): String? = url.takeIf(audioAsset::matches)

@@ -23,6 +23,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ${{ runner.temp }}/desk/news.gguf
+            ${{ runner.temp }}/desk/server.tar.gz
+            ${{ runner.temp }}/heart
+          key: ai-brief-cpu-v1-${{ hashFiles('scripts/desk/ingest.sh', 'scripts/desk/weights.sha256') }}
       - run: bash scripts/desk/run.sh
         env:
           GH_TOKEN: ${{ github.token }}

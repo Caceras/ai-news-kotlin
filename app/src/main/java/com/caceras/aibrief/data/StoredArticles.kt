@@ -49,6 +49,7 @@ object StoredArticles {
         put("sponsor", sponsor)
         updatedAt?.let { put("updatedAt", it.toEpochMilli()) }
         put("imageCredit", imageCredit)
+        put("audioUrl", audioUrl)
         series?.let { put("series", OwnerPosts.encodeSeries(it)) }
         rating?.let { put("rating", it) }
     }
@@ -80,6 +81,7 @@ object StoredArticles {
             updatedAt = if (json.has("updatedAt")) Instant.ofEpochMilli(json.getLong("updatedAt")) else null,
             imageCredit = json.optString("imageCredit").takeIf { it.isNotBlank() },
             series = OwnerPosts.parseSeries(json.optJSONObject("series")),
+            audioUrl = recordingUrl(json.optString("audioUrl")),
             rating = json.optInt("rating", 0).takeIf { it in 1..5 },
         )
     }.getOrNull()
