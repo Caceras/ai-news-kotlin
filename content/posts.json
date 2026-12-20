@@ -99,7 +99,8 @@
           "text": "Stanford Encyclopedia of Philosophy: Prisoner’s Dilemma",
           "url": "https://plato.stanford.edu/entries/prisoner-dilemma/"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/7cf63427b7c7385c58ee782223fe0716.mp3"
     },
     {
       "id": "2026-11-05-ai-and-art-3-salvador-da-lee",
@@ -143,7 +144,8 @@
         "title": "AI & Art",
         "of": 3,
         "part": 3
-      }
+      },
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/160d66f232f579c281875d7799f38c1e.mp3"
     },
     {
       "id": "2026-11-05-ai-and-art-2-artists-generate",
@@ -187,7 +189,8 @@
         "title": "AI & Art",
         "of": 3,
         "part": 2
-      }
+      },
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/0b96f9675014b1646471749c99d806df.mp3"
     },
     {
       "id": "2026-11-05-ai-and-art-1-what-is-art",
@@ -231,7 +234,8 @@
         "title": "AI & Art",
         "of": 3,
         "part": 1
-      }
+      },
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/43620d9e0c007038a40fbae236574986.mp3"
     },
     {
       "id": "2026-11-05-review-the-thinking-game",
@@ -309,7 +313,8 @@
           "url": "https://www.youtube.com/watch?v=d95J8yzvjbQ"
         }
       ],
-      "author": "AI Brief editorial"
+      "author": "AI Brief editorial",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/327be18fb8af0a9c575ec54b05e52a1b.mp3"
     },
     {
       "id": "2026-11-05-review-her",
@@ -381,7 +386,8 @@
           "url": "https://www.oscars.org/oscars/ceremonies/2014"
         }
       ],
-      "author": "AI Brief editorial"
+      "author": "AI Brief editorial",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ce155a2325067cfe77749a38636c841c.mp3"
     },
     {
       "id": "2026-11-05-philosophy-3-existence-precedes-essence",
@@ -469,7 +475,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-ai-and-philosophy.webp",
-      "imageCredit": "Image: AI Brief"
+      "imageCredit": "Image: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/1c3ee682dd97e79c32b0d8951519e845.mp3"
     },
     {
       "id": "2026-11-05-philosophy-2-the-chinese-room",
@@ -535,7 +542,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-chinese-room.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/b6b5f49434df7f5ae731cbd329f2f0a4.mp3"
     },
     {
       "id": "2026-11-05-philosophy-1-can-a-machine-think",
@@ -610,7 +618,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-turing-test.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/fd7d1fde9de03bcc1dfd541d00b478c7.mp3"
     },
     {
       "id": "2026-11-05-why-chatbots-guess",
@@ -681,7 +690,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-why-chatbots-guess.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/d7f5a43b5f5fd8f90a0593daf12b34d3.mp3"
     },
     {
       "id": "2026-11-05-prompt-injection-explained",
@@ -757,7 +767,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-prompt-injection.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/abeb3a5c4fe730c858f143c638f6f9dd.mp3"
     },
     {
       "id": "2026-11-05-what-a-context-window-holds",
@@ -824,7 +835,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-context-window.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/7eb8b66f3379f70393a2c218c31587de.mp3"
     },
     {
       "id": "2026-11-05-read-the-model-card",
@@ -893,7 +905,8 @@
       "format": "GUIDE",
       "theme": "LILAC",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-model-card.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/c73a9158f5436699f886f95f8ffeb293.mp3"
     },
     {
       "id": "2026-11-05-cloned-voice-calls",
@@ -961,7 +974,8 @@
       "format": "GUIDE",
       "theme": "PEACH",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-cloned-voice.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a357375fadcb0ba0dead3704bfe43f8b.mp3"
     },
     {
       "id": "2026-11-05-what-happens-to-your-chats",
@@ -1030,7 +1044,8 @@
       "format": "GUIDE",
       "theme": "MINT",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-chat-privacy.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/dd6dec75b3119bf6853cb5ed34ac62bb.mp3"
     },
     {
       "id": "2026-11-05-eu-ai-act-risk-levels",
@@ -1097,7 +1112,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-eu-ai-act.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/c754c2311594ca0d41f91a2da4c0bd99.mp3"
     },
     {
       "id": "2026-11-05-retrieval-or-fine-tuning",
@@ -1168,7 +1184,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-retrieval-or-fine-tuning.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/1c1fe4008bcc9a3d73f091f684ddcfde.mp3"
     },
     {
       "id": "2026-11-05-ai-text-detectors",
@@ -1240,7 +1257,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-ai-text-detectors.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/72a20fec6698be2d05bed1dd46b557c5.mp3"
     },
     {
       "id": "2026-11-05-who-owns-ai-made-work",
@@ -1319,7 +1337,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-who-owns-ai-made-work.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/448d1ce0abbfbb96f73f1f8a5806d683.mp3"
     },
     {
       "id": "2026-10-04-141708-before-an-ai-agent-acts-decide-what-it-may-do",
@@ -1427,7 +1446,8 @@
       ],
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-agent-permissions.webp",
       "format": "EXPLAINER",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ac3f1b6beb0c27a968448bbe92278333.mp3"
     },
     {
       "id": "2026-10-04-141707-when-ai-answers-from-your-files-follow-the-evidence",
@@ -1540,7 +1560,8 @@
       ],
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-grounded-answers.webp",
       "format": "EXPLAINER",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/cf1c44c9d90339f56236de3b2fce893b.mp3"
     },
     {
       "id": "2026-10-04-141706-what-an-image-s-content-credentials-can-tell-you",
@@ -1653,7 +1674,8 @@
       ],
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-image-provenance.webp",
       "format": "EXPLAINER",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/09edcb3e33e746ab5cbb292c3cb6765e.mp3"
     },
     {
       "id": "2026-10-03-trust-ai",
@@ -1705,7 +1727,8 @@
       "format": "GUIDE",
       "theme": "SKY",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-trust-ai.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/fcdb39d1b31531c7171fdfede592ab2a.mp3"
     },
     {
       "id": "2026-10-03-model-scores",
@@ -1761,7 +1784,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-model-scores.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ded44031eb6267854213641ce8bbd3d1.mp3"
     },
     {
       "id": "2026-10-03-open-weights",
@@ -1817,7 +1841,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-open-weights.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/2ed75445d4047be4a085b48cc89c225d.mp3"
     },
     {
       "id": "2026-10-03-human-oversight",
@@ -1868,7 +1893,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-human-oversight.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/4358ec3b34ecaf12c9bb285d4ab605fa.mp3"
     },
     {
       "id": "2026-10-03-small-models",
@@ -1919,7 +1945,8 @@
       ],
       "format": "EXPLAINER",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-small-models.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/cf105263dbe11e40f32967ba6a7bdac2.mp3"
     },
     {
       "id": "2026-10-03-check-the-source",
@@ -1971,7 +1998,8 @@
       "format": "GUIDE",
       "theme": "MINT",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-11-05-check-the-source.webp",
-      "imageCredit": "Illustration: AI Brief"
+      "imageCredit": "Illustration: AI Brief",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/34e4c3908297b1c4a47fae49056eccd4.mp3"
     }
   ],
   "extras": {
