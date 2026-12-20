@@ -1,0 +1,28 @@
+name: News desk
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 */3 * * *'
+  push:
+    branches: [main]
+    paths: ['scripts/desk/**', '.github/workflows/desk.yml', 'content/posts.json']
+permissions:
+  contents: write
+concurrency:
+  group: editorial-publishing
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash scripts/desk/run.sh
+        env:
+          GH_TOKEN: ${{ github.token }}

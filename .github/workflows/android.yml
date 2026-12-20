@@ -18,6 +18,10 @@ on:
       - main
     paths-ignore:
       - 'content/**'
+      - 'scripts/desk/**'
+      - '.github/workflows/desk.yml'
+      - '.github/workflows/publish-from-issue.yml'
+      - '.github/workflows/android.yml'
       - 'docs/**'
       - '**.md'
       - 'scripts/publish-post.py'
@@ -171,7 +175,7 @@ jobs:
         run: |
           set -euo pipefail
           gh release list --limit 100 --json tagName,createdAt \
-            --jq 'sort_by(.createdAt) | reverse | .[10:] | .[].tagName' \
+            --jq 'map(select(.tagName | startswith("build-"))) | sort_by(.createdAt) | reverse | .[10:] | .[].tagName' \
             | while read -r tag; do
                 [ -n "$tag" ] || continue
                 echo "Deleting superseded release $tag"

@@ -40,6 +40,10 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           RESULT_FILE: ${{ runner.temp }}/result.md
         run: python scripts/issue_post.py
+      - name: Narrate the edition before publishing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/desk/audio.sh
       - name: Commit the edition
         run: |
           set -euo pipefail
