@@ -45,10 +45,15 @@ class Desk(unittest.TestCase):
             with self.assertRaises(ValueError):
                 named_actions(text, 'A journalist tested an agent on a phone.')
 
-    @patch('write.complete',return_value={'attribution_correct':True,'test_conditions_preserved':False})
-    def test_missing_review_setup(self, model):
-        with self.assertRaises(ValueError):
-            confirm('Phone mirrored on a Mac',{'headline':'A standalone phone app'})
+    @patch('write.complete')
+    def test_require_supported_draft(self, model):
+        for defect in ('wrong_actor','changed_setup','unsupported','speculation_as_fact',
+                       'off_topic','repetition',None,'',True,'unknown'):
+            model.return_value={'defect':defect}
+            with self.assertRaises(ValueError):
+                confirm('{"report":"Phone mirrored on a Mac"}',{'headline':'A standalone phone app'})
+        model.return_value={'defect':'none'}
+        confirm('{"report":"The lab released a model"}',{'headline':'Lab releases model'})
 
     def test_duplicates(self):
         self.assertTrue(similar('OpenAI releases new ChatGPT desktop app','New ChatGPT desktop app launches at OpenAI'))
