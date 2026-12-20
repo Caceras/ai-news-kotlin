@@ -5,8 +5,8 @@
       "id": "desk-3c8ab643b440952f2cf5",
       "publishedAt": "2026-12-20T21:48:42Z",
       "format": "NEWS",
-      "title": "Dune Director Denies AI Use in Film, Emphasizes Human Creativity",
-      "summary": "TechCrunch reports Denis Villeneuve, director of 'Dune Part Three,' states there's no AI in the film, calling replacement of human creativity a problem.",
+      "title": "Denis Villeneuve says Dune used no AI",
+      "summary": "The director of Dune Part Three draws a line between helping a filmmaker create something and replacing that work.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-3c8ab643b440952f2cf5.webp",
@@ -14,11 +14,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Villeneuve insists AI is not used in 'Dune Part Three,' stating that without human experience, learning, or life knowledge, AI only regurgitates existing content. He sees AI as a tool, not a replacement, if it undermines creative process."
+          "text": "In a Los Angeles Times interview covered by TechCrunch, Denis Villeneuve said his new film was made without AI. He left room for other directors to make a different choice."
         },
         {
           "type": "paragraph",
-          "text": "The film is part of the largest box office weekend ever, though most revenue came from 'Avengers: Doomsday,' also claimed to be AI-free. Villeneuve, set to direct a new James Bond film for Amazon, recently urged AI guardrails during a SNL appearance with Timothée Chalamet."
+          "text": "For Villeneuve, the important part is what happens while a filmmaker works. He argues that writing a prompt skips the personal experience and learning that shape a film."
         },
         {
           "type": "link",
@@ -26,7 +26,7 @@
           "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/8e40f247f38b4613ade6a30fb73734ef.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/87617ab85d1609c1e33d554038cc30b7.mp3"
     },
     {
       "id": "desk-index-6b2cb8faaed84346",
@@ -59,8 +59,8 @@
       "id": "desk-91623eb69893f77aba69",
       "publishedAt": "2026-12-20T16:38:16Z",
       "format": "COMPANY",
-      "title": "Microsoft CEO Urges AI Labs to Focus on Cyber Defense",
-      "summary": "The Decoder reports Microsoft CEO Satya Nadella warns AI is enabling faster, cheaper cyberattacks and calls for AI labs to prioritize defensive development over vulnerability hunting.",
+      "title": "Nadella wants security teams to get AI models earlier",
+      "summary": "Microsoft’s CEO says the people protecting systems need more time to prepare for new AI capabilities.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-91623eb69893f77aba69.webp",
@@ -68,11 +68,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Nadella says AI models now allow simple messages to trigger attacks once requiring nation-state resources. He compares the current state to 'new physics of cyber' where attackers gain advantage faster than defenders can respond."
+          "text": "The Decoder reports that Satya Nadella wants labs to give defenders early access to new models and charge only the computing cost for defensive tools."
         },
         {
           "type": "paragraph",
-          "text": "He urges AI labs to shift focus to defenses, with security teams gaining early access to new models. Open Chinese models like Deepseek are becoming affordable and effective, running faster and cheaper than Western counterparts."
+          "text": "His argument turns on timing. He says the time it takes to discover a flaw is shrinking faster than the time it takes organizations to fix it."
         },
         {
           "type": "link",
@@ -80,14 +80,14 @@
           "url": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/becd297ae5abb99a0b12efdd3eae8531.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/c3278c68f6a7214f39f262843dd34679.mp3"
     },
     {
       "id": "desk-a120ee989c6284727532",
       "publishedAt": "2026-12-20T12:00:19Z",
       "format": "NEWS",
-      "title": "Google Search’s AI photo editing now uses Nano Banana 3",
-      "summary": "Android Authority reports Google Search’s Lens now offers AI photo editing via Nano Banana 3, accessible through a camera view and direct prompts.",
+      "title": "Google Lens gets Nano Banana 3 photo editing",
+      "summary": "The new image model is available inside Google Search. Android Authority tried it on everyday photo edits.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-a120ee989c6284727532.webp",
@@ -95,11 +95,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Users can access the feature by tapping Lens in Google Search, switching to camera view, selecting a photo, and describing edits in detail. The AI responds with generated images that maintain textures and details, showing strong precision in scene reimagining."
+          "text": "In the test, the editing tool was in the camera view of Lens, under Create. A user could pick an existing photo there and describe the changes in words."
         },
         {
           "type": "paragraph",
-          "text": "The AI successfully removes distractions and adjusts room elements like wall color and furniture with high accuracy. It adds realistic reflections and handles complex scene changes well, though portrait edits fail to produce natural results."
+          "text": "That location matters for anyone used to opening Gemini for image edits. Lens already offered a version of Nano Banana, and the latest upgrade brings the newer model into the same flow."
         },
         {
           "type": "link",
@@ -107,14 +107,14 @@
           "url": "https://www.androidauthority.com/google-search-ai-photo-editing-3748154/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a563a72d728d5f19a325ad97c258a201.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/cbfc36aabaa0c50cd43882d74a8e3b23.mp3"
     },
     {
       "id": "desk-b0948ff7c98dbaa8b93d",
       "publishedAt": "2026-12-20T10:30:00Z",
       "format": "REVIEW",
-      "title": "OpenAI’s Skydive Agent Rapidly Navigates iPhone and Desktop Tasks",
-      "summary": "WIRED reports OpenAI’s Skydive agent swiftly performs tasks on iPhones and MacBooks with voice input, raising concerns over security and user control.",
+      "title": "How Skydive handled an iPhone mirrored to a Mac",
+      "summary": "A WIRED reviewer put OpenAI’s computer agent through four phone tasks. Its speed impressed the reviewer, but the access it needed gave them pause.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-b0948ff7c98dbaa8b93d.webp",
@@ -122,11 +122,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Skydive uses voice commands to operate desktop and mobile devices, navigating apps like TikTok, playing games, and managing purchases. It processes actions in real time via live screen feeds without storing data."
+          "text": "The setup matters. The reviewer used Apple’s iPhone Mirroring to display the phone on a MacBook. Skydive could then act on the phone through the Mac, following spoken instructions."
         },
         {
           "type": "paragraph",
-          "text": "The agent autonomously scrolls, likes, replies, and completes multi-step tasks with minimal user input. OpenAI emphasizes real-time oversight and reversible actions, but initial setup requires extensive device access approvals."
+          "text": "The agent played Candy Crush and responded to TikTok messages. OpenAI told WIRED that users should stay nearby to supervise the agent. Only some actions can be undone."
         },
         {
           "type": "link",
@@ -134,14 +134,14 @@
           "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/2bfeb13083dbba76862471f79a14bb73.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/4a074f3d388c05389c1ab5f4684a4e33.mp3"
     },
     {
       "id": "desk-5ec797aa59fa7f02b0b6",
       "publishedAt": "2026-12-20T05:30:00Z",
       "format": "NEWS",
-      "title": "ChatGPT adds tracking tags to shared links",
-      "summary": "Tom’s Guide reports ChatGPT automatically appends 'chatgpt.com' and UTM parameters to links shared, a behavior not seen in Claude or Gemini.",
+      "title": "What ChatGPT adds to a shared link",
+      "summary": "Tom’s Guide found a small addition to links copied from ChatGPT, even when the page itself belonged to another site.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-5ec797aa59fa7f02b0b6.webp",
@@ -149,11 +149,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "ChatGPT consistently adds utm_source=chatgpt.com to every shared link, even when the destination site is unrelated. This tracking parameter is used by websites to identify traffic sources, per Google Analytics."
+          "text": "In the publication’s test, the address included a source parameter identifying ChatGPT. A destination site can use that parameter to distinguish visits referred by the chatbot."
         },
         {
           "type": "paragraph",
-          "text": "The behavior occurs without user warning or option to disable. Links remain functional but carry metadata about their origin, which may be undesirable in academic or professional contexts."
+          "text": "The comparison also covered Claude and Gemini. The writer reported seeing the extra tag consistently in ChatGPT links, a difference that becomes visible when a reader inspects the full address."
         },
         {
           "type": "link",
@@ -161,34 +161,7 @@
           "url": "https://www.tomsguide.com/ai/chatgpt/chatgpt-is-quietly-tagging-the-links-you-share-heres-how-to-stop-it"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/66c1a97598fa455aa407dd662e104621.mp3"
-    },
-    {
-      "id": "desk-09f4f39bbaa4d32cc99b",
-      "publishedAt": "2026-12-19T23:56:01Z",
-      "format": "NEWS",
-      "title": "Datasette.io built on Datasette with MacWhisper and Claude Code",
-      "summary": "Simon Willison explains how datasette.io leverages Datasette as a foundation, using MacWhisper and Claude Code for video transcript pages, with new features in the advent calendar.",
-      "category": "PRODUCTS",
-      "author": "AI Brief · Automated",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-09f4f39bbaa4d32cc99b.webp",
-      "imageCredit": "Illustration by AI Brief",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Datasette.io operates on top of the Datasette platform. It uses MacWhisper to process video transcripts. Claude Code generates code for dynamic content. The advent calendar features new interactive elements."
-        },
-        {
-          "type": "paragraph",
-          "text": "The video transcript pages use MacWhisper to extract text. Claude Code handles code generation. The advent calendar is built with new interactive features. All components are part of a larger baked-data pattern."
-        },
-        {
-          "type": "link",
-          "text": "Simon Willison · Source",
-          "url": "https://simonwillison.net/2026/Dec/19/datasette-io/"
-        }
-      ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/799fd252f99de683fbf8d85a891be6fe.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/1d870b7c5685ba18a95883fa9f2675fd.mp3"
     },
     {
       "id": "desk-router-2026-12-19",
@@ -216,6 +189,87 @@
         }
       ],
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6725eafc02fa114a9e4e2e439d3774e0.mp3"
+    },
+    {
+      "id": "desk-cd3b59b84363b85ef858",
+      "publishedAt": "2026-12-18T19:38:56Z",
+      "format": "RELEASE",
+      "title": "Gemini Helium rolls out as the model behind Gemini Agent",
+      "summary": "Google is pitching Helium for jobs that involve many small steps, including agents that divide work among several helpers.",
+      "category": "PRODUCTS",
+      "author": "AI Brief · Automated",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-cd3b59b84363b85ef858.webp",
+      "imageCredit": "Illustration by AI Brief",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "According to Android Authority, Google says Helium matched Hydrogen’s best intelligence score while producing 40 percent fewer output tokens."
+        },
+        {
+          "type": "paragraph",
+          "text": "Google also reported lower costs in its internal coding tests. Those results depended on the reasoning setting, so the reported savings apply to the tested tasks."
+        },
+        {
+          "type": "link",
+          "text": "Android Authority · Source",
+          "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/"
+        }
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/993db79a6b426e1dbae1c5ea2fddb308.mp3"
+    },
+    {
+      "id": "desk-e5cd94b5a0bdca7baf7e",
+      "publishedAt": "2026-12-18T17:58:51Z",
+      "format": "RUMOUR",
+      "title": "Gemini may get a shortcut for adding passes to Wallet",
+      "summary": "Android Authority found signs of an unfinished feature in Google Wallet for Android. There is no confirmed release date.",
+      "category": "PRODUCTS",
+      "author": "AI Brief · Automated",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-e5cd94b5a0bdca7baf7e.webp",
+      "imageCredit": "Illustration by AI Brief",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The publication spotted an action called addPass in the app. It could let Gemini open the steps for adding a loyalty card, gift card or transit pass."
+        },
+        {
+          "type": "paragraph",
+          "text": "A shortcut would still leave part of the task to the user. The evidence does not establish that Gemini could complete the process on its own, or that Google will ship the feature."
+        },
+        {
+          "type": "link",
+          "text": "Android Authority · Source",
+          "url": "https://www.androidauthority.com/wallet-gemini-passes-3748389/"
+        }
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/11af08f51f11b2ebd75c8dd86246abfc.mp3"
+    },
+    {
+      "id": "desk-59a3bc9939b05d6be576",
+      "publishedAt": "2026-12-18T08:00:00Z",
+      "format": "RELEASE",
+      "title": "OpenAI adds live video to GPT-Live-1.2",
+      "summary": "OpenAI says its new voice model can follow a camera view or a shared phone screen during a conversation.",
+      "category": "PRODUCTS",
+      "author": "AI Brief · Automated",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-59a3bc9939b05d6be576.webp",
+      "imageCredit": "Illustration by AI Brief",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A person assembling furniture, for example, can show the next part as they ask a question. The model can keep looking while it responds, so the view can change as the conversation continues."
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenAI says live video and screen sharing are included on iOS and Android for ChatGPT Plus, Pro, Business and Enterprise. Camera access starts when the user turns on live video."
+        },
+        {
+          "type": "link",
+          "text": "OpenAI · Source",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        }
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/fbaf2ac2a46b7e153035016fe74aa051.mp3"
     }
   ],
   "extras": {
