@@ -4,6 +4,7 @@ from datetime import datetime, timezone, timedelta
 import gzip
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import re
 import runpy
@@ -70,13 +71,45 @@ def similar(a,b):
     return len(x & y)>=3 and len(x & y)/max(1,min(len(x),len(y)))>=.57
 
 
+def select_reports(items,posts,now,last,catch_up):
+    """Prioritize new news, then recover recent reports missed due to caps or delayed feeds."""
+    ids={p['id'] for p in posts}
+    urls={b['url'].rstrip('/') for p in posts for b in p.get('blocks',[]) if b['type']=='link'}
+    cutoff=now-timedelta(hours=72)
+    if last:
+        cutoff=max(cutoff,PUBLISH['instant'](last)-timedelta(hours=1))
+    recent=[]
+    earlier=[]
+    for item in sorted(items,key=lambda i:i['date'],reverse=True):
+        url=item['url'].rstrip('/')
+        stamp=PUBLISH['instant'](item['date'])
+        if stamp>now or item['id'] in ids or url in urls:
+            continue
+        if any(similar(item['title'],p['title']) for p in posts):
+            continue
+        ids.add(item['id'])
+        urls.add(url)
+        if stamp>=cutoff:
+            recent.append(item)
+        elif catch_up and stamp>=now-timedelta(hours=36) and item['kind']!='RUMOUR':
+            earlier.append(item)
+    queue=[]
+    for category in ['RELEASE','REVIEW','RUMOUR','EVALUATION','LAB','NEWS']:
+        order=sorted(recent,key=lambda x:x['source'] not in LABS) if category=='RELEASE' else recent
+        matches=[x for x in order if x not in queue and
+                 (x['source'] in LABS if category=='LAB' else x['kind']==category)]
+        queue.extend(matches[:2 if category in ('RUMOUR','RELEASE') else 1])
+    queue.extend(x for x in recent if x not in queue)
+    return [(x,False) for x in queue]+[(x,True) for x in earlier]
+
+
 def create():
     data=json.loads(PATH.read_text())
     old=data['posts']
     ids={p['id'] for p in old}
     fresh=[]
     def add(p):
-        if p['id'] in ids:
+        if p['id'] in ids or any(other['id']==p['id'] for other in fresh):
             return False
         PUBLISH['validate'](dict(version=1,posts=[p]))
         art.draw(p,Path('content/media')/(p['id']+'.webp'))
@@ -90,19 +123,16 @@ def create():
     if not items:
         print('::warning::No eligible news feed entries. Check the source log.')
     last=data.get('deskCheckedAt')
-    cutoff = max(NOW-timedelta(hours=72),PUBLISH['instant'](last)-timedelta(hours=1)) if last else NOW-timedelta(hours=72)
-    items=[x for x in items if x['id'] not in ids and PUBLISH['instant'](x['date'])>=cutoff]
-    queue=[]
-    for category in ['RELEASE','REVIEW','RUMOUR','EVALUATION','LAB','NEWS']:
-        order=sorted(items,key=lambda x:x['source'] not in LABS) if category=='RELEASE' else items
-        matches=[x for x in order if x not in queue and
-                 (x['source'] in LABS if category=='LAB' else x['kind']==category)]
-        queue.extend(matches[:2 if category in ('RUMOUR','RELEASE') else 1])
+    queue=select_reports(items,old,NOW,last,os.environ.get('GITHUB_EVENT_NAME') in ('schedule','workflow_dispatch'))
+    print('Unseen reports',len(queue),'including',sum(backfill for _,backfill in queue),'from earlier cycles',flush=True)
     outlets=set()
     formats=set()
     count=0
     attempts=0
-    for item in queue+[x for x in items if x not in queue]:
+    recovered=0
+    for item,backfill in queue:
+        if backfill and (recovered>=2 or count>=2):
+            break
         if count >= (4 if last else 6) or attempts>=15:
             break
         if item['kind'] in {'RELEASE','RUMOUR'} & formats:
@@ -112,15 +142,19 @@ def create():
         attempts+=1
         try:
             kind,lines=brief(item)
+            if backfill and kind=='RUMOUR':
+                continue
             p=post(item['id'],item['date'],kind,lines,item['source']+(' · Original review' if kind=='REVIEW' else ' · Source'),item['url'])
             if any(similar(p['title'],other['title']) for other in fresh+old):
                 continue
             if add(p):
                 count+=1
+                recovered+=int(backfill)
                 outlets.add(item['source'])
                 formats.add(kind)
         except (ValueError, KeyError, TypeError, OSError) as exc:
             print('Skipped',item['id'],str(exc)[:90],flush=True)
+    print('Reports tried',attempts,'accepted',count,'recovered',recovered,flush=True)
     if attempts and not count:
         print('::warning::No generated briefs passed. Retaining last successful ingest time.')
     if not fresh:
