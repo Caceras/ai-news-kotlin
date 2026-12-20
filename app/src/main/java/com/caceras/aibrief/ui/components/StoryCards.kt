@@ -212,13 +212,12 @@ internal fun cardDate(publishedAt: Instant, zone: ZoneId, today: LocalDate): Str
     return (if (day.year == today.year) CARD_DATE else CARD_DATE_WITH_YEAR).format(day)
 }
 
-/** "4 Oct · 5 min read" */
+/** "4 Oct" */
 fun NewsArticle.metaText(zone: ZoneId = ZoneId.systemDefault(), today: LocalDate = LocalDate.now(zone)): String {
     val date = cardDate(publishedAt, zone, today)
     return listOfNotNull(
         source.takeUnless { isOriginalPost },
         date,
-        "$readingTimeMinutes min read",
         "Background reading".takeIf { isOfflineBrief },
     ).joinToString(" · ")
 }
@@ -251,15 +250,14 @@ fun LeadStory(article: NewsArticle, onClick: () -> Unit) {
             color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
         Spacer(Modifier.height(Space.s))
         Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
-        if (article.summary.isNotBlank()) {
-            Spacer(Modifier.height(Space.s))
-            Text(article.summary, style = Brief.type.deck, color = c.inkMuted)
-        }
     }
 }
 
 @Composable
-fun RowCard(article: NewsArticle, onClick: () -> Unit) {
+fun RowCard(article: NewsArticle, onClick: () -> Unit) = RowCard(article, false, onClick)
+
+@Composable
+fun RowCard(article: NewsArticle, thumbnail: Boolean, onClick: () -> Unit) {
     val c = Brief.colors
     // Cover the swipe-to-remove layer until the reader actually swipes.
     Column(Modifier.fillMaxWidth().background(c.card).story(onClick).padding(horizontal = Space.l)) {
@@ -270,8 +268,10 @@ fun RowCard(article: NewsArticle, onClick: () -> Unit) {
                 Text(article.sectionLabel() + "  ·  " + article.metaText(), style = Brief.type.meta,
                     color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
             }
-            Spacer(Modifier.width(Space.m))
-            Icon(Icons.AutoMirrored.Outlined.ArrowForward, null, Modifier.size(20.dp), tint = c.inkMuted)
+            if (thumbnail) {
+                Spacer(Modifier.width(Space.m))
+                ArticleArtwork(article, Modifier.width(104.dp).clip(BriefShapes.button), ratio = Ratio.THUMB)
+            }
         }
         Rule()
     }

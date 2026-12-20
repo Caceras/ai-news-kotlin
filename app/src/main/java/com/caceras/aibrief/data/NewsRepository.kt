@@ -59,6 +59,7 @@ data class NewsArticle(
     val imageCredit: String? = null,
     val series: SeriesInfo? = null,
     val rating: Int? = null,
+    val audioUrl: String? = null,
 ) {
     /** True for an original post, which has no external article to link out to. */
     val isOriginalPost: Boolean get() = blocks.isNotEmpty()
@@ -91,12 +92,7 @@ data class NewsArticle(
 
     internal val foldedTitle: String by lazy(LazyThreadSafetyMode.PUBLICATION) { StorySearch.fold(title) }
 
-    /**
-     * Computed once per article. Story rows read [readingTimeMinutes] on every
-     * recomposition and search scans every article on each keystroke, so
-     * rebuilding a long post's full text each time made scrolling and typing
-     * do needless work on the main thread.
-     */
+    /** Cache normalized article text to keep local search responsive. */
     val searchableText: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
         listOf(title, summary, source, author.orEmpty()).joinToString(" ") +
             " " + blocks.joinToString(" ") { block ->
@@ -111,13 +107,7 @@ data class NewsArticle(
                 }
             }
     }
-
-    val readingTimeMinutes: Int by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        ((searchableText.trim().split(WORD_BREAK).size + 199) / 200).coerceIn(1, 30)
-    }
 }
-
-private val WORD_BREAK = Regex("\\s+")
 
 enum class FeedFreshness {
     LIVE,
@@ -162,8 +152,11 @@ class NewsRepository(context: Context) {
         context.applicationContext.assets.open("posts.json").bufferedReader().use { it.readText() }
     }
 
-    private fun localPostsRaw(): String =
-        preferences.getString(OWNER_POSTS_KEY, null) ?: bundledPosts
+    private fun localPostsRaw(): String {
+        val cached = preferences.getString(OWNER_POSTS_KEY, null) ?: return bundledPosts
+        // Upgrade the pre-audio edition even on the first offline app launch.
+        return if (!cached.contains("\"audioUrl\"") && bundledPosts.contains("\"audioUrl\"")) bundledPosts else cached
+    }
 
     private fun visiblePosts(raw: String): List<NewsArticle> =
         OwnerPosts.published(raw).map { it.toArticle() }
@@ -177,7 +170,7 @@ class NewsRepository(context: Context) {
     fun initialLoad(): NewsLoad {
         val raw = localPostsRaw()
         val extras = extrasFor(raw)
-        val posts = visiblePosts(raw) + listOfNotNull(extras.directory?.briefing())
+        val posts = visiblePosts(raw)
         val feedCache = if (BuildConfig.EXTERNAL_FEEDS_ENABLED) {
             cachedArticles().orEmpty().filterNot { it.id.startsWith("post-") }
         } else emptyList()
@@ -232,7 +225,7 @@ class NewsRepository(context: Context) {
         }
         val raw = postDocument ?: localPostsRaw()
         val extras = extrasFor(raw)
-        val posts = visiblePosts(raw) + listOfNotNull(extras.directory?.briefing())
+        val posts = visiblePosts(raw)
         val feedArticles = if (BuildConfig.EXTERNAL_FEEDS_ENABLED) {
             (liveArticles + cachedArticles().orEmpty().filterNot { it.id.startsWith("post-") })
                 .distinctBy { it.id }.sortedByDescending { it.publishedAt }.take(MAX_ARTICLES)
@@ -311,6 +304,7 @@ class NewsRepository(context: Context) {
         imageCredit = imageCredit,
         series = series,
         rating = rating,
+        audioUrl = audioUrl,
     )
 
     fun savedArticles(): List<NewsArticle> = restoredArticles(SAVED_ARTICLES_KEY)

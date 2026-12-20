@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+env -u GH_TOKEN bash scripts/desk/ingest.sh
 bash scripts/desk/audio.sh
 git add content/posts.json content/media
 if git diff --cached --quiet; then exit 0; fi

@@ -11,7 +11,7 @@ mkdir -p "$VOICE_DIR"
 (
   cd "$VOICE_DIR"
   for file in kokoro-v1.0.onnx voices-v1.0.bin; do
-    curl -fsSL --retry 4 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$file" -o "$file"
+    test -s "$file" || curl -fsSL --retry 4 "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$file" -o "$file"
   done
   sha256sum -c "$GITHUB_WORKSPACE/scripts/desk/weights.sha256"
 )

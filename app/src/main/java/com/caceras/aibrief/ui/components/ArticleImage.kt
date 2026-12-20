@@ -159,7 +159,7 @@ object ArticleImageCache {
         val prefix = "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/"
         if (url.startsWith(prefix)) {
             val name = url.removePrefix(prefix)
-            if (name.matches(Regex("""(logos/)?[a-zA-Z0-9_-]+[.](webp|png)"""))) {
+            if (name.matches(Regex("""(logos/)?[a-zA-Z0-9_-]+[.](webp|png|jpg)"""))) {
                 runCatching { context.assets.open("covers/$name").use { decodeBytesSafely(it.readBytes(), size) } }
                     .getOrNull()?.let { bitmap ->
                         return@withContext DecodedImage(bitmap, size).also { keep(url, it) }

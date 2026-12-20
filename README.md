@@ -6,17 +6,16 @@ AI Brief is a native Kotlin and Jetpack Compose reader. The GitHub download is t
 
 ## Reading
 
-- **News** opens on one illustrated lead followed by every other story in date order. Use the magnifier to search text, authors, formats and topics. Pull down to refresh.
-- **Listen** reads the story with the Android speech engine. Pause, resume from the current sentence or stop. Install an English voice for offline listening. Leaving the reader stops narration and backgrounding pauses it.
-- **Models** includes every listing returned by [OpenRouter across all modalities](https://openrouter.ai/api/v1/models?output_modalities=all), plus [selected projects](scripts/collection.json). Search by company, name or input, filter by output, and tap a row for context, available text prices and a source. Each alias and free or batch variant has its own ID.
-- **Benchmarks** shows a dated [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) Intelligence Index snapshot, highest score per model name. Consult the source for configurations and methodology.
-- **Saved** keeps articles on this device. **About** includes [privacy](PRIVACY.md), [contact](CONTACT.md) and reading history controls.
+- **News** opens on one illustrated lead. Two more stories have thumbnails, then the list becomes text only. Search stories with the magnifier. Pull down to refresh.
+- **Listen** plays English [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) audio. Tap the floating title for seeking, 15-second jumps or another article. The player follows you across tabs and keeps playing with the phone locked. Tap × to close it. First playback needs a connection.
+- **Models** offers one list of [all public OpenRouter listings](https://openrouter.ai/api/v1/models?output_modalities=all) and [editorial additions](scripts/collection.json). Search by company, name or modality. Tap Newest to sort by name, company, context size, input price or [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) Intelligence Index. Scores reflect the best reported setting per name in the dated top ten. Unscored entries remain below them.
+- Use the **…** button on News for saved articles, privacy, contact and reading history. These settings stay on the device.
 
 ## Publishing
 
-[Publish a story](https://github.com/Caceras/ai-news-kotlin/issues/new?template=publish-story.yml) through the owner-only form. The reader automatically gives each story a featured image or topic illustration and a listening option. See [the publishing guide](docs/CONTENT.md).
+The [news desk](.github/workflows/desk.yml) checks [publisher feeds](scripts/desk/sources.py) every three hours. It writes attributed, illustrated English briefs with a locally run language model and produces Kokoro audio before publishing. Automated summaries can contain mistakes. The [daily refresh](.github/workflows/update-extras.yml) feeds the directory, ranking and model reports. See [operations and safeguards](docs/NEWSROOM.md).
 
-The daily [refresh workflow](.github/workflows/update-extras.yml) updates the directory, rankings and legacy radar in the edition. The app builds one labelled automated roundup from recent public listings. The remaining reporting, columns and reviews come from the publisher. External RSS is disabled.
+The owner can still [publish original writing](https://github.com/Caceras/ai-news-kotlin/issues/new?template=publish-story.yml). Named opinions, deep reviews and sponsored articles remain editorial. See the [publishing guide](docs/CONTENT.md).
 
 ## Delivery identities
 

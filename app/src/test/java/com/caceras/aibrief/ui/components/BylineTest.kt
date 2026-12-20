@@ -26,7 +26,7 @@ class BylineTest {
     @Test
     fun anUpdateIsNamedWithTheReadersClock() {
         val byline = story(Instant.parse("2026-03-05T14:05:00Z")).bylineText(use24Hour = false, zone = utc)
-        assertEquals(true, byline.startsWith("By Ada · March 4, 2026 · Updated Mar 5, 2:05 PM · "))
+        assertEquals(true, byline == "By Ada · March 4, 2026 · Updated Mar 5, 2:05 PM")
     }
 
     @Test

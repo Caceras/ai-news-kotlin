@@ -179,10 +179,13 @@ android {
 
 // A fresh installation has a useful, fully readable edition even offline.
 // Runtime publishing still reads content/posts.json without an app update.
-val bundleEditorialContent by tasks.registering(Copy::class) {
+val bundleEditorialContent by tasks.registering(Sync::class) {
+    val edition = rootProject.file("content/posts.json").readText()
     from(rootProject.file("content/posts.json"))
     from(rootProject.file("content/media")) {
-        include("*.webp", "logos/*.png")
+        include("*.webp", "logos/*.png", "logos/*.jpg")
+        // Old covers stay available to saved stories without growing every APK forever.
+        exclude { it.name.startsWith("desk-") && it.name !in edition }
         into("covers")
     }
     into(layout.buildDirectory.dir("generated/editorialAssets"))
@@ -215,6 +218,8 @@ kotlin {
 }
 
 dependencies {
+    implementation("androidx.media3:media3-session:1.9.4")
+    implementation("androidx.media3:media3-exoplayer:1.9.4")
     implementation(platform("androidx.compose:compose-bom:2025.04.01"))
     implementation("androidx.activity:activity-compose:1.10.1")
     implementation("androidx.compose.material3:material3")
@@ -234,4 +239,9 @@ dependencies {
 
     debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
+}
+
+// Several JVM tests parse the real edition. Re-run them after an editorial update.
+tasks.withType<org.gradle.api.tasks.testing.Test>().configureEach {
+    inputs.file(rootProject.file("content/posts.json"))
 }

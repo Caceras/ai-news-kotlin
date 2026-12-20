@@ -1,6 +1,6 @@
 # Publishing original posts
 
-AI Brief publishes original writing with credited images and sources. The app adds an automated OpenRouter listing roundup. External RSS remains disabled.
+AI Brief publishes original writing with credited images and sources. The [automated desk](NEWSROOM.md) adds news, model and benchmark coverage on the server. Devices fetch only the published edition.
 
 ## Publish from your phone: the issue form
 
@@ -13,7 +13,7 @@ Changes to the edition reach installed apps on refresh.
 3. Submit. The **Publish from issue** workflow checks the story, saves the pictures (resized, as WebP, with
    location and camera data removed) into `content/media/`, commits `content/posts.json`, comments
    ✅ or ❌ with the reason, and closes the issue.
-4. Readers see it on their next refresh, usually within five minutes.
+4. After rendering narration and uploading the MP3, readers see the post on their next refresh.
 
 **To correct a story,** edit that issue and save; the same story is updated and dated "Updated …".
 **To take it down,** edit the issue and set **Action** to **Unpublish**.
@@ -41,7 +41,7 @@ The sections below describe the content format for developers.
 
 Run `python3 scripts/update-extras.py` and `python3 scripts/publish-post.py --validate`. The existing daily workflow does this at 06:17 UTC. The public OpenRouter all-output catalog includes free, batch and routing IDs. Pagination, counts and duplicate IDs are checked before publication. The compressed directory travels with the edition so that a reader can use it without a network or API key. Edit `scripts/collection.json` for curated additions. Use official project links, supported inputs and outputs. A matching router ID or normalized model name supersedes a manual entry.
 
-Artificial Analysis uses the configured API key if available and the public leaderboard otherwise. Failures retain the prior data and check date for the affected module. The in-app ranking takes the best reported setting per base model. The latest OpenRouter listings form one rolling article. It is dated by listing time and explicitly attributed as automated. It does not imply a launch date.
+Artificial Analysis uses the configured API key if available and the public leaderboard otherwise. Failures retain the prior data and check date for the affected module. The in-app ranking takes the best reported setting per base model. The desk publishes the newest qualifying OpenRouter listing once per listing day. Its date refers to the listing, which may follow the original launch.
 
 ## The one thing worth knowing
 

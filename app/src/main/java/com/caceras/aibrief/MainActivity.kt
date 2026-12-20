@@ -48,6 +48,12 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.material.icons.outlined.MoreHoriz
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.TextButton
+import com.caceras.aibrief.ui.components.rememberRadio
+import com.caceras.aibrief.ui.components.FloatingRadio
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
@@ -181,8 +187,9 @@ private fun rememberNow(): Instant {
     return now
 }
 
-private enum class NavTab(val label: String) { HOME("News"), MODELS("Models"), EXPLORE("Saved"), ABOUT("About") }
+private enum class NavTab(val label: String) { HOME("News"), MODELS("Models") }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewModel) {
     val edition by viewModel.uiState.collectAsStateWithLifecycle()
@@ -226,8 +233,8 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     val scope = rememberCoroutineScope()
     val homeListState = rememberLazyListState()
     val modelsListState = rememberLazyListState()
-    val exploreListState = rememberLazyListState()
-    val aboutListState = rememberLazyListState()
+    val radio = rememberRadio()
+    var menu by rememberSaveable { mutableStateOf(false) }
     val snackbar = remember { SnackbarHostState() }
     val keyboard = LocalSoftwareKeyboardController.current
     val keyboardVisible = WindowInsets.ime.getBottom(LocalDensity.current) > 0
@@ -244,8 +251,6 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
             val list = when (tab) {
                 NavTab.HOME -> homeListState
                 NavTab.MODELS -> modelsListState
-                NavTab.EXPLORE -> exploreListState
-                NavTab.ABOUT -> aboutListState
             }
             scope.launch { list.animateScrollToItem(0) }
             if (tab == NavTab.HOME) {
@@ -353,6 +358,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
         .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top).asPaddingValues())) {
         Box(Modifier.fillMaxSize().background(c.paper)
             .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).asPaddingValues())) {
+            val panel = if (radio.id != null && !keyboardVisible) 86.dp else 0.dp
             AnimatedContent(targetState = selectedArticle, modifier = Modifier.fillMaxSize(),
                 transitionSpec = { fadeIn() togetherWith fadeOut() },
                 // A refreshed copy of the open story updates in place, keeping the reader's place.
@@ -374,6 +380,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                         }
                     }) {
                     ArticleReader(article, state.savedArticles.any { it.id == article.id },
+                        radio = radio,
                         onToggleSaved = { toggleSaved(article) },
                         onShare = { context.shareArticle(article) },
                         onOpenSource = { openLink(article.url) },
@@ -402,7 +409,8 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                     // With the tab bar hidden for the keyboard, the list stops above the keyboard.
                     Column(Modifier.fillMaxSize().then(if (keyboardVisible) Modifier.windowInsetsPadding(bottomInset)
                         else Modifier)) {
-                        Masthead(
+                        if (currentTab == NavTab.HOME) Masthead(
+                            more = { menu = true },
                             onHome = { selectTab(NavTab.HOME) },
                             onSearch = if (currentTab == NavTab.HOME) ({
                                 searchShown = !searchShown
@@ -432,19 +440,12 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                                         onInstallUpdate = updateViewModel::downloadAndInstall,
                                         onGrantInstallPermission = updateViewModel::requestInstallPermission,
                                         onDismissUpdate = updateViewModel::dismiss,
-                                        onModels = { selectTab(NavTab.MODELS) },
+                                        panel = panel,
                                         onRefresh = {
                                             viewModel.refresh(userRequested = true); updateViewModel.checkForUpdate()
                                         })
                                     NavTab.MODELS -> ModelsScreen(state.extras, modelsListState, openLink,
-                                        state.isRefreshing, onRefresh = { viewModel.refresh(userRequested = true) })
-                                    NavTab.EXPLORE -> ExploreScreen(state, exploreListState,
-                                        onOpenArticle = ::openFromFeed,
-                                        onRemoveSaved = ::toggleSaved,
-                                        onBrowse = { selectTab(NavTab.HOME) })
-                                    NavTab.ABOUT -> AboutScreen(aboutListState,
-                                        readCount = state.readIds.size,
-                                        onClearReadHistory = ::clearReadHistory)
+                                        panel)
                                 }
                             }
                         }
@@ -452,19 +453,51 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                     }
                 }
             }
+            if (!keyboardVisible) FloatingRadio(radio,
+                Modifier.align(Alignment.BottomCenter).windowInsetsPadding(bottomInset)
+                    .padding(horizontal = Space.m).padding(bottom = if (selectedArticle == null) 66.dp else Space.s),
+                state.articles + state.savedArticles.filterNot { saved -> state.articles.any { it.id == saved.id } },
+                ::openFromFeed)
+            if (menu) ModalBottomSheet(onDismissRequest = { menu = false }, containerColor = c.card) {
+                LazyColumn(Modifier.fillMaxWidth().heightIn(max = 440.dp)) {
+                    item {
+                        SectionRibbon("Saved")
+                        if (state.savedArticles.isEmpty()) Text("Bookmark a story to read it here offline.",
+                            style = Brief.type.deck, color = c.inkMuted,
+                            modifier = Modifier.padding(horizontal = Space.l, vertical = Space.m))
+                    }
+                    items(state.savedArticles, key = { it.id }) { saved ->
+                        SavedRow(saved, { menu = false; openFromFeed(saved) }, { toggleSaved(saved) })
+                    }
+                    item {
+                        Spacer(Modifier.height(Space.m))
+                        Text("AI Brief · ${BuildConfig.VERSION_NAME}", style = Brief.type.button,
+                            color = c.ink, modifier = Modifier.padding(horizontal = Space.l))
+                        Text("Automated briefs link to their sources. English narration by Kokoro.",
+                            style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(horizontal = Space.l, vertical = Space.s))
+                        Row(Modifier.padding(horizontal = Space.s)) {
+                            TextButton(onClick = { openLink(PRIVACY_URL) }) { Text("Privacy", color = c.ink) }
+                            TextButton(onClick = { openLink(CONTACT_URL) }) { Text("Contact", color = c.ink) }
+                        }
+                        if (state.readIds.isNotEmpty()) TextButton(
+                            onClick = { menu = false; clearReadHistory() }, modifier = Modifier.padding(horizontal = Space.s)
+                        ) { Text("Clear reading history", color = c.ink) }
+                    }
+                }
+            }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(bottomInset)
                 .padding(start = Space.gutter, end = Space.gutter,
-                    bottom = if (selectedArticle == null && !keyboardVisible) 64.dp else Space.gutter))
+                    bottom = panel + if (selectedArticle == null && !keyboardVisible) 64.dp else Space.gutter))
         }
     }
 }
 
 @Composable
-private fun Masthead(onHome: () -> Unit, onSearch: (() -> Unit)?) {
+private fun Masthead(more: () -> Unit, onHome: () -> Unit, onSearch: (() -> Unit)?) {
     val c = Brief.colors
     Row(Modifier.fillMaxWidth().background(c.paper).padding(horizontal = Space.s, vertical = Space.s),
         verticalAlignment = Alignment.CenterVertically) {
-        Spacer(Modifier.width(Space.touch))
+        IconButton(onClick = more) { Icon(Icons.Outlined.MoreHoriz, "Saved and settings", tint = c.ink) }
         Text("AI Brief", style = Brief.type.wordmark, color = c.ink, textAlign = TextAlign.Center,
             modifier = Modifier.weight(1f).minimumInteractiveComponentSize()
                 .clickable(role = Role.Button, onClickLabel = "Go to latest stories", onClick = onHome))
@@ -515,7 +548,7 @@ private fun FeedScreen(
     onInstallUpdate: (UpdateManifest) -> Unit,
     onGrantInstallPermission: () -> Unit,
     onDismissUpdate: () -> Unit,
-    onModels: () -> Unit,
+    panel: androidx.compose.ui.unit.Dp,
     onRefresh: () -> Unit,
 ) {
     val c = Brief.colors
@@ -532,7 +565,8 @@ private fun FeedScreen(
     // recomposition such as the refresh indicator toggling.
     val articles = remember(state.articles, query) { StorySearch.filter(state.articles, query) }
     val layout = remember(articles, now.epochSecond / 3600) { FeedLayout.compose(articles, now) }
-    LaunchedEffect(searchShown) { if (searchShown) focus.requestFocus() }
+    // Returning from a result should restore the list without reopening the keyboard.
+    LaunchedEffect(searchShown) { if (searchShown && query.isEmpty()) focus.requestFocus() }
 
     Column(Modifier.fillMaxSize().background(c.paper).wrapContentWidth().widthIn(max = Measure.page)) {
         if (searchShown) {
@@ -564,7 +598,7 @@ private fun FeedScreen(
             onRefresh()
         }) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = Space.xl)) {
+                contentPadding = PaddingValues(bottom = Space.xl + panel)) {
                 item("update") {
                     Box(Modifier.padding(horizontal = Space.gutter)) {
                         UpdateBanner(updateState, onInstallUpdate, onGrantInstallPermission, onDismissUpdate)
@@ -599,8 +633,8 @@ private fun FeedScreen(
                             }
                         }
                     }
-                    items(layout.latest, key = { "story-${it.id}" }) { story ->
-                        RowCard(story) { onOpenArticle(story) }
+                    itemsIndexed(layout.latest, key = { _, item -> "story-${item.id}" }) { index, story ->
+                        RowCard(story, thumbnail = index < 2) { onOpenArticle(story) }
                     }
                 }
                 if (articles.isEmpty()) {
@@ -614,64 +648,9 @@ private fun FeedScreen(
                         }
                     }
                 }
-                if (!searchShown) item("directory") {
-                    Text("Browse all models →", style = Brief.type.button, color = c.ink,
-                        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onModels)
-                            .padding(Space.l))
-                }
             }
             PullToRefreshDefaults.Indicator(state = pullState, isRefreshing = pullRefreshing,
                 modifier = Modifier.align(Alignment.TopCenter), containerColor = c.card, color = c.accent)
-        }
-    }
-}
-
-@Composable
-private fun PageHeader(title: String, subtitle: String) {
-    val c = Brief.colors
-    Column(Modifier.fillMaxWidth().padding(start = Space.gutter, end = Space.gutter, top = Space.xl,
-        bottom = Space.gutter)) {
-        Text(title, style = Brief.type.pageTitle, color = c.ink, modifier = Modifier.semantics { heading() })
-        Spacer(Modifier.height(Space.s))
-        Text(subtitle, style = Brief.type.deck, color = c.inkMuted)
-    }
-}
-
-@Composable
-private fun ExploreScreen(
-    state: NewsUiState,
-    listState: LazyListState,
-    onOpenArticle: (NewsArticle) -> Unit,
-    onRemoveSaved: (NewsArticle) -> Unit,
-    onBrowse: () -> Unit,
-) {
-    val c = Brief.colors
-    val saved = state.savedArticles
-    LazyColumn(state = listState,
-        modifier = Modifier.fillMaxSize().background(c.paper).wrapContentWidth().widthIn(max = Measure.page),
-        contentPadding = PaddingValues(bottom = Space.xxl)) {
-        item("header") {
-            SectionRibbon(if (saved.isEmpty()) "Saved" else "Saved · ${saved.size}")
-        }
-        items(saved, key = { "saved-${it.id}" }) { article ->
-            SavedRow(article, onOpen = { onOpenArticle(article) }, onRemove = { onRemoveSaved(article) })
-        }
-        if (state.isLoading) item("loading") {
-            LoadingIndicator()
-        } else if (saved.isEmpty()) item("saved-empty") {
-            Row(Modifier.fillMaxWidth().background(c.card).padding(Space.gutter),
-                verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(48.dp).background(c.masthead, BriefShapes.round), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.BookmarkBorder, null, Modifier.size(22.dp), tint = c.onMasthead)
-                }
-                Spacer(Modifier.width(Space.m))
-                Column(Modifier.weight(1f)) {
-                    Text("Keep a good read", style = Brief.type.rowTitle, color = c.ink)
-                    Text("Tap the bookmark while reading. Saved stories stay here, even offline.",
-                        style = Brief.type.meta, color = c.inkMuted)
-                }
-            }
-            Box(Modifier.padding(Space.gutter)) { PrimaryButton("Explore the latest", onBrowse) }
         }
     }
 }
@@ -706,24 +685,6 @@ private fun SavedRow(article: NewsArticle, onOpen: () -> Unit, onRemove: () -> U
     }
 }
 
-@Composable
-private fun PrimaryButton(label: String, onClick: () -> Unit) {
-    val c = Brief.colors
-    Text(label, style = Brief.type.button, color = c.onAccent,
-        modifier = Modifier.minimumInteractiveComponentSize().background(c.accent, BriefShapes.button)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = Space.l, vertical = Space.m))
-}
-
-@Composable
-private fun SecondaryButton(label: String, onClick: () -> Unit) {
-    val c = Brief.colors
-    Text(label, style = Brief.type.button, color = c.ink,
-        modifier = Modifier.minimumInteractiveComponentSize().border(Space.hairline, c.ink, BriefShapes.button)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = Space.l, vertical = Space.m))
-}
-
 /** Shown for the moment it takes to read this device's copy of the edition. */
 @Composable
 private fun LoadingIndicator() {
@@ -733,84 +694,6 @@ private fun LoadingIndicator() {
     }
 }
 
-@Composable
-private fun AboutSection(title: String, body: String, link: Pair<String, () -> Unit>? = null) {
-    val c = Brief.colors
-    Column(Modifier.fillMaxWidth().background(c.card).padding(Space.gutter)) {
-        Text(title, style = Brief.type.bodyHeading, color = c.ink, modifier = Modifier.semantics { heading() })
-        Spacer(Modifier.height(Space.s))
-        Text(body, style = Brief.type.body, color = c.ink)
-        link?.let { (label, open) ->
-            Text("$label ↗", style = Brief.type.button, color = c.accent,
-                modifier = Modifier.padding(top = Space.s).minimumInteractiveComponentSize().spokenAs(label)
-                    .clickable(role = Role.Button, onClickLabel = "Open in browser", onClick = open))
-        }
-    }
-    Spacer(Modifier.height(Space.s))
-}
-
-@Composable
-private fun AboutScreen(listState: LazyListState, readCount: Int, onClearReadHistory: () -> Unit) {
-    val context = LocalContext.current
-    val openLink = rememberLinkOpener()
-    val haptic = LocalHapticFeedback.current
-    val c = Brief.colors
-    LazyColumn(state = listState,
-        modifier = Modifier.fillMaxSize().background(c.paper).wrapContentWidth().widthIn(max = Measure.page),
-        contentPadding = PaddingValues(bottom = Space.section)) {
-        item("header") {
-            PageHeader("About AI Brief",
-                "An independent news journal about artificial intelligence, published by Caceras.")
-        }
-        item("approach") {
-            SectionRibbon("Our standards")
-            AboutSection("How we publish",
-                "Every story names its author, publication date and topic, and links to primary sources you can " +
-                    "check. Updates to a published story are dated. Columns are labelled Opinion and carry the " +
-                    "author's name. Paid content is always labelled Sponsored with the sponsor's name, and never " +
-                    "leads the front page.")
-            AboutSection("AI and images",
-                "Some writing is AI-assisted and edited by a person before publication. Illustrations made with AI " +
-                    "are labelled. The app does not generate answers or images from your prompts.")
-        }
-        item("privacy") {
-            SectionRibbon("Privacy")
-            AboutSection("No accounts, no tracking",
-                "No accounts, advertising SDKs or analytics trackers. Saved articles, the stories you have opened " +
-                    "and search queries stay on this device. Listen uses your Android speech engine. The app fetches our edition, model data and images " +
-                    "over HTTPS, so hosting providers receive normal connection data such as your IP address. Clear " +
-                    "app storage or uninstall to delete saved articles and caches.",
-                "Read the privacy policy" to { openLink(PRIVACY_URL) })
-            if (readCount > 0) {
-                Box(Modifier.padding(horizontal = Space.gutter, vertical = Space.s)) {
-                    SecondaryButton("Clear reading history") {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onClearReadHistory()
-                    }
-                }
-            }
-        }
-        item("contact") {
-            SectionRibbon("Contact")
-            AboutSection("Contact and corrections",
-                "Questions, corrections or source suggestions are welcome at $SUPPORT_EMAIL.",
-                "Publisher and contact details" to { openLink(CONTACT_URL) })
-            Box(Modifier.padding(horizontal = Space.gutter, vertical = Space.s)) {
-                SecondaryButton("Email the editor") {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    context.sendEmail(SUPPORT_EMAIL)
-                }
-            }
-        }
-        item("version") {
-            Text("Version ${BuildConfig.VERSION_NAME} (build ${BuildConfig.BUILD_NUMBER})",
-                style = Brief.type.meta, color = c.inkMuted,
-                modifier = Modifier.padding(horizontal = Space.gutter, vertical = Space.xl))
-        }
-    }
-}
-
-/** Starts [intent], telling the reader when no installed app can handle it instead of failing silently. */
 private fun Context.startOrExplain(intent: Intent, unavailable: String) {
     try {
         startActivity(intent)
@@ -837,12 +720,4 @@ private fun Context.reportError(article: NewsArticle) {
         putExtra(Intent.EXTRA_TEXT, email.body)
     }
     startOrExplain(intent, "No email app is set up. Write to $SUPPORT_EMAIL.")
-}
-
-private fun Context.sendEmail(address: String) {
-    val subject = "AI Brief feedback"
-    val intent = Intent(Intent.ACTION_SENDTO, mailtoUri(address, subject).toUri()).apply {
-        putExtra(Intent.EXTRA_SUBJECT, subject)
-    }
-    startOrExplain(intent, "No email app is set up. Write to $address.")
 }

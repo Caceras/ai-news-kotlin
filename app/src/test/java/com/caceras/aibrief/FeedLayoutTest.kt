@@ -6,7 +6,8 @@ import com.caceras.aibrief.data.SeriesInfo
 import com.caceras.aibrief.data.StoryFormat
 import com.caceras.aibrief.data.EditionExtras
 import com.caceras.aibrief.data.PostBlock
-import com.caceras.aibrief.ui.components.narration
+import com.caceras.aibrief.data.recordingUrl
+import com.caceras.aibrief.data.StoredArticles
 import java.time.Duration
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -52,21 +53,15 @@ class FeedLayoutTest {
         assertEquals(news, FeedLayout.compose(latest + story("op", 3, StoryFormat.OPINION) + news, now).lead)
     }
 
-    @Test fun narrationIsCompleteWithoutRawLinks() {
-        val article = story("sample", 1).copy(blocks = listOf(
-            PostBlock.Paragraph("First. Second."),
-            PostBlock.Quote("The quote", "Author"),
-            PostBlock.Bullets(listOf("One", "Two")),
-            PostBlock.Link("Source", "https://example.org"),
-            PostBlock.Paragraph("x".repeat(9000))))
-        val parts = narration(article)
-        assertTrue(parts.all { it.length <= 2800 })
-        assertTrue(parts.containsAll(listOf("First.", "Second.", "The quote", "Author", "One", "Two")))
-        assertEquals(9000, parts.joinToString("").count { it == 'x' })
-        assertFalse(parts.any { it.contains("https") })
+    @Test fun narrationSurvivesSavingAndIsRestrictedToThePublisher() {
+        val url = "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/${"a".repeat(32)}.mp3"
+        assertEquals(url, recordingUrl(url))
+        assertEquals(null, recordingUrl(url.replace("github.com", "other.test")))
+        val story = story("sample", 1).copy(audioUrl = url)
+        assertEquals(url,StoredArticles.decode(StoredArticles.encode(listOf(story), 1)).single().audioUrl)
     }
 
-    @Test fun directoryAndRoundupSurvivePublication() {
+    @Test fun directoryCanSortAndDisplayMakerMarks() {
         val raw = java.io.File("../content/posts.json").readText()
         val extras = EditionExtras.parse(raw)
         val directory = requireNotNull(extras.directory)
@@ -75,9 +70,13 @@ class FeedLayoutTest {
         assertTrue(directory.listings.any { it.reference != null })
         assertTrue(directory.listings.any { it.matches(listOf("google"), "video") })
         assertTrue(directory.listings.flatMap { it.outputs }.containsAll(listOf("speech", "embeddings", "image")))
-        val brief = requireNotNull(directory.briefing())
-        assertTrue(brief.blocks.any { it is PostBlock.Link })
-        assertTrue(brief.author!!.contains("Automated"))
-        assertTrue(narration(brief).contains(brief.title))
+        val models = directory.listings
+        val scores = mapOf(models.last().name to 50.0)
+        assertEquals(models.last().name, Ordering.SCORE.order(models,scores).first().name)
+        assertTrue(models.count { it.mark() != null } > models.size / 2)
+        assertEquals(models.mapNotNull { it.context }.maxOrNull(), Ordering.SIZE.order(models,scores).first().context)
+        assertEquals(models.mapNotNull { it.inputPrice?.toBigDecimal() }.minOrNull(),
+            Ordering.PRICE.order(models,scores).first().inputPrice?.toBigDecimal())
+        Ordering.entries.forEach { assertEquals(models.size, it.order(models,scores).size) }
     }
 }

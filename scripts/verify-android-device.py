@@ -8,6 +8,7 @@ import re
 import subprocess
 import struct
 import time
+import zipfile
 import xml.etree.ElementTree as ET
 
 PACKAGE = 'com.caceras.aibrief'
@@ -97,7 +98,11 @@ try:
     # The feature can change with a listing or a breaking news revision.
     # The title is the first non-empty line after the lead metadata.
     texts = [n.get('text') for n in hierarchy().iter('node') if n.get('text')]
-    lead = next(texts[i + 1] for i, t in enumerate(texts[:-1]) if 'min read' in t)
+    if any('min read' in t for t in texts):
+        raise AssertionError('Reading estimates must stay hidden')
+    with zipfile.ZipFile(candidate) as apk:
+        titles = {p['title'] for p in json.loads(apk.read('assets/posts.json'))['posts']}
+    lead = next(t for t in texts if t in titles)
     require_text('AI Brief')
     scroll_until('Offline edition')
     scroll_until(lead, reverse=True)
@@ -113,27 +118,27 @@ try:
     capture('03-article-sources')
     adb('shell', 'input', 'keyevent', '4')
     time.sleep(1)
-    tap('Saved')
+    tap('Saved and settings')
     require_text(lead)
     capture('04-saved')
     # A process recreation must retain the saved article.
     adb('shell', 'am', 'force-stop', PACKAGE)
     adb('shell', 'am', 'start', '-W', '-n', PACKAGE + '/.MainActivity')
     time.sleep(2)
-    tap('Saved')
+    tap('Saved and settings')
     require_text(lead)
     checks.append('Saved article survives process recreation')
+    require_text('Privacy')
+    adb('shell','input','keyevent','4')
+    time.sleep(1)
     tap('Models')
-    require_text('All outputs')
-    require_text('OpenRouter +')
+    require_text('Newest')
+    require_text('Search models')
     capture('05-models')
-    tap('Benchmarks')
+    tap('Newest')
+    tap('Intelligence')
     require_text('Artificial Analysis')
     capture('05-benchmarks')
-    tap('About')
-    scroll_until('Read the privacy policy')
-    require_text('Privacy')
-    capture('05-about')
     tap('News')
     # Back from a non-home tab returns to the edition.
     require_text('AI Brief')
@@ -144,7 +149,7 @@ try:
     node = inputs[0]
     x1,y1,x2,y2=map(int,re.findall(r'\d+',node.get('bounds')))
     adb('shell','input','tap',str((x1+x2)//2),str((y1+y2)//2))
-    adb('shell','input','text','benchmark')
+    adb('shell','input','text','scores%slie')
     adb('shell','input','keyevent','4')
     time.sleep(1)
     scroll_until('Scores lie')
