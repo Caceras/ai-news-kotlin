@@ -35,7 +35,8 @@ data class ModelDirectory(val checked: Instant, val listings: List<ModelListing>
                 val row = rows.getJSONObject(index)
                 fun price(key: String) = row.optString(key).toBigDecimalOrNull()
                     ?.takeIf { it.scale() in -12..20 && it.signum() >= 0 }
-                    ?.movePointRight(6)?.stripTrailingZeros()?.toPlainString()
+                    ?.movePointRight(6)?.stripTrailingZeros()
+                    ?.let { it.setScale(maxOf(2, it.scale())).toPlainString() }
                 val reference = row.optString("url").takeIf { it.startsWith("https://") }
                 ModelListing(row.getString("id"), row.getString("name"), row.getString("maker"),
                     row.getString("input").split(','), row.getString("output").split(','),

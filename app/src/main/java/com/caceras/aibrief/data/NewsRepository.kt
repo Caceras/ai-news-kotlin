@@ -168,12 +168,11 @@ class NewsRepository(context: Context) {
     private fun visiblePosts(raw: String): List<NewsArticle> =
         OwnerPosts.published(raw).map { it.toArticle() }
 
-    /** Reads assets and preferences from disk, so callers run it off the main thread. */
-    private fun extrasFor(raw: String): EditionExtras {
-        val extras = EditionExtras.parse(raw)
-        if (extras.directory != null || raw == bundledPosts) return extras
-        return extras.copy(directory = EditionExtras.parse(bundledPosts).directory)
-    }
+    private val bundledExtras by lazy { EditionExtras.parse(bundledPosts) }
+
+    /** A cached pre-upgrade edition can have older scores and no directory. */
+    private fun extrasFor(raw: String) = if (raw == bundledPosts) bundledExtras
+        else EditionExtras.parse(raw).withNewerDataFrom(bundledExtras)
 
     fun initialLoad(): NewsLoad {
         val raw = localPostsRaw()

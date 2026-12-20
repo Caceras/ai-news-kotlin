@@ -57,6 +57,11 @@ data class EditionExtras(
     val radar: ModelRadar? = null,
     val directory: ModelDirectory? = null,
 ) {
+    fun withNewerDataFrom(other: EditionExtras): EditionExtras = copy(
+        directory = listOfNotNull(directory, other.directory).maxByOrNull { it.checked },
+        rankings = listOfNotNull(rankings, other.rankings).maxByOrNull { it.checkedAt ?: Instant.MIN },
+    )
+
     companion object {
         val EMPTY = EditionExtras()
         private const val MAX_ENTRIES = 20
