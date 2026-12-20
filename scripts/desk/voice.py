@@ -83,6 +83,7 @@ def render(tts, post, path):
 
 def publish():
     from kokoro_onnx import Kokoro
+    from delivery import verify_track
     folder = Path(os.environ["VOICE_DIR"])
     tts = Kokoro(str(folder/'kokoro-v1.0.onnx'), str(folder/'voices-v1.0.bin'))
     tag = datetime.now(timezone.utc).strftime('audio-%Y-%m')
@@ -104,6 +105,7 @@ def publish():
                 sp.run(['gh','release','upload',tag,str(file)],check=True)
                 print(name, seconds, 'seconds', flush=True)
             post['audioUrl'] = ROOT + tag + '/' + name
+            verify_track(post, file)
     EDITION.write_text(json.dumps(data, ensure_ascii=False, indent=2)+'\n')
 
 
