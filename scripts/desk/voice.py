@@ -30,10 +30,13 @@ def script(post):
             paragraphs.extend(block['items'])
     for line in paragraphs:
         line = re.sub(r'https?://\S+', '', line).replace('→', ' to ').replace('\u0336', '')
-        line = re.sub(r'\bOpenAI\b', 'Open A I', line)
+        # eSpeak weakens a standalone A to a schwa. Keep AI as one initialism.
+        line = re.sub(r'\bOpenAI\b', 'Open AI', line)
         line = re.sub(r'\bOpenRouter\b', 'Open Router', line)
-        line = re.sub(r'\b(Chat)?(AI|GPT|API|LLM|GPU|CPU|CEO|ASR|TTS|MIT|ML|URL)(s?)\b',
-                      lambda m: (m[1] or '') + ' ' + ' '.join(m[2]) + m[3], line)
+        line = re.sub(r'\bDenis Villeneuve\b', 'Dennee Veel-nuv', line)
+        line = re.sub(r'\bVilleneuve\b', 'Veel-nuv', line)
+        line = re.sub(r'\b(Chat)?(GPT|API|LLM|GPU|CPU|CEO|ASR|TTS|MIT|ML|URL)(s?)\b',
+                      lambda m: (m[1] or '') + ' ' + '-'.join(m[2]) + m[3], line)
         line = re.sub(r'(?<=\d),(?=\d{3}\b)', '', line)
         line = re.sub(r'\s+', ' ', line).strip()
         if line:
