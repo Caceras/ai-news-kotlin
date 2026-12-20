@@ -1,0 +1,25 @@
+name: Record the checked launch edition
+on:
+  push:
+    branches: [codex/desk-edition]
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          cp launch-copy.json content/posts.json
+          bash scripts/desk/audio.sh
+          git add content/posts.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Attach checked recordings'
+          git push origin HEAD:codex/desk-edition
+        env:
+          GH_TOKEN: ${{ github.token }}
