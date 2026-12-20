@@ -26,8 +26,7 @@ import com.caceras.aibrief.data.NewsCategory
 import com.caceras.aibrief.data.PostBlock
 import com.caceras.aibrief.data.StoryFormat
 import com.caceras.aibrief.ui.components.ArticleReader
-import com.caceras.aibrief.ui.components.DesignedCard
-import com.caceras.aibrief.ui.components.OpinionCard
+import com.caceras.aibrief.ui.components.RowCard
 import com.caceras.aibrief.ui.theme.AiBriefTheme
 import com.caceras.aibrief.update.UpdateState
 import java.time.Duration
@@ -74,10 +73,10 @@ class Snaps {
     private fun feed(at: Int = 0, name: String? = null) = paparazzi.snapshot(name) {
         AiBriefTheme {
             Column(Modifier.fillMaxSize()) {
-                Masthead(false, true, NewsCategory.ALL, {}, {}, {}, {})
+                Masthead({}, {})
                 androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
                     FeedScreen(NewsUiState(edition, emptyList(), freshness = FeedFreshness.LIVE, extras = extras), UpdateState.Idle,
-                        rememberLazyListState(at), false, "", {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+                        rememberLazyListState(at), false, "", {}, {}, {}, {}, {}, {}, {}, {})
                 }
                 BottomNavigation(NavTab.HOME) {}
             }
@@ -97,14 +96,14 @@ class Snaps {
 
     @Test fun saved() = paparazzi.snapshot {
         AiBriefTheme { Column(Modifier.fillMaxSize()) {
-            Masthead(false, false, NewsCategory.ALL, {}, {}, null, null)
+            Masthead({}, null)
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-                ExploreScreen(NewsUiState(edition, edition.take(2), extras = extras), rememberLazyListState(), {}, {}, {}, {}) }
+                ExploreScreen(NewsUiState(edition, edition.take(2), extras = extras), rememberLazyListState(), {}, {}, {}) }
             BottomNavigation(NavTab.EXPLORE) {} } }
     }
     @Test fun about() = paparazzi.snapshot {
         AiBriefTheme { Column(Modifier.fillMaxSize()) {
-            Masthead(false, false, NewsCategory.ALL, {}, {}, null, null)
+            Masthead({}, null)
             androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { AboutScreen(rememberLazyListState(), 0, {}) }
             BottomNavigation(NavTab.ABOUT) {} } }
     }
@@ -112,15 +111,15 @@ class Snaps {
     @Test fun readerOpinion() = reader(edition[6])
     @Test fun readerSponsored() = reader(edition[11])
 
-    /** The designed cards at the largest system font size, where fixed shapes clip text. */
+    /** Story rows at the largest system font size, where fixed shapes clip text. */
     @Test fun largeText() {
         paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_6.copy(screenHeight = 2400, softButtons = false, fontScale = 2f))
         paparazzi.snapshot {
             // Scrolls like the feed, so the second card is measured at its full height
             // instead of being squeezed into what is left of the screen.
             AiBriefTheme { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                DesignedCard(edition[8].copy(title = "A practical guide to choosing an AI model for a small business"), Modifier.padding(16.dp)) {}
-                DesignedCard(edition[11].copy(title = "Build and ship your first AI agent in one afternoon"), Modifier.padding(16.dp)) {}
+                RowCard(edition[8].copy(title = "A practical guide to choosing an AI model for a small business")) {}
+                RowCard(edition[11].copy(title = "Build and ship your first AI agent in one afternoon")) {}
             } }
         }
     }

@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Validate the edition, or publish a draft supplied by the owner workflow."""
 import argparse
+import gzip
+import io
+import base64
 from datetime import datetime, timezone
 import json
 import os
@@ -13,7 +16,7 @@ POSTS = ROOT / "content/posts.json"
 CATEGORIES = {"RESEARCH", "PRODUCTS", "POLICY", "BUILDERS", "ALL"}
 # Story formats and card themes the app knows. Each has one fixed look in the
 # app (docs/DESIGN_SYSTEM.md); a post chooses one and never carries styling.
-FORMATS = {"NEWS", "BREAKING", "EXPLAINER", "OPINION", "GUIDE", "SPONSORED", "REVIEW"}
+FORMATS = {"NEWS", "BREAKING", "EXPLAINER", "OPINION", "GUIDE", "SPONSORED", "REVIEW", "RELEASE", "RUMOUR", "EVALUATION", "BENCHMARK", "COMPANY"}
 THEMES = {"SKY", "LILAC", "MINT", "PEACH", "OCEAN", "INDIGO", "BLUSH", "NAVY"}
 # Headline-style limits: short enough to read at a glance on a phone.
 TITLE_LIMIT = 120
@@ -156,6 +159,19 @@ def validate_presentation(post, author, published):
 def validate_extras(extras):
     """The front page's data modules must always say where their figures come from."""
     require(isinstance(extras, dict), "Extras must be an object")
+    directory = extras.get("directory")
+    if directory is not None:
+        with gzip.GzipFile(fileobj=io.BytesIO(base64.b64decode(directory["gzip"]))) as stream:
+            raw = stream.read(2 * 1024 * 1024 + 1)
+        require(len(raw) <= 2 * 1024 * 1024, "Directory is too large")
+        entries = json.loads(raw)
+        require(len(set(row["id"] for row in entries)) == len(entries), "Duplicate model ID")
+        require(sum("url" not in row for row in entries) == directory["count"], "Incomplete directory")
+        for model in entries:
+            for field in ("name", "maker", "input", "output", "id"):
+                text(model[field], field, 250)
+            if "url" in model:
+                https_url(model["url"])
     for name in ("rankings", "radar"):
         module = extras.get(name)
         if module is None:
@@ -221,7 +237,7 @@ def build_post(draft, identifier, date):
         "blocks": blocks,
     }
     for key in ("imageUrl", "kicker", "gallery", "authorImageUrl", "authorRole", "theme", "sponsor",
-                "sourceIssue"):
+                "sourceIssue", "rating", "imageCredit"):
         if draft.get(key):
             post[key] = draft[key]
     return post

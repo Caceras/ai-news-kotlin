@@ -85,7 +85,8 @@ data class NewsArticle(
 
     /** [searchableText] plus sponsor and kicker, folded by [StorySearch] once per article. */
     internal val foldedText: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
-        StorySearch.fold(listOfNotNull(searchableText, sponsor, kicker).joinToString(" "))
+        StorySearch.fold(listOfNotNull(searchableText, sponsor, kicker, format.label, category.label, authorRole, series?.title,
+            "op ed columnist".takeIf { format == StoryFormat.OPINION }).joinToString(" "))
     }
 
     internal val foldedTitle: String by lazy(LazyThreadSafetyMode.PUBLICATION) { StorySearch.fold(title) }
@@ -168,9 +169,16 @@ class NewsRepository(context: Context) {
         OwnerPosts.published(raw).map { it.toArticle() }
 
     /** Reads assets and preferences from disk, so callers run it off the main thread. */
+    private fun extrasFor(raw: String): EditionExtras {
+        val extras = EditionExtras.parse(raw)
+        if (extras.directory != null || raw == bundledPosts) return extras
+        return extras.copy(directory = EditionExtras.parse(bundledPosts).directory)
+    }
+
     fun initialLoad(): NewsLoad {
         val raw = localPostsRaw()
-        val posts = visiblePosts(raw)
+        val extras = extrasFor(raw)
+        val posts = visiblePosts(raw) + listOfNotNull(extras.directory?.briefing())
         val feedCache = if (BuildConfig.EXTERNAL_FEEDS_ENABLED) {
             cachedArticles().orEmpty().filterNot { it.id.startsWith("post-") }
         } else emptyList()
@@ -181,7 +189,7 @@ class NewsRepository(context: Context) {
             articles = articles.ifEmpty { visiblePosts(bundledPosts).ifEmpty { SeedArticles.create() } },
             freshness = if (hasCache && articles.isNotEmpty()) FeedFreshness.CACHED else FeedFreshness.OFFLINE,
             updatedAt = cachedAt(),
-            extras = EditionExtras.parse(raw),
+            extras = extras,
         )
     }
 
@@ -224,7 +232,8 @@ class NewsRepository(context: Context) {
             }
         }
         val raw = postDocument ?: localPostsRaw()
-        val posts = visiblePosts(raw)
+        val extras = extrasFor(raw)
+        val posts = visiblePosts(raw) + listOfNotNull(extras.directory?.briefing())
         val feedArticles = if (BuildConfig.EXTERNAL_FEEDS_ENABLED) {
             (liveArticles + cachedArticles().orEmpty().filterNot { it.id.startsWith("post-") })
                 .distinctBy { it.id }.sortedByDescending { it.publishedAt }.take(MAX_ARTICLES)
@@ -242,7 +251,7 @@ class NewsRepository(context: Context) {
                 else -> FeedFreshness.OFFLINE
             },
             updatedAt = cachedAt(),
-            extras = EditionExtras.parse(raw),
+            extras = extras,
         )
     }
 

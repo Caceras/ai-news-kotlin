@@ -31,7 +31,8 @@ publisher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(publisher)
 
 FORMATS = {"news": "NEWS", "breaking": "BREAKING", "explainer": "EXPLAINER", "opinion": "OPINION",
-           "guide": "GUIDE", "sponsored": "SPONSORED"}
+           "release": "RELEASE", "rumour": "RUMOUR", "company": "COMPANY",
+           "evaluation": "EVALUATION", "benchmark": "BENCHMARK", "review": "REVIEW", "guide": "GUIDE", "sponsored": "SPONSORED"}
 
 
 def sections(body):
@@ -140,6 +141,8 @@ def draft_from_issue(body, number, token):
     draft = {
         "sourceIssue": number,
         "format": kind,
+        "rating": int(form.get("rating") or 0) if kind == "REVIEW" else None,
+        "imageCredit": form.get("image credit") or None,
         "category": (form.get("topic") or "ALL").split()[0].upper(),
         "title": form.get("headline"),
         "kicker": form.get("kicker") or None,

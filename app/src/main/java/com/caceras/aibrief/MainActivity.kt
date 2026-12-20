@@ -1,5 +1,7 @@
 package com.caceras.aibrief
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -7,7 +9,6 @@ import androidx.core.net.toUri
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.ReportDrawnWhen
@@ -20,11 +21,9 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,8 +44,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.lazy.LazyListState
@@ -54,17 +51,12 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.BookmarkRemove
 import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Explore
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Newspaper
-import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -86,7 +78,6 @@ import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -95,7 +86,6 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -128,17 +118,9 @@ import com.caceras.aibrief.data.NewsCategory
 import com.caceras.aibrief.data.StorySearch
 import com.caceras.aibrief.ui.components.ArticleImageCache
 import com.caceras.aibrief.ui.components.ArticleReader
-import com.caceras.aibrief.ui.components.BrandMark
 import com.caceras.aibrief.ui.components.rememberLinkOpener
-import com.caceras.aibrief.ui.components.DesignedCard
-import com.caceras.aibrief.ui.components.HeadlineCard
 import com.caceras.aibrief.ui.components.LocalReadStories
 import com.caceras.aibrief.ui.components.LeadStory
-import com.caceras.aibrief.ui.components.OpinionRail
-import com.caceras.aibrief.ui.components.PairCards
-import com.caceras.aibrief.ui.components.RadarModule
-import com.caceras.aibrief.ui.components.RankingsModule
-import com.caceras.aibrief.ui.components.SeriesRail
 import com.caceras.aibrief.ui.components.RowCard
 import com.caceras.aibrief.ui.components.Rule
 import com.caceras.aibrief.ui.components.SectionRibbon
@@ -154,9 +136,6 @@ import com.caceras.aibrief.update.UpdateManifest
 import com.caceras.aibrief.update.UpdateState
 import com.caceras.aibrief.update.UpdateViewModel
 import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -168,8 +147,7 @@ private const val CONTACT_URL = "https://github.com/Caceras/ai-news-kotlin/blob/
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // The masthead is dark in both themes, so the status bar always uses light icons.
-        enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT))
+        enableEdgeToEdge()
         setContent {
             AiBriefTheme {
                 val newsViewModel: NewsViewModel = viewModel(factory = NewsViewModel.Factory)
@@ -203,7 +181,7 @@ private fun rememberNow(): Instant {
     return now
 }
 
-private enum class NavTab(val label: String) { HOME("Latest"), EXPLORE("Explore"), ABOUT("About") }
+private enum class NavTab(val label: String) { HOME("News"), MODELS("Models"), EXPLORE("Saved"), ABOUT("About") }
 
 @Composable
 private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewModel) {
@@ -247,6 +225,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
         pageCount = { NavTab.entries.size })
     val scope = rememberCoroutineScope()
     val homeListState = rememberLazyListState()
+    val modelsListState = rememberLazyListState()
     val exploreListState = rememberLazyListState()
     val aboutListState = rememberLazyListState()
     val snackbar = remember { SnackbarHostState() }
@@ -264,6 +243,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
         if (tab == currentTab) {
             val list = when (tab) {
                 NavTab.HOME -> homeListState
+                NavTab.MODELS -> modelsListState
                 NavTab.EXPLORE -> exploreListState
                 NavTab.ABOUT -> aboutListState
             }
@@ -291,7 +271,10 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
             readerTrail = ReaderTrail()
         }
     }
-    LaunchedEffect(pagerState.settledPage) { currentTab = NavTab.entries[pagerState.settledPage] }
+    LaunchedEffect(pagerState.settledPage) {
+        currentTab = NavTab.entries[pagerState.settledPage]
+        if (currentTab != NavTab.HOME) { searchShown = false; query = ""; keyboard?.hide() }
+    }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
         viewModel.refreshIfStale()
         (updateState as? UpdateState.NeedsPermission)?.let { updateViewModel.retryInstall(it.apk) }
@@ -309,7 +292,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
             if (shelfIndex < 0) {
-                snackbar.showSnackbar("Saved for offline reading, in Explore",
+                snackbar.showSnackbar("Saved for offline reading",
                     duration = SnackbarDuration.Short)
             } else if (snackbar.showSnackbar("Removed from your reading list",
                     actionLabel = "Undo", duration = SnackbarDuration.Short) ==
@@ -366,7 +349,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     // down under the navigation bar; content respects system bars, cutouts and
     // the keyboard.
     val bottomInset = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
-    Box(Modifier.fillMaxSize().background(c.masthead)
+    Box(Modifier.fillMaxSize().background(c.paper)
         .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top).asPaddingValues())) {
         Box(Modifier.fillMaxSize().background(c.paper)
             .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).asPaddingValues())) {
@@ -420,13 +403,6 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                     Column(Modifier.fillMaxSize().then(if (keyboardVisible) Modifier.windowInsetsPadding(bottomInset)
                         else Modifier)) {
                         Masthead(
-                            isRefreshing = state.isRefreshing,
-                            showTopics = currentTab == NavTab.HOME && !searchShown,
-                            selectedCategory = state.selectedCategory,
-                            onSelectCategory = { category ->
-                                viewModel.selectCategory(category)
-                                scope.launch { homeListState.scrollToItem(0) }
-                            },
                             onHome = { selectTab(NavTab.HOME) },
                             onSearch = if (currentTab == NavTab.HOME) ({
                                 searchShown = !searchShown
@@ -435,13 +411,10 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                                 else keyboard?.hide()
                                 scope.launch { homeListState.scrollToItem(0) }
                             }) else null,
-                            onRefresh = if (currentTab == NavTab.HOME) ({
-                                viewModel.refresh(userRequested = true); updateViewModel.checkForUpdate()
-                            }) else null,
                         )
                         CompositionLocalProvider(LocalReadStories provides state.readIds) {
                             HorizontalPager(state = pagerState, modifier = Modifier.weight(1f),
-                                beyondViewportPageCount = 1) { page ->
+                                beyondViewportPageCount = 0) { page ->
                                 when (NavTab.entries[page]) {
                                     NavTab.HOME -> FeedScreen(state, updateState, homeListState,
                                         searchShown, query,
@@ -459,17 +432,15 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                                         onInstallUpdate = updateViewModel::downloadAndInstall,
                                         onGrantInstallPermission = updateViewModel::requestInstallPermission,
                                         onDismissUpdate = updateViewModel::dismiss,
-                                        onAbout = { selectTab(NavTab.ABOUT) },
-                                        onExplore = { selectTab(NavTab.EXPLORE) },
-                                        onOpenUrl = openLink,
-                                        onShowAllTopics = { viewModel.selectCategory(NewsCategory.ALL) },
+                                        onModels = { selectTab(NavTab.MODELS) },
                                         onRefresh = {
                                             viewModel.refresh(userRequested = true); updateViewModel.checkForUpdate()
                                         })
+                                    NavTab.MODELS -> ModelsScreen(state.extras, modelsListState, openLink,
+                                        state.isRefreshing, onRefresh = { viewModel.refresh(userRequested = true) })
                                     NavTab.EXPLORE -> ExploreScreen(state, exploreListState,
                                         onOpenArticle = ::openFromFeed,
                                         onRemoveSaved = ::toggleSaved,
-                                        onOpenUrl = openLink,
                                         onBrowse = { selectTab(NavTab.HOME) })
                                     NavTab.ABOUT -> AboutScreen(aboutListState,
                                         readCount = state.readIds.size,
@@ -483,71 +454,23 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
             }
             SnackbarHost(snackbar, Modifier.align(Alignment.BottomCenter).windowInsetsPadding(bottomInset)
                 .padding(start = Space.gutter, end = Space.gutter,
-                    bottom = if (selectedArticle == null && !keyboardVisible) 78.dp else Space.gutter))
+                    bottom = if (selectedArticle == null && !keyboardVisible) 64.dp else Space.gutter))
         }
     }
 }
 
-/** The navy bar: wordmark, search, refresh, and the topic tabs on the front page. */
 @Composable
-private fun Masthead(
-    isRefreshing: Boolean,
-    showTopics: Boolean,
-    selectedCategory: NewsCategory,
-    onSelectCategory: (NewsCategory) -> Unit,
-    onHome: () -> Unit,
-    onSearch: (() -> Unit)?,
-    onRefresh: (() -> Unit)?,
-) {
+private fun Masthead(onHome: () -> Unit, onSearch: (() -> Unit)?) {
     val c = Brief.colors
-    Column(Modifier.fillMaxWidth().background(c.masthead)) {
-        Row(Modifier.fillMaxWidth().padding(start = Space.gutter, end = Space.xs),
-            verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.weight(1f).minimumInteractiveComponentSize()
-                .clickable(role = Role.Button, onClickLabel = "Go to latest stories", onClick = onHome),
-                verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(width = 22.dp, height = 18.dp).background(c.ribbonLabel, BriefShapes.thumb))
-                Spacer(Modifier.width(Space.s))
-                Text("AI Brief", style = Brief.type.wordmark, color = c.onMasthead)
-            }
-            if (onSearch != null) IconButton(onClick = onSearch) {
-                Icon(Icons.Outlined.Search, "Search articles", tint = c.onMasthead)
-            }
-            if (onRefresh != null) IconButton(onClick = onRefresh, enabled = !isRefreshing) {
-                if (isRefreshing) CircularProgressIndicator(Modifier.size(18.dp), color = c.onMasthead,
-                    strokeWidth = 2.dp)
-                else Icon(Icons.Outlined.Refresh, "Refresh edition", tint = c.onMasthead)
-            }
-        }
-        if (showTopics) TopicTabs(selectedCategory, onSelectCategory)
-    }
-}
-
-@Composable
-private fun TopicTabs(selected: NewsCategory, onSelect: (NewsCategory) -> Unit) {
-    val c = Brief.colors
-    val haptic = LocalHapticFeedback.current
-    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).selectableGroup()
-        .padding(horizontal = Space.s)) {
-        NewsCategory.entries.forEach { category ->
-            val isSelected = category == selected
-            // The chosen topic scrolls into view, also when it changes without a tap
-            // on the row ("Show all topics", opening search).
-            val inView = remember { BringIntoViewRequester() }
-            LaunchedEffect(isSelected) { if (isSelected) inView.bringIntoView() }
-            Column(Modifier.width(IntrinsicSize.Max).widthIn(min = 48.dp).heightIn(min = 48.dp)
-                .bringIntoViewRequester(inView)
-                .selectable(selected = isSelected, role = Role.Tab) {
-                    if (!isSelected) haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onSelect(category)
-                }.padding(horizontal = Space.s), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(category.label.uppercase(Locale.US), style = Brief.type.tag,
-                    color = if (isSelected) c.onMasthead else c.onMasthead.copy(alpha = 0.66f),
-                    modifier = Modifier.padding(top = Space.m, bottom = Space.m))
-                Box(Modifier.fillMaxWidth().height(3.dp)
-                    .background(if (isSelected) c.ribbonLabel else c.masthead))
-            }
-        }
+    Row(Modifier.fillMaxWidth().background(c.paper).padding(horizontal = Space.s, vertical = Space.s),
+        verticalAlignment = Alignment.CenterVertically) {
+        Spacer(Modifier.width(Space.touch))
+        Text("AI Brief", style = Brief.type.wordmark, color = c.ink, textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f).minimumInteractiveComponentSize()
+                .clickable(role = Role.Button, onClickLabel = "Go to latest stories", onClick = onHome))
+        if (onSearch != null) IconButton(onClick = onSearch) {
+            Icon(Icons.Outlined.Search, "Search articles", tint = c.ink)
+        } else Spacer(Modifier.width(Space.touch))
     }
 }
 
@@ -561,23 +484,16 @@ private fun BottomNavigation(
     // The bar's colour continues under the system navigation bar; the tabs sit above it.
     Column(Modifier.background(c.card).windowInsetsPadding(bottomInset)) {
         Rule()
-        // A selectable group lets TalkBack read "tab 2 of 3".
-        Row(Modifier.fillMaxWidth().heightIn(min = 64.dp).selectableGroup()) {
+        Row(Modifier.fillMaxWidth().selectableGroup()) {
             NavTab.entries.forEach { tab ->
-                val isSelected = activeTab == tab
-                val color = if (isSelected) c.accent else c.inkMuted
-                Column(Modifier.weight(1f).heightIn(min = 64.dp)
-                    .selectable(selected = isSelected, role = Role.Tab) { onSelect(tab) }
-                    .padding(vertical = Space.s),
-                    horizontalAlignment = Alignment.CenterHorizontally,
+                val selected = activeTab == tab
+                Column(Modifier.weight(1f).heightIn(min = 56.dp)
+                    .selectable(selected, role = Role.Tab) { onSelect(tab) }
+                    .padding(vertical = Space.s), horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center) {
-                    Icon(when (tab) {
-                        NavTab.HOME -> Icons.Outlined.Newspaper
-                        NavTab.EXPLORE -> Icons.Outlined.Explore
-                        NavTab.ABOUT -> Icons.Outlined.Info
-                    }, null, Modifier.size(22.dp), tint = color)
+                    Text(tab.label, style = Brief.type.button, color = if (selected) c.ink else c.inkMuted)
                     Spacer(Modifier.height(Space.xs))
-                    Text(tab.label, style = Brief.type.tag, color = color)
+                    Box(Modifier.width(Space.l).height(Space.xxs).background(if (selected) c.ink else c.card))
                 }
             }
         }
@@ -599,11 +515,8 @@ private fun FeedScreen(
     onInstallUpdate: (UpdateManifest) -> Unit,
     onGrantInstallPermission: () -> Unit,
     onDismissUpdate: () -> Unit,
-    onAbout: () -> Unit,
+    onModels: () -> Unit,
     onRefresh: () -> Unit,
-    onExplore: () -> Unit,
-    onOpenUrl: (String) -> Unit,
-    onShowAllTopics: () -> Unit = {},
 ) {
     val c = Brief.colors
     val focus = remember { FocusRequester() }
@@ -617,25 +530,14 @@ private fun FeedScreen(
     val now = rememberNow()
     // Refiltered only when the edition, topic or query changes, not on every
     // recomposition such as the refresh indicator toggling.
-    val articles = remember(state.articles, state.selectedCategory, query) {
-        StorySearch.filter(state.articles.filter {
-            state.selectedCategory == NewsCategory.ALL || it.category == state.selectedCategory
-        }, query)
-    }
-    // The front page is recomposed into slots only when the stories change.
-    // Breaking news leaves the lead after a day, so the hour is part of the key.
-    val hour = now.epochSecond / 3600
-    // Rankings and the radar belong to the whole front page, not to one topic.
-    val modules = if (state.selectedCategory == NewsCategory.ALL) {
-        FeedModules(rankings = state.extras.rankings != null, radar = state.extras.radar != null)
-    } else FeedModules.NONE
-    val slots = remember(articles, hour, modules) { FeedLayout.compose(articles, now, modules) }
+    val articles = remember(state.articles, query) { StorySearch.filter(state.articles, query) }
+    val layout = remember(articles, now.epochSecond / 3600) { FeedLayout.compose(articles, now) }
     LaunchedEffect(searchShown) { if (searchShown) focus.requestFocus() }
 
     Column(Modifier.fillMaxSize().background(c.paper).wrapContentWidth().widthIn(max = Measure.page)) {
         if (searchShown) {
             OutlinedTextField(query, onQueryChange,
-                placeholder = { Text("Search AI Brief", style = Brief.type.deck) },
+                placeholder = { Text("Search stories, writers or topics", style = Brief.type.deck) },
                 leadingIcon = { Icon(Icons.Outlined.Search, null, Modifier.size(20.dp)) },
                 // With words typed, the cross clears them and keeps the keyboard up for
                 // another try; on an empty field it closes search.
@@ -681,84 +583,46 @@ private fun FeedScreen(
                         RowCard(article) { onOpenArticle(article) }
                     }
                 } else {
-                    items(slots, key = { it.key }, contentType = { it::class }) { slot ->
-                        when (slot) {
-                            // The lead's picture starts right under the masthead; the date follows the story.
-                            is FeedSlot.Lead -> Column {
-                                LeadStory(slot.article) { onOpenArticle(slot.article) }
-                                EditionLine(state, now)
-                            }
-                            is FeedSlot.Ribbon -> SectionRibbon(slot.title, breaking = slot.breaking)
-                            is FeedSlot.Headline -> Box(Modifier.padding(top = Space.s)) {
-                                HeadlineCard(slot.article) { onOpenArticle(slot.article) }
-                            }
-                            is FeedSlot.Pair -> Box(Modifier.padding(top = Space.s)) {
-                                PairCards(slot.left, slot.right, onOpenArticle)
-                            }
-                            is FeedSlot.Row -> RowCard(slot.article) { onOpenArticle(slot.article) }
-                            is FeedSlot.OpinionRail -> OpinionRail(slot.articles, onOpenArticle)
-                            is FeedSlot.Designed -> DesignedCard(slot.article, Modifier.padding(Space.gutter)) {
-                                onOpenArticle(slot.article)
-                            }
-                            is FeedSlot.SeriesRail -> SeriesRail(slot.parts, onOpenArticle)
-                            FeedSlot.Rankings -> state.extras.rankings?.let { rankings ->
-                                Box(Modifier.padding(top = Space.s)) {
-                                    RankingsModule(rankings, limit = 5, onOpenSource = { onOpenUrl(rankings.sourceUrl) },
-                                        onSeeAll = onExplore)
-                                }
-                            }
-                            FeedSlot.Radar -> state.extras.radar?.let { radar ->
-                                Box(Modifier.padding(top = Space.s)) {
-                                    RadarModule(radar, limit = 4, onOpenUrl = onOpenUrl, onSeeAll = onExplore)
-                                }
+                    layout.lead?.let { story ->
+                        item("lead-${story.id}") {
+                            LeadStory(story) { onOpenArticle(story) }
+                        }
+                    }
+                    if (layout.latest.isNotEmpty()) item("latest") {
+                        Row(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.l, top = Space.xl, bottom = Space.xs),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Text("Latest", style = Brief.type.headlineSmall, color = c.ink,
+                                modifier = Modifier.weight(1f).semantics { heading() })
+                            if (state.freshness != com.caceras.aibrief.data.FeedFreshness.LIVE) {
+                                Text(editionLabel(state.freshness, state.lastUpdated, now),
+                                    style = Brief.type.meta, color = c.inkMuted)
                             }
                         }
+                    }
+                    items(layout.latest, key = { "story-${it.id}" }) { story ->
+                        RowCard(story) { onOpenArticle(story) }
                     }
                 }
                 if (articles.isEmpty()) {
                     if (state.isLoading) item("loading") { LoadingIndicator() }
                     else item("empty") {
-                        val copy = emptyFeedCopy(query, state.selectedCategory)
+                        val copy = emptyFeedCopy(query, NewsCategory.ALL)
                         Column(Modifier.fillMaxWidth().padding(horizontal = Space.xl, vertical = Space.section)) {
                             Text(copy.title, style = Brief.type.headline, color = c.ink)
                             Spacer(Modifier.height(Space.m))
                             Text(copy.hint, style = Brief.type.deck, color = c.inkMuted)
-                            if (copy.showAllTopics) {
-                                Spacer(Modifier.height(Space.l))
-                                PrimaryButton("Show all topics", onShowAllTopics)
-                            }
                         }
                     }
                 }
-                if (!searchShown) item("editorial-note") {
-                    Column(Modifier.fillMaxWidth().padding(top = Space.xl).background(c.masthead)
-                        .padding(horizontal = Space.gutter, vertical = Space.xl)) {
-                        BrandMark(c.onMasthead)
-                        Spacer(Modifier.height(Space.m))
-                        Text("Original writing. Primary sources. No noise.", style = Brief.type.headlineSmall,
-                            color = c.onMasthead)
-                        Text("Meet AI Brief  →", style = Brief.type.button, color = c.onMasthead,
-                            modifier = Modifier.minimumInteractiveComponentSize().spokenAs("Meet AI Brief")
-                                .clickable(role = Role.Button, onClick = onAbout))
-                    }
+                if (!searchShown) item("directory") {
+                    Text("Browse all models →", style = Brief.type.button, color = c.ink,
+                        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onModels)
+                            .padding(Space.l))
                 }
             }
             PullToRefreshDefaults.Indicator(state = pullState, isRefreshing = pullRefreshing,
                 modifier = Modifier.align(Alignment.TopCenter), containerColor = c.card, color = c.accent)
         }
-    }
-}
-
-@Composable
-private fun EditionLine(state: NewsUiState, now: Instant) {
-    val c = Brief.colors
-    val date = state.articles.maxOfOrNull { it.publishedAt }
-    Row(Modifier.fillMaxWidth().padding(horizontal = Space.gutter, vertical = Space.s),
-        verticalAlignment = Alignment.CenterVertically) {
-        Text(date?.let { DateTimeFormatter.ofPattern("EEEE d MMMM", Locale.US)
-            .withZone(ZoneId.systemDefault()).format(it).uppercase(Locale.US) } ?: "AI BRIEF",
-            style = Brief.type.tag, color = c.inkMuted, modifier = Modifier.weight(1f))
-        Text(editionLabel(state.freshness, state.lastUpdated, now), style = Brief.type.meta, color = c.inkMuted)
     }
 }
 
@@ -773,32 +637,20 @@ private fun PageHeader(title: String, subtitle: String) {
     }
 }
 
-/**
- * Everything beyond the day's front page: the reader's saved stories, every
- * series in order, the full model rankings and the radar.
- */
 @Composable
 private fun ExploreScreen(
     state: NewsUiState,
     listState: LazyListState,
     onOpenArticle: (NewsArticle) -> Unit,
     onRemoveSaved: (NewsArticle) -> Unit,
-    onOpenUrl: (String) -> Unit,
     onBrowse: () -> Unit,
 ) {
     val c = Brief.colors
     val saved = state.savedArticles
-    val series = remember(state.articles) {
-        state.articles.filter { it.series != null }.groupBy { it.series!!.id }.values
-            .map { parts -> parts.sortedBy { it.series!!.part } }
-    }
     LazyColumn(state = listState,
         modifier = Modifier.fillMaxSize().background(c.paper).wrapContentWidth().widthIn(max = Measure.page),
         contentPadding = PaddingValues(bottom = Space.xxl)) {
         item("header") {
-            PageHeader("Explore", "Your saved stories, our series, and the models everyone is talking about.")
-        }
-        item("saved-ribbon") {
             SectionRibbon(if (saved.isEmpty()) "Saved" else "Saved · ${saved.size}")
         }
         items(saved, key = { "saved-${it.id}" }) { article ->
@@ -820,22 +672,6 @@ private fun ExploreScreen(
                 }
             }
             Box(Modifier.padding(Space.gutter)) { PrimaryButton("Explore the latest", onBrowse) }
-        }
-        series.forEach { parts ->
-            val title = parts.first().series!!.title
-            item("series-$title") {
-                SectionRibbon("Series: $title")
-                SeriesRail(parts, onOpenArticle)
-            }
-        }
-        state.extras.rankings?.let { rankings ->
-            item("rankings") {
-                RankingsModule(rankings, limit = rankings.entries.size,
-                    onOpenSource = { onOpenUrl(rankings.sourceUrl) }, onSeeAll = null)
-            }
-        }
-        state.extras.radar?.let { radar ->
-            item("radar") { RadarModule(radar, limit = radar.entries.size, onOpenUrl = onOpenUrl, onSeeAll = null) }
         }
     }
 }
@@ -941,7 +777,7 @@ private fun AboutScreen(listState: LazyListState, readCount: Int, onClearReadHis
             SectionRibbon("Privacy")
             AboutSection("No accounts, no tracking",
                 "No accounts, advertising SDKs or analytics trackers. Saved articles, the stories you have opened " +
-                    "and search queries stay on this device. The app fetches our public edition and article images " +
+                    "and search queries stay on this device. Listen uses your Android speech engine. The app fetches our edition, model data and images " +
                     "over HTTPS, so hosting providers receive normal connection data such as your IP address. Clear " +
                     "app storage or uninstall to delete saved articles and caches.",
                 "Read the privacy policy" to { openLink(PRIVACY_URL) })

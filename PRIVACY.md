@@ -1,6 +1,6 @@
 # AI Brief Privacy Policy
 
-Effective date: 3 October 2026
+Effective date: 20 December 2026
 
 AI Brief (Android package `com.caceras.aibrief`) is published by Caceras. Contact for privacy, editorial corrections and support: rikicaceras@gmail.com.
 
@@ -16,7 +16,7 @@ We do not upload your bookmarks, reading history, or search queries. Local data 
 
 ## Network requests and hosting
 
-The launch edition downloads the public editorial edition from GitHub’s raw content hosting over HTTPS. If a story has a cover image, the app requests it from the image URL chosen by the publisher. The bundled illustrative artwork needs no image request. The Play-compatible edition does not request third-party RSS feeds.
+When you tap Listen, AI Brief passes the public article text to your configured Android text-to-speech engine. Depending on your installed voice and engine settings, the speech provider may process text online. AI Brief does not record audio. The app downloads public articles, model listings and rankings from GitHub’s raw content hosting over HTTPS. If a story has a cover image, the app requests it from the image URL chosen by the publisher. The bundled illustrative artwork needs no image request. The Play-compatible edition does not request third-party RSS feeds.
 
 Normal Internet requests disclose connection information to the receiving host, including the requesting IP address, the requested URL, the request time, and an app user-agent. Hosting providers may retain this information for content delivery, reliability, security and abuse prevention under their own policies. We do not use these requests to build reader profiles or to show targeted advertising. Provider retention is controlled by the provider, not by clearing app storage.
 

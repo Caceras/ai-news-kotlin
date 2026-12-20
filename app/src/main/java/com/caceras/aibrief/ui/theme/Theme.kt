@@ -75,16 +75,16 @@ data class BriefColors(
 )
 
 internal val LightBrief = BriefColors(
-    paper = Color(0xFFF1F2F4),
+    paper = Color(0xFFFFFFFF),
     card = Color(0xFFFFFFFF),
     ink = Color(0xFF0B0D12),
     inkMuted = Color(0xFF5A606B),
-    rule = Color(0xFFE2E4E8),
+    rule = Color(0xFFEAEAEA),
     masthead = Color(0xFF0A1F44),
     onMasthead = Color(0xFFFFFFFF),
     mastheadAction = Color(0xFF7FA5FF),
     ribbonLabel = Color(0xFF2A66F5),
-    accent = Color(0xFF1F55E0),
+    accent = Color(0xFF151515),
     onAccent = Color(0xFFFFFFFF),
     breaking = Color(0xFFD7262E),
     onBreaking = Color(0xFFFFFFFF),
@@ -99,7 +99,7 @@ internal val LightBrief = BriefColors(
 
 internal val DarkBrief = BriefColors(
     paper = Color(0xFF0B0D12),
-    card = Color(0xFF151922),
+    card = Color(0xFF0B0D12),
     ink = Color(0xFFF2F3F5),
     inkMuted = Color(0xFF9AA1AD),
     rule = Color(0xFF262B36),
@@ -212,30 +212,30 @@ data class BriefType(
 )
 
 private val BriefTypeScale = BriefType(
-    display = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 31.sp,
-        lineHeight = 34.sp, letterSpacing = (-0.8).sp, lineHeightStyle = Tight),
+    display = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 27.sp,
+        lineHeight = 31.sp, letterSpacing = (-0.8).sp, lineHeightStyle = Tight),
     headline = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 25.sp,
         lineHeight = 28.sp, letterSpacing = (-0.6).sp, lineHeightStyle = Tight),
     headlineSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
         lineHeight = 22.sp, letterSpacing = (-0.4).sp, lineHeightStyle = Tight),
-    rowTitle = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 17.sp,
+    rowTitle = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Medium, fontSize = 17.sp,
         lineHeight = 21.sp, letterSpacing = (-0.2).sp),
     deck = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 20.sp),
     label = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp,
         lineHeight = 16.sp, letterSpacing = 1.2.sp),
     tag = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 11.sp,
         lineHeight = 14.sp, letterSpacing = 1.0.sp),
-    meta = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 12.sp, lineHeight = 16.sp),
+    meta = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
     body = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 17.sp,
-        lineHeight = 27.sp, letterSpacing = 0.1.sp),
+        lineHeight = 30.sp, letterSpacing = 0.1.sp),
     bodyHeading = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp,
         lineHeight = 26.sp, letterSpacing = (-0.3).sp),
     wordmark = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 23.sp,
         lineHeight = 26.sp, letterSpacing = (-0.6).sp),
-    pageTitle = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 31.sp,
-        lineHeight = 34.sp, letterSpacing = (-0.8).sp),
+    pageTitle = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 27.sp,
+        lineHeight = 31.sp, letterSpacing = (-0.8).sp),
     opinionHeadline = TextStyle(fontFamily = Serif, fontWeight = FontWeight.SemiBold, fontSize = 30.sp,
-        lineHeight = 34.sp, letterSpacing = (-0.4).sp),
+        lineHeight = 31.sp, letterSpacing = (-0.4).sp),
     opinionBody = TextStyle(fontFamily = Serif, fontWeight = FontWeight.Normal, fontSize = 19.sp,
         lineHeight = 30.sp),
     quote = TextStyle(fontFamily = Serif, fontWeight = FontWeight.Normal, fontStyle = FontStyle.Italic,
@@ -260,6 +260,7 @@ object Space {
     val xl = 24.dp
     val xxl = 32.dp
     val section = 40.dp
+    val touch = 48.dp
 }
 
 /** Widest content on large screens: tablets, foldables and landscape phones. */

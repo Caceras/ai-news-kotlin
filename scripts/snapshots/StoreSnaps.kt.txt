@@ -97,10 +97,10 @@ class StoreSnaps {
     private fun feed(name: String, scrolledTo: Int = 0) = paparazzi.snapshot(name) {
         AiBriefTheme {
             Column(Modifier.fillMaxSize()) {
-                Masthead(false, true, NewsCategory.ALL, {}, {}, {}, {})
+                Masthead({}, {})
                 Box(Modifier.weight(1f)) {
-                    FeedScreen(NewsUiState(edition, emptyList(), freshness = FeedFreshness.LIVE, extras = extras),
-                        UpdateState.Idle, rememberLazyListState(scrolledTo), false, "", {}, {}, {}, {}, {}, {}, {}, {}, {}, {})
+                    FeedScreen(NewsUiState(listOfNotNull(extras.directory?.briefing()) + edition, emptyList(), freshness = FeedFreshness.LIVE, extras = extras),
+                        UpdateState.Idle, rememberLazyListState(scrolledTo), false, "", {}, {}, {}, {}, {}, {}, {}, {})
                 }
                 BottomNavigation(NavTab.HOME) {}
             }
@@ -117,8 +117,8 @@ class StoreSnaps {
 
     @Test fun store04Explore() = paparazzi.snapshot("04-explore") {
         AiBriefTheme { Column(Modifier.fillMaxSize()) {
-            Masthead(false, false, NewsCategory.ALL, {}, {}, null, null)
-            Box(Modifier.weight(1f)) { ExploreScreen(NewsUiState(edition, edition.take(2), extras = extras), rememberLazyListState(), {}, {}, {}, {}) }
+            Masthead({}, null)
+            Box(Modifier.weight(1f)) { ExploreScreen(NewsUiState(edition, edition.take(2), extras = extras), rememberLazyListState(), {}, {}, {}) }
             BottomNavigation(NavTab.EXPLORE) {} } }
     }
 

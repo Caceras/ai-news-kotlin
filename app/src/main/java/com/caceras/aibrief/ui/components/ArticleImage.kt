@@ -155,6 +155,18 @@ object ArticleImageCache {
         }
         if (!url.startsWith("http")) return@withContext null
 
+        // The APK carries published covers under their immutable filenames.
+        val prefix = "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/"
+        if (url.startsWith(prefix)) {
+            val name = url.removePrefix(prefix)
+            if (name.matches(Regex("""(logos/)?[a-zA-Z0-9_-]+[.](webp|png)"""))) {
+                runCatching { context.assets.open("covers/$name").use { decodeBytesSafely(it.readBytes(), size) } }
+                    .getOrNull()?.let { bitmap ->
+                        return@withContext DecodedImage(bitmap, size).also { keep(url, it) }
+                    }
+            }
+        }
+
         // 2. Check disk cache
         val diskCacheDir = File(context.cacheDir, "article_images").apply { if (!exists()) mkdirs() }
         val diskKey = hashKey(url)

@@ -22,16 +22,32 @@ body:
     id: format
     attributes:
       label: Story type
-      description: Each type has one fixed look in the app. News is the default.
+      description: Choose the label readers should see.
       options:
-        - News (photo on top, big headline)
-        - Breaking (collage of up to 3 pictures, red label, leads the app for 24 h)
-        - Explainer (background on a topic)
-        - Opinion (signed column with portrait)
-        - Guide (designed card, our own playbooks)
-        - Sponsored (designed card, always labelled with the sponsor)
+        - News
+        - Breaking (leads for 24 hours)
+        - Release
+        - Company
+        - Rumour (unconfirmed, cite the source)
+        - Evaluation
+        - Benchmark
+        - Review (requires rating)
+        - Explainer
+        - Opinion (signed column or op-ed)
+        - Guide
+        - Sponsored (name the sponsor)
     validations:
       required: true
+  - type: input
+    id: rating
+    attributes:
+      label: Rating
+      description: For reviews only, enter an integer from 1 to 5.
+  - type: input
+    id: credit
+    attributes:
+      label: Image credit
+      description: Credit for the cover you have permission to publish.
   - type: dropdown
     id: topic
     attributes:
@@ -81,11 +97,6 @@ body:
       label: Author role
       description: Optional, such as "Columnist" or "Founder, Hundisar.se".
   - type: textarea
-    id: portrait
-    attributes:
-      label: Author photo
-      description: Opinion only. Paste a portrait; it is cropped square and set on a coloured shape.
-  - type: textarea
     id: story
     attributes:
       label: Story
@@ -102,20 +113,6 @@ body:
       description: One per line, as "Label | https://link" or just the link. At least one is required.
     validations:
       required: true
-  - type: dropdown
-    id: theme
-    attributes:
-      label: Card colour
-      description: Guide and Sponsored only. Leave empty to pick one automatically.
-      options:
-        - SKY
-        - LILAC
-        - MINT
-        - PEACH
-        - BLUSH
-        - OCEAN
-        - INDIGO
-        - NAVY
   - type: input
     id: sponsor
     attributes:

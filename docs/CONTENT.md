@@ -1,18 +1,15 @@
 # Publishing original posts
 
-The launch edition carries original writing published by AI Brief. External RSS
-feeds are disabled until their reuse permissions are checked.
-
-**Delivery status (4 October 2026):** the [publishing workflow](https://github.com/Caceras/ai-news-kotlin/actions/workflows/publish-post.yml), nine-article edition and featured image files are live on GitHub. The mobile editor is committed under `docs/editor.html`; GitHub Pages activation is still denied with HTTP 403 because the connection lacks the required site-settings access. Use the workflow directly while Pages is unavailable.
+AI Brief publishes original writing with credited images and sources. The app adds an automated OpenRouter listing roundup. External RSS remains disabled.
 
 ## Publish from your phone: the issue form
 
-This is the newsroom while the app is on Google Play. No app update is needed.
+Changes to the edition reach installed apps on refresh.
 
 1. Open **[New issue → Publish a story](https://github.com/Caceras/ai-news-kotlin/issues/new?template=publish-story.yml)**
    in the GitHub app or a browser.
-2. Pick the story type (News, Breaking, Explainer, Opinion, Guide, Sponsored), the topic, and fill in the
-   headline, deck, story and sources. Paste pictures straight into the Pictures, Author photo or Story fields.
+2. Pick the story type (News, Breaking, Release, Company, Rumour, Evaluation, Benchmark, Review, Explainer, Opinion, Guide or Sponsored), the topic, and fill in the
+   headline, deck, story and sources. Paste pictures straight into the Pictures or Story fields.
 3. Submit. The **Publish from issue** workflow checks the story, saves the pictures (resized, as WebP, with
    location and camera data removed) into `content/media/`, commits `content/posts.json`, comments
    ✅ or ❌ with the reason, and closes the issue.
@@ -24,7 +21,9 @@ This is the newsroom while the app is on Google Play. No app update is needed.
 
 Only issues opened and edited by the repository owner are acted on. Anyone else's are ignored.
 
-Each story type has one fixed look, described in [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md). The checks that stop a
+Give a Review a rating of 1–5. Use Opinion for a signed column or op-ed. Rumours need a source and always display as unconfirmed in version 3. Keep uncertainty in the headline for older clients too. Cover credits appear below the image. No audio upload is required. Listen reads the headline, deck and prose in the reader, skipping links, embeds and image URLs.
+
+The [design system](DESIGN_SYSTEM.md) uses one reading layout. The checks that stop a
 story are: headline up to 120 characters, deck up to 220, kicker up to 24, at least one source link, a named
 person on every Opinion column, a named sponsor on every Sponsored post (and only there), a collage only on
 Breaking news (up to three pictures).
@@ -37,6 +36,12 @@ history and previously saved device copies keep it.
 The sections below describe the content format for developers.
 
 ---
+
+## Daily model refresh
+
+Run `python3 scripts/update-extras.py` and `python3 scripts/publish-post.py --validate`. The existing daily workflow does this at 06:17 UTC. The public OpenRouter all-output catalog includes free, batch and routing IDs. Pagination, counts and duplicate IDs are checked before publication. The compressed directory travels with the edition so that a reader can use it without a network or API key. Edit `scripts/collection.json` for curated additions. Use official project links, supported inputs and outputs. A matching router ID or normalized model name supersedes a manual entry.
+
+Artificial Analysis uses the configured API key if available and the public leaderboard otherwise. Failures retain the prior data and check date for the affected module. The in-app ranking takes the best reported setting per base model. The latest OpenRouter listings form one rolling article. It is dated by listing time and explicitly attributed as automated. It does not imply a launch date.
 
 ## The one thing worth knowing
 

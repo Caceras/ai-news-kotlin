@@ -55,6 +55,7 @@ data class ModelRadar(
 data class EditionExtras(
     val rankings: ModelRankings? = null,
     val radar: ModelRadar? = null,
+    val directory: ModelDirectory? = null,
 ) {
     companion object {
         val EMPTY = EditionExtras()
@@ -65,6 +66,7 @@ data class EditionExtras(
             val extras = raw?.let { runCatching { JSONObject(it) }.getOrNull() }?.optJSONObject("extras")
                 ?: return EMPTY
             return EditionExtras(
+                directory = runCatching { extras.optJSONObject("directory")?.let(ModelDirectory::parse) }.getOrNull(),
                 rankings = runCatching { rankings(extras.optJSONObject("rankings")) }.getOrNull(),
                 radar = runCatching { radar(extras.optJSONObject("radar")) }.getOrNull(),
             )

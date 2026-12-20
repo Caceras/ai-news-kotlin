@@ -11,6 +11,7 @@ import com.caceras.aibrief.data.StoryFormat
  */
 internal fun shareText(article: NewsArticle): String {
     val parts = mutableListOf(article.title.trim())
+    if (article.format == StoryFormat.RUMOUR) parts.add(0, "Rumour · Unconfirmed")
     if (article.format == StoryFormat.SPONSORED && !article.sponsor.isNullOrBlank()) {
         parts += "Sponsored by ${article.sponsor.trim()}"
     }
