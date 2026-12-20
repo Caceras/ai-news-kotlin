@@ -8,7 +8,7 @@ AI Brief
 
 ## Short description
 
-Original AI briefings, source links, and a private offline reading shelf.
+Read and listen to AI news, browse models and check benchmarks offline.
 
 ## Full description
 
@@ -16,14 +16,12 @@ AI Brief is an independent journal about artificial intelligence: research, prod
 
 Read original explainers and editorial briefings in a native Android reader. Each story shows its publisher, publication date, and byline when available. Links to primary sources help you check the evidence and explore the subject further.
 
-Find a clearer view of AI:
-
-- Open the lead story or browse the latest writing on a newspaper-style front page.
-- Filter by Research, Products, Policy, and Builders.
+- Open the lead story or browse the latest writing in date order.
+- Listen to any story with an English Android voice.
 - Read explainers, guides, signed opinion columns, reviews with star ratings, and multi-part series.
-- Follow a table of leading AI models and a radar of new releases, each naming its public source.
+- Browse OpenRouter listings, selected outside models and dated Artificial Analysis rankings.
 - Search headlines and article bodies on your device.
-- Save stories to a private reading shelf in Explore; stories you have opened are marked as read.
+- Keep your reading list in Saved and see which stories you have read.
 - Read a bundled edition when you first open the app offline, and keep downloaded writing available when the connection fails.
 - Open source links in your browser and share stories through Android.
 
@@ -44,7 +42,7 @@ https://github.com/Caceras/ai-news-kotlin/blob/main/PRIVACY.md
 
 All reader functionality is available without sign-in, payment, membership, or special access. No test credentials are needed.
 
-On launch, read the lead story or a bundled offline edition. The bottom bar has three tabs: Latest (the front page; choose a topic to filter, and use the magnifying-glass action to search), Explore (saved stories, series, model rankings and the new-model radar) and About (publisher information, editorial standards, the privacy policy, the contact page, an email action, and Clear reading history once a story has been opened). Open a story and tap its bookmark to save it; it then appears under Saved in Explore. The end of every story has the original source link, "Spotted an error? Report it" (a corrections email) and the next story. Source and video links open outside the app.
+News has a single lead story, Latest and local search. Tap a headline to open the reader. Listen reads the story with the device speech engine. An English voice may require installation. The Android speech provider may process text online. Bookmark a story to keep it in Saved. Models offers local directory search, filters, benchmarks and source links. About includes publisher information, privacy and history controls. A labelled automatic roundup reflects OpenRouter listing dates. It is separate from signed editorial reporting.
 
 Sponsored stories, when published, are labelled Sponsored with the sponsor's name on the card and in the story, and never lead the front page. Opinion columns are signed and labelled Opinion.
 
