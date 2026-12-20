@@ -1,0 +1,134 @@
+"""Select, source, illustrate and validate a rolling edition before narration."""
+import base64
+from datetime import datetime, timezone, timedelta
+import gzip
+from hashlib import sha256
+import json
+from pathlib import Path
+import re
+import runpy
+
+import art
+from sources import candidates, LABS
+from write import brief
+
+PUBLISH = runpy.run_path('scripts/publish-post.py')
+PATH = Path('content/posts.json')
+MEDIA = 'https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/'
+BYLINE = 'AI Brief · Automated'
+NOW = datetime.now(timezone.utc)
+
+
+def post(key, date, kind, lines, label, url):
+    headline,deck,*paras=lines
+    return dict(id=key,publishedAt=date,format=kind,title=headline,summary=deck,
+                category='RESEARCH' if kind in ('BENCHMARK','EVALUATION') else 'PRODUCTS',
+                author=BYLINE,imageUrl=MEDIA+key+'.webp',imageCredit='Illustration by AI Brief',
+                blocks=[dict(type='paragraph',text=line) for line in paras]+[dict(type='link',text=label,url=url)])
+
+
+def metrics(data):
+    extras=data['extras']
+    ranks=extras['rankings']
+    rows=ranks['entries']
+    if len(rows)>=3 and NOW-PUBLISH['instant'](ranks['checkedAt']) < timedelta(days=3):
+        a,b,c=rows[:3]
+        key=sha256(json.dumps([(i['name'],i['score']) for i in rows[:3]]).encode()).hexdigest()[:16]
+        yield post('desk-index-'+key,ranks['checkedAt'],'BENCHMARK',[
+            f"{a['name']} leads the Artificial Analysis Intelligence Index",
+            f"{a['maker']}’s {a['name']} scored {a['score']:.1f}. {b['name']} followed with {b['score']:.1f} and {c['name']} scored {c['score']:.1f}.",
+            f"The gap between first and second is {a['score']-b['score']:.1f} points at the displayed precision. The ranking here keeps the highest reported configuration for each model name.",
+            "This index measures performance across a set of tasks. It does not rank the models by price or response time. The source lists the tested settings and individual evaluations."
+        ],ranks['metric'],ranks['sourceUrl'])
+    directory=extras['directory']
+    models=json.loads(gzip.decompress(base64.b64decode(directory['gzip'])))
+    seen=set()
+    for model in models:
+        key=model['id']
+        if not model.get('listed') or model.get('url') or key.startswith(('~','openrouter/')) or ':' in key:
+            continue
+        dt=datetime.fromtimestamp(model['listed'],timezone.utc)
+        if not NOW-timedelta(days=3) <= dt <= NOW or dt.date() in seen:
+            continue
+        seen.add(dt.date())
+        rowid='desk-router-'+str(dt.date())
+        context=model.get('context')
+        info=(f"The listing specifies a context window of {context:,} tokens. " if context else '')
+        info+='OpenRouter’s listing date records when the model appeared in its catalogue. The developer may have made it available earlier through another service.'
+        yield post(rowid,dt.isoformat().replace('+00:00','Z'),'RELEASE',[
+            'OpenRouter adds '+model['name'],
+            f"{model['maker']}’s {model['name']} accepts {model['input'].replace(',', ', ')} and produces {model['output'].replace(',', ', ')}.",
+            info, "The model page lists supported providers and their current limits. Compare the input and output rates separately when estimating the cost for a specific task."
+        ],model['name']+' on OpenRouter','https://openrouter.ai/'+key)
+        break
+
+
+def similar(a,b):
+    def tokens(t):
+        return set(re.findall(r'[a-z0-9]{4,}',t.lower())) - {'this','that','with','from','what','have','your','their','about','first','model','models'}
+    x,y=tokens(a),tokens(b)
+    return len(x & y)>=3 and len(x & y)/max(1,min(len(x),len(y)))>=.57
+
+
+def create():
+    data=json.loads(PATH.read_text())
+    old=data['posts']
+    ids={p['id'] for p in old}
+    fresh=[]
+    def add(p):
+        if p['id'] in ids:
+            return False
+        PUBLISH['validate'](dict(version=1,posts=[p]))
+        art.draw(p,Path('content/media')/(p['id']+'.webp'))
+        fresh.append(p)
+        print('Ready',p['format'],p['title'],flush=True)
+        return True
+    for p in metrics(data):
+        if len(p['title']) <= 110 and len(p['summary']) <= 210:
+            add(p)
+    items=candidates(NOW)
+    if not items:
+        print('::warning::No eligible news feed entries. Check the source log.')
+    last=data.get('deskCheckedAt')
+    cutoff = max(NOW-timedelta(hours=72),PUBLISH['instant'](last)-timedelta(hours=1)) if last else NOW-timedelta(hours=72)
+    items=[x for x in items if x['id'] not in ids and PUBLISH['instant'](x['date'])>=cutoff]
+    queue=[]
+    for category in ['RELEASE','REVIEW','RUMOUR','EVALUATION','LAB','NEWS']:
+        order=sorted(items,key=lambda x:x['source'] not in LABS) if category=='RELEASE' else items
+        match=next((x for x in order if x not in queue and
+                    (x['source'] in LABS if category=='LAB' else x['kind']==category)),None)
+        if match:
+            queue.append(match)
+    outlets=set()
+    count=0
+    attempts=0
+    for item in queue+[x for x in items if x not in queue]:
+        if count >= (4 if last else 6) or attempts>=15:
+            break
+        if item['source'] in outlets or any(similar(item['title'],p['title']) for p in old+fresh):
+            continue
+        attempts+=1
+        try:
+            kind,lines=brief(item)
+            p=post(item['id'],item['date'],kind,lines,item['source']+(' · Original review' if kind=='REVIEW' else ' · Source'),item['url'])
+            if any(similar(p['title'],other['title']) for other in fresh+old):
+                continue
+            if add(p):
+                count+=1
+                outlets.add(item['source'])
+        except (ValueError, KeyError, TypeError, OSError) as exc:
+            print('Skipped',item['id'],str(exc)[:90],flush=True)
+    if attempts and not count:
+        print('::warning::No generated briefs passed. Retaining last successful ingest time.')
+    if not fresh:
+        return
+    if count:
+        data['deskCheckedAt']=NOW.isoformat().replace('+00:00','Z')
+    owner=[p for p in old if not p['id'].startswith('desk-')]
+    rolling=sorted(fresh+[p for p in old if p['id'].startswith('desk-')],key=lambda p:p['publishedAt'],reverse=True)
+    data['posts']=sorted(owner+rolling[:max(0,min(110,190-len(owner)))],key=lambda p:p['publishedAt'],reverse=True)
+    PUBLISH['write'](data)
+
+
+if __name__ == '__main__':
+    create()

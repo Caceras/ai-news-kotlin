@@ -1,0 +1,42 @@
+name: Verify narrated news
+on:
+  push:
+    branches: [codex/desk-proof]
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: bash scripts/desk/ingest.sh
+      - name: Prepare new stories separately from the archive
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          p=pathlib.Path("content/posts.json")
+          data=json.loads(p.read_text())
+          data["posts"]=[post for post in data["posts"] if post["id"].startswith("desk-")]
+          assert len(data["posts"]) > 2
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
+          PY
+      - name: Render and check new story recordings
+        run: bash scripts/desk/audio.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Stage edition for verification
+        run: |
+          git add content/posts.json content/media
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Stage narrated stories and supplier marks for device tests'
+          gh auth setup-git
+          git push origin HEAD:codex/desk-proof
+        env:
+          GH_TOKEN: ${{ github.token }}
