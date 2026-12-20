@@ -59,6 +59,14 @@ class Desk(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'missing test setup'):
             confirm('{"report":"Phone mirrored on a Mac"}',{'headline':'A standalone phone app'})
 
+    def test_notice_does_not_imply_lack_of_choice(self):
+        evidence='The address changes without warning. The tag is removable.'
+        named_actions('It changes without warning.', evidence)
+        for claim in ('It happens without user warning or option.',
+                      'There is no way to remove the tag.', 'Users cannot opt out.'):
+            with self.assertRaisesRegex(ValueError, 'user control'):
+                named_actions(claim,evidence)
+
     def test_duplicates(self):
         self.assertTrue(similar('OpenAI releases new ChatGPT desktop app','New ChatGPT desktop app launches at OpenAI'))
         self.assertFalse(similar('OpenAI launches a desktop app','OpenAI adds voice to mobile'))

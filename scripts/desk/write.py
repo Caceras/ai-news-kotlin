@@ -46,6 +46,10 @@ def named_actions(text, source):
         # A person's surname and a reported appearance must occur together in the source.
         if re.search(r'\b(appearance|appeared|on stage|on television|tv show|hosted|addressed)\b',sentence,re.I):
             raise ValueError('secondary attribution')
+    # "Without warning" does not mean a user cannot change a setting.
+    for claim in re.findall(r'\b(?:without (?:[\w-]+ ){0,5}(?:options?|controls?|choice|consent)|no (?:way|means|ability) to|cannot opt out|no opt.out)\b', text.lower()):
+        if claim not in source.lower():
+            raise ValueError('unsupported user control claim')
     for claim in ('without storing','never stores','no data','does not store','no option','without permission',
                   'every user','all users','always','unlimited','guaranteed','no evidence','without requiring'):
         if claim in text.lower() and claim not in source.lower():
@@ -83,7 +87,7 @@ def check(lines, source):
     numbers = lambda s:set(re.findall(r'\d+(?:\.\d+)?%?',s.replace(',','')))
     if numbers(text) - numbers(source):
         raise ValueError('new number')
-    named_actions(" ".join(lines[1:]),source)
+    named_actions(text,source)
     def words(t):
         return re.findall(r'\w+',t.lower())
     if SequenceMatcher(None,words(text),words(source),autojunk=False).find_longest_match().size >= 9:
