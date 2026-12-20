@@ -15,6 +15,8 @@ source that cannot be read leaves the previous module unchanged.
     python3 scripts/update-extras.py [--from-page] [--posts content/posts.json]
 """
 import argparse
+import gzip
+import base64
 from datetime import datetime, timezone
 import json
 import os
@@ -90,12 +92,10 @@ def models_from_page():
 
 def rankings(from_page):
     key = os.environ.get("AA_API_KEY")
-    if key:
+    if key and not from_page:
         models = models_from_api(key)
-    elif from_page:
-        models = models_from_page()
     else:
-        return None
+        models = models_from_page()
     entries = rank(models)
     if len(entries) < 5:
         raise ValueError("Too few ranked models; keeping the previous table")
@@ -114,6 +114,54 @@ def first_sentence(text, limit=150):
     text = text.replace("`", "")
     sentence = re.split(r"(?<=[.!?])\s", text, maxsplit=1)[0]
     return sentence if len(sentence) <= limit else sentence[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def directory():
+    # The unfiltered endpoint omits non-chat models. Preserve aliases and
+    # free/batch variants. Reject interrupted snapshots, even on HTTP 200.
+    url = OPENROUTER + "?output_modalities=all"
+    entries = {}
+    seen = set()
+    total = None
+    while url:
+        if url in seen or len(seen) >= 100:
+            raise ValueError("Pagination did not terminate")
+        seen.add(url)
+        page = json.loads(fetch(url))
+        total = page.get("total_count", total)
+        for model in page["data"]:
+            ident = model["id"]
+            maker, sep, name = model["name"].partition(": ")
+            if not sep:
+                maker, name = ident.lstrip("~").split("/")[0].title(), maker
+            arch = model["architecture"]
+            row = dict(id=ident, maker=maker, name=name,
+                       input=",".join(arch["input_modalities"]), output=",".join(arch["output_modalities"]),
+                       listed=model["created"], context=model.get("context_length"),
+                       open=model.get("is_open_weight"))
+            price = model.get("pricing") or {}
+            if "text" in arch["output_modalities"]:
+                for unit in ("prompt", "completion"):
+                    if price.get(unit) is not None and float(price[unit]) >= 0:
+                        row[unit] = str(price[unit])
+            entries[ident] = {k: v for k, v in row.items() if v is not None}
+        url = (page.get("links") or {}).get("next")
+        if url:
+            from urllib.parse import urljoin, urlsplit
+            url = urljoin(OPENROUTER, url)
+            if urlsplit(url)[:3] != urlsplit(OPENROUTER)[:3]:
+                raise ValueError("Unexpected pagination destination")
+    if len(entries) < 400 or (total is not None and len(entries) != total):
+        raise ValueError("Incomplete model catalog")
+    ordered = sorted(entries.values(), key=lambda row: (-row["listed"], row["id"]))
+    normalize = lambda name: re.sub("[^a-z0-9]", "", name.lower())
+    names = {normalize(row["name"]) for row in ordered}
+    for model in json.loads((ROOT / "scripts/collection.json").read_text()):
+        if model["id"] not in entries and normalize(model["name"]) not in names:
+            ordered.append(model)
+    return dict(checkedAt=now(), source="OpenRouter", sourceUrl=OPENROUTER + "?output_modalities=all",
+                count=len(entries), gzip=base64.b64encode(gzip.compress(
+                    json.dumps(ordered, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0)).decode())
 
 
 def radar():
@@ -163,7 +211,7 @@ def main():
     document = json.loads(path.read_text())
     extras = document.setdefault("extras", {})
     changed = False
-    for name, build in (("rankings", lambda: rankings(args.from_page)), ("radar", radar)):
+    for name, build in (("rankings", lambda: rankings(args.from_page)), ("radar", radar), ("directory", directory)):
         try:
             module = build()
         except Exception as error:  # A source being down keeps yesterday's module.
@@ -174,12 +222,15 @@ def main():
             continue
         old = {k: v for k, v in extras.get(name, {}).items() if k != "checkedAt"}
         new = {k: v for k, v in module.items() if k != "checkedAt"}
-        if old != new:
+        if old != new or name in ("directory", "rankings"):
             extras[name] = module
             changed = True
             print(f"{name}: updated")
     if changed:
-        path.write_text(json.dumps(document, ensure_ascii=False, indent=2) + "\n")
+        content = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+        if len(content.encode()) > 2 * 1024 * 1024:
+            raise ValueError("Edition exceeds the app download limit")
+        path.write_text(content)
 
 
 if __name__ == "__main__":

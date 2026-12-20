@@ -81,11 +81,11 @@ fun RankingsModule(rankings: ModelRankings, limit: Int, onOpenSource: () -> Unit
                 Text("${model.rank}", style = Brief.type.headline,
                     color = if (model.rank == 1) c.accent else c.inkMuted, modifier = Modifier.widthIn(min = 32.dp))
                 // Logos sit on a white tile so dark marks stay visible in dark mode.
-                Box(Modifier.size(40.dp).clip(BriefShapes.button).background(c.onImage).padding(Space.xs)) {
+                if (model.logoUrl != null) Box(Modifier.size(40.dp).clip(BriefShapes.button).background(c.onImage).padding(Space.xs)) {
                     model.logoUrl?.let { AsyncArticleImage(it, null, Modifier.matchParentSize(), aspectRatio = null,
                         fit = true) }
                 }
-                Spacer(Modifier.width(Space.m))
+                if (model.logoUrl != null) Spacer(Modifier.width(Space.m))
                 Column(Modifier.weight(1f)) {
                     Text(model.name, style = Brief.type.rowTitle, color = c.ink, maxLines = scaledLines(2),
                         overflow = TextOverflow.Ellipsis)
@@ -104,69 +104,5 @@ fun RankingsModule(rankings: ModelRankings, limit: Int, onOpenSource: () -> Unit
             TextAction("See all ${rankings.entries.size}  →", "See all ${rankings.entries.size} models", onSeeAll)
         }
         SourceLine(rankings.source, rankings.checkedAt, onOpenSource)
-    }
-}
-
-/**
- * Newly listed models, with stealth models (unannounced, maker not named)
- * first and flagged in red. Each row opens the model's public listing.
- */
-@Composable
-fun RadarModule(radar: ModelRadar, limit: Int, onOpenUrl: (String) -> Unit, onSeeAll: (() -> Unit)?) {
-    val c = Brief.colors
-    Column(Modifier.fillMaxWidth().background(c.card)) {
-        SectionRibbon(radar.title)
-        radar.entries.take(limit).forEach { model ->
-            Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}
-                .clickable(role = Role.Button, onClickLabel = "Open listing in browser") { onOpenUrl(model.url) }
-                .padding(horizontal = Space.gutter, vertical = Space.m)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text((if (model.stealth) "Stealth" else model.maker).uppercase(Locale.US), style = Brief.type.tag,
-                        color = if (model.stealth) c.onBreaking else c.accent,
-                        modifier = if (model.stealth) Modifier.background(c.breaking, BriefShapes.thumb)
-                            .padding(horizontal = Space.s, vertical = Space.xxs) else Modifier)
-                    model.listedOn?.let {
-                        Spacer(Modifier.width(Space.s))
-                        Text("Listed ${SHORT_DATE.format(it)}", style = Brief.type.meta, color = c.inkMuted)
-                    }
-                }
-                Spacer(Modifier.height(Space.xs))
-                Text(model.name, style = Brief.type.rowTitle, color = c.ink)
-            }
-            Rule(Modifier.padding(horizontal = Space.gutter))
-        }
-        if (onSeeAll != null && radar.entries.size > limit) {
-            TextAction("See all ${radar.entries.size}  →", "See all ${radar.entries.size} models", onSeeAll)
-        }
-        SourceLine(radar.source, radar.checkedAt) { onOpenUrl(radar.sourceUrl) }
-    }
-}
-
-/**
- * Every part of a series in a sideways rail. All parts share one look, navy
- * cards with an orange part number, so a series is recognisable at a glance.
- */
-@Composable
-fun SeriesRail(parts: List<NewsArticle>, onOpen: (NewsArticle) -> Unit) {
-    val c = Brief.colors
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val cardWidth = maxWidth * 0.72f
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(Space.gutter),
-            horizontalArrangement = Arrangement.spacedBy(Space.m)) {
-            parts.forEach { article ->
-                val series = article.series ?: return@forEach
-                Column(Modifier.width(cardWidth).heightIn(min = 260.dp).clip(BriefShapes.card).background(c.masthead)
-                    .semantics(mergeDescendants = true) {}
-                    .clickable(role = Role.Button, onClickLabel = READ_STORY) { onOpen(article) }) {
-                    ArticleArtwork(article, ratio = Ratio.HERO)
-                    Column(Modifier.padding(Space.gutter)) {
-                        Text("PART ${series.part} OF ${series.count}", style = Brief.type.tag, color = c.opinionAccent)
-                        Spacer(Modifier.height(Space.s))
-                        Text(article.title, style = Brief.type.headlineSmall, color = c.onMasthead, maxLines = scaledLines(4),
-                            overflow = TextOverflow.Ellipsis, modifier = Modifier.semantics { heading() })
-                    }
-                }
-            }
-        }
     }
 }

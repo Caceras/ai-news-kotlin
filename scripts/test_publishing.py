@@ -117,6 +117,13 @@ class IssueFormTest(unittest.TestCase):
         self.assertEqual([{'text': 'NIST', 'url': 'https://www.nist.gov/'},
                           {'text': None, 'url': 'https://example.com/b'}], draft['sources'])
 
+    def test_publication_formats(self):
+        for kind in ("Release", "Company", "Evaluation", "Benchmark", "Rumour", "Review"):
+            body = self.body.replace("Opinion (signed column with portrait)", kind) + "\n### Rating\n\n4"
+            draft = self.issue.draft_from_issue(body, 12, None)
+            self.assertEqual(draft["format"], kind.upper())
+            self.assertEqual(draft["rating"], 4 if kind == "Review" else None)
+
     def test_pasted_pictures_are_found_in_every_form(self):
         value = '![image](https://github.com/user-attachments/assets/a)\n<img width="300" src="https://github.com/user-attachments/assets/b" />\nhttps://e.com/c.jpg'
         self.assertEqual(['https://github.com/user-attachments/assets/a', 'https://github.com/user-attachments/assets/b',

@@ -1,0 +1,8 @@
+[
+  {"id":"deepmind/alphafold-3","name":"AlphaFold 3","maker":"Google DeepMind","input":"sequence","output":"structure","url":"https://deepmind.google/science/alphafold/"},
+  {"id":"meta/sam-2","name":"SAM 2","maker":"Meta","input":"image,video","output":"segmentation","url":"https://github.com/facebookresearch/sam2"},
+  {"id":"meta/dinov2","name":"DINOv2","maker":"Meta","input":"image","output":"embeddings","url":"https://github.com/facebookresearch/dinov2"},
+  {"id":"meta/musicgen","name":"MusicGen","maker":"Meta","input":"text,audio","output":"music","url":"https://github.com/facebookresearch/audiocraft"},
+  {"id":"meta/seamless-m4t-v2","name":"SeamlessM4T v2","maker":"Meta","input":"speech,text","output":"speech,text","url":"https://github.com/facebookresearch/seamless_communication"},
+  {"id":"microsoft/trellis","name":"TRELLIS","maker":"Microsoft","input":"text,image","output":"3D","url":"https://github.com/microsoft/TRELLIS"}
+]

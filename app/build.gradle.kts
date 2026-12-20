@@ -181,6 +181,10 @@ android {
 // Runtime publishing still reads content/posts.json without an app update.
 val bundleEditorialContent by tasks.registering(Copy::class) {
     from(rootProject.file("content/posts.json"))
+    from(rootProject.file("content/media")) {
+        include("*.webp", "logos/*.png")
+        into("covers")
+    }
     into(layout.buildDirectory.dir("generated/editorialAssets"))
 }
 android.sourceSets.getByName("main").assets.srcDir(

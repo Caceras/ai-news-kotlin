@@ -1,6 +1,8 @@
 package com.caceras.aibrief.ui.components
 
+import androidx.compose.runtime.getValue
 import android.text.format.DateFormat
+import com.caceras.aibrief.data.PostBlock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -47,7 +49,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
@@ -119,44 +120,66 @@ fun ArticleReader(
 ) {
     val c = Brief.colors
     val haptic = LocalHapticFeedback.current
-    val opinion = article.format == StoryFormat.OPINION
+    val player = rememberNarrator(article)
+    val blocks = remember(article) { article.blocks.filterNot { it is PostBlock.Image && it.url == article.imageUrl } }
+    val active = player.playing || player.paused || player.pending
     Column(Modifier.fillMaxSize().background(c.card).wrapContentWidth().widthIn(max = Measure.page)) {
-        Row(Modifier.fillMaxWidth().background(c.masthead).padding(horizontal = Space.xs),
+        Row(Modifier.fillMaxWidth().background(c.card).padding(horizontal = Space.xs),
             verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back to stories", tint = c.onMasthead)
+                Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back to stories", tint = c.ink)
             }
-            BrandMark(c.onMasthead, Modifier.weight(1f))
+            Spacer(Modifier.weight(1f))
             if (onCycleTextSize != null) IconButton(onClick = onCycleTextSize) {
                 Icon(Icons.Outlined.FormatSize, "Text size: ${textSize.label}. Change text size",
-                    tint = c.onMasthead)
+                    tint = c.ink)
             }
             IconButton(onClick = {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onToggleSaved()
             }) {
                 Icon(if (isSaved) Icons.Outlined.Bookmark else Icons.Outlined.BookmarkBorder,
-                    if (isSaved) "Remove from saved" else "Save article", tint = c.onMasthead)
+                    if (isSaved) "Remove from saved" else "Save article", tint = c.ink)
             }
-            IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, "Share article", tint = c.onMasthead) }
+            IconButton(onClick = onShare) { Icon(Icons.Outlined.Share, "Share article", tint = c.ink) }
+        }
+        if (active) Box(Modifier.readingMeasure().padding(horizontal = Space.l, vertical = Space.xs)) {
+            ListenControl(player)
         }
         ReadingProgressBar(listState)
         LazyColumn(Modifier.weight(1f), state = listState, contentPadding = PaddingValues(bottom = Space.section)) {
             item("header") {
-                ScaledText(textSize) {
-                    when {
-                        opinion -> OpinionHeader(article)
-                        article.isDesigned -> DesignedHeader(article)
-                        else -> NewsHeader(article)
+                Column(Modifier.readingMeasure().padding(horizontal = Space.l, vertical = Space.m)) {
+                    ScaledText(textSize) {
+                        Text(listOfNotNull(article.sectionLabel(), article.series?.label).joinToString(" · "),
+                            style = Brief.type.meta,
+                            color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
+                        Spacer(Modifier.height(Space.s))
+                        Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
+                        Spacer(Modifier.height(Space.s))
+                        Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
+                        if (article.format == StoryFormat.OPINION)
+                            Text("The views in this column are the author’s own.", style = Brief.type.meta, color = c.inkMuted)
+                    }
+                    Spacer(Modifier.height(Space.s))
+                    if (!active) ListenControl(player)
+                    Spacer(Modifier.height(Space.m))
+                    Collage(article)
+                    (article.imageCredit ?: "AI-generated editorial illustration".takeIf { article.imageUrl == null })?.let {
+                        Text(it, style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(top = Space.xs))
+                    }
+                    if (article.isOriginalPost && article.summary.isNotBlank()) {
+                        Spacer(Modifier.height(Space.l))
+                        ScaledText(textSize) { Text(article.summary, style = Brief.type.rowTitle, color = c.ink) }
                     }
                 }
             }
             item("prose") {
                 ScaledText(textSize) { SelectionContainer {
                     Column(Modifier.readingMeasure().padding(horizontal = Space.l)) {
-                        if (article.isOriginalPost) article.blocks.forEachIndexed { index, block ->
+                        if (article.isOriginalPost) blocks.forEachIndexed { index, block ->
                             if (index > 0) Spacer(Modifier.height(Space.l))
-                            PostBlockContent(block, opinion = opinion)
+                            PostBlockContent(block, opinion = false)
                         } else Text(article.summary, style = Brief.type.body, color = c.ink)
                     }
                 } }
@@ -240,11 +263,11 @@ private fun ReadingProgressBar(listState: LazyListState) {
             }
         }
     }
-    Box(Modifier.fillMaxWidth().height(Space.xxs).background(c.masthead).clearAndSetSemantics {}
+    Box(Modifier.fillMaxWidth().height(Space.xxs).background(c.rule).clearAndSetSemantics {}
         .drawBehind {
             val filled = size.width * progress
             val left = if (layoutDirection == LayoutDirection.Rtl) size.width - filled else 0f
-            drawRect(c.mastheadAction, topLeft = Offset(left, 0f), size = Size(filled, size.height))
+            drawRect(c.ink, topLeft = Offset(left, 0f), size = Size(filled, size.height))
         })
 }
 
@@ -258,104 +281,6 @@ private const val PROSE_INDEX = 1
  */
 private fun Modifier.readingMeasure(): Modifier =
     fillMaxWidth().wrapContentWidth().widthIn(max = Measure.text).fillMaxWidth()
-
-@Composable
-private fun NewsHeader(article: NewsArticle) {
-    val c = Brief.colors
-    Column {
-        if (article.format == StoryFormat.BREAKING) {
-            Collage(article)
-            Row(Modifier.fillMaxWidth().background(c.breaking).padding(horizontal = Space.l, vertical = Space.s)) {
-                Text("BREAKING · ${(article.updatedAt ?: article.publishedAt).readerTime(use24HourClock())}",
-                    style = Brief.type.tag, color = c.onBreaking)
-            }
-            article.imageCredit?.let {
-                Text(it, style = Brief.type.meta, color = c.inkMuted,
-                    modifier = Modifier.padding(start = Space.l, end = Space.l, top = Space.s))
-            }
-        } else if (article.isOriginalPost || !article.imageUrl.isNullOrBlank()) {
-            ArticleArtwork(article)
-            val credit = if (article.imageUrl.isNullOrBlank()) "AI-generated editorial illustration"
-                else article.imageCredit
-            credit?.let {
-                Text(it, style = Brief.type.meta, color = c.inkMuted,
-                    modifier = Modifier.padding(start = Space.l, end = Space.l, top = Space.s))
-            }
-        }
-        SelectionContainer {
-            Column(Modifier.readingMeasure()
-                .padding(start = Space.l, end = Space.l, top = Space.l, bottom = Space.xl)) {
-                article.series?.let {
-                    Text(it.label.uppercase(Locale.US), style = Brief.type.tag, color = c.opinionInk)
-                    Spacer(Modifier.height(Space.xs))
-                }
-                article.readerTagText()?.let {
-                    Tag(article, text = it)
-                    Spacer(Modifier.height(Space.s))
-                }
-                Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
-                Spacer(Modifier.height(Space.m))
-                Deck(article.summary, maxLines = Int.MAX_VALUE)
-                Spacer(Modifier.height(Space.gutter))
-                Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
-                if (article.format == StoryFormat.REVIEW) Text("Review: the critic's own assessment.",
-                    style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(top = Space.xs))
-                if (article.isOfflineBrief) Text("Offline explainer · background reading",
-                    style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(top = Space.xs))
-            }
-        }
-    }
-}
-
-@Composable
-private fun OpinionHeader(article: NewsArticle) {
-    val c = Brief.colors
-    Column(Modifier.fillMaxWidth().background(c.opinionPaper)
-        .padding(start = Space.l, end = Space.l, top = Space.xl, bottom = Space.xl)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Portrait(article, 96.dp)
-            Spacer(Modifier.width(Space.gutter))
-            Column {
-                Text(StoryFormat.OPINION.label.uppercase(Locale.US), style = Brief.type.label, color = c.opinionInk)
-                Spacer(Modifier.height(Space.xs))
-                Text(article.author ?: article.source, style = Brief.type.rowTitle, color = c.ink)
-                article.authorRole?.let { Text(it, style = Brief.type.meta, color = c.inkMuted) }
-            }
-        }
-        Spacer(Modifier.height(Space.xl))
-        SelectionContainer {
-            Column {
-                Text(article.title, style = Brief.type.opinionHeadline, color = c.ink,
-                    modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(Space.m))
-                Text(article.summary, style = Brief.type.quote, color = c.inkMuted)
-                Spacer(Modifier.height(Space.gutter))
-                Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
-            }
-        }
-        Spacer(Modifier.height(Space.m))
-        Text("Opinion: the views in this column are the author's own.", style = Brief.type.meta,
-            color = c.inkMuted)
-    }
-    Spacer(Modifier.height(Space.xl))
-}
-
-@Composable
-private fun DesignedHeader(article: NewsArticle) {
-    val c = Brief.colors
-    Column(Modifier.padding(start = Space.gutter, end = Space.gutter, top = Space.gutter, bottom = Space.xl)) {
-        DesignedCard(article, onClick = null)
-        Spacer(Modifier.height(Space.gutter))
-        if (article.format == StoryFormat.SPONSORED) {
-            Box(Modifier.fillMaxWidth().background(c.paper, BriefShapes.button).padding(Space.m)) {
-                Text("Sponsored. ${article.sponsor} paid for this content. It is labelled so you can tell it apart from AI Brief's own reporting.",
-                    style = Brief.type.meta, color = c.ink)
-            }
-            Spacer(Modifier.height(Space.m))
-        }
-        Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
-    }
-}
 
 /** "In this series": every part, this one marked, the others one tap away. */
 @Composable

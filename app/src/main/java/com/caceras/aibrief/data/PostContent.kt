@@ -42,6 +42,11 @@ sealed interface PostBlock {
 enum class StoryFormat(val label: String) {
     /** Reported news: photo on top, heavy headline, a one-line deck. */
     NEWS("News"),
+    RELEASE("Release"),
+    COMPANY("Company"),
+    RUMOUR("Rumour · Unconfirmed"),
+    EVALUATION("Evaluation"),
+    BENCHMARK("Benchmark"),
 
     /** Fast-moving news: a split collage of up to three pictures and a red kicker. */
     BREAKING("Breaking"),
