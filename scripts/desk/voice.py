@@ -34,6 +34,9 @@ def script(post):
         line = re.sub(r'\bOpenAI\b', 'Open AI', line)
         line = re.sub(r'\bOpenRouter\b', 'Open Router', line)
         line = re.sub(r'\bDenis Villeneuve\b', 'Dennee Veel-nuv', line)
+        line = line.replace("March 31.", "March thirty-first.")
+        line = re.sub(r'\bTimothée Chalamet\b', 'Timothy Shal-uh-may', line)
+        line = re.sub(r'\bChalamet\b', 'Shal-uh-may', line)
         line = re.sub(r'\bVilleneuve\b', 'Veel-nuv', line)
         line = re.sub(r'\b(Chat)?(GPT|API|LLM|GPU|CPU|CEO|SNL|ASR|TTS|MIT|ML|URL)(s?)\b',
                       lambda m: (m[1] or '') + ' ' + '-'.join(m[2]) + m[3], line)
