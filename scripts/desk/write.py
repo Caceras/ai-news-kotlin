@@ -14,7 +14,9 @@ Write a sentence-case headline under 76 characters. Use one direct sentence for 
 Write two short paragraphs of 20 to 35 words each, detail then context. Each adds specific new facts.
 Use concrete language and short sentences. Include the reporting outlet in the deck for third-party coverage.
 Do not generalize one test to all users. Do not invent a reason, motivation, comparison or consequence.
-Never combine different people's actions in one sentence. Omit side stories about other people.
+Never combine different people's actions in one sentence. Omit side stories about other people. Omit profanity and direct quotations.
+Preserve qualifiers like incoming, apparently, at least, and no earlier than.
+Do not confuse the rollout date of a setting with the start of advertising or billing.
 Avoid promotional language, vague trends, conclusions about implications, and claims of independence.
 Attribute claims to their source, distinguish lab claims from independent findings, and preserve uncertainty.
 For a review say who tested what and describe the actual test setup, including any mirroring or simulation. Never claim we tested a product.
@@ -76,6 +78,32 @@ For a factual error give the unsupported claim in the error field and set publis
         raise ValueError('editorial check')
 
 
+def qualifiers(lines, source):
+    """Check each occurrence, including the headline and deck in isolation."""
+    original=source.casefold()
+    text=' '.join(lines).casefold()
+    if re.search(r"\b(?:fuck\w*|bullshit|shit)\b",text):
+        raise ValueError('explicit language')
+    for term in ('season finale','finale','series finale','last-ever','final episode','first-ever'):
+        if term in text and term not in original:
+            raise ValueError('unsubstantiated event')
+    for role in re.findall(r'\b(?:incoming|outgoing|former|acting|interim) (?:senate |house )?(?:majority leader|minority leader|president|ceo|chair|director)\b',original):
+        title=role.split(' ',1)[1]
+        if re.search(r'\b'+re.escape(title)+r'\b',text.replace(role,'')):
+            raise ValueError('lost role qualifier')
+    for phrase in re.findall(r'\b(?:apparently|seemingly|possibly) [a-z-]+\b',original):
+        word=phrase.split()[1]
+        if len(word)>=6 and re.search(r'\b'+re.escape(word)+r'\b',text.replace(phrase,'')):
+            raise ValueError('lost uncertainty')
+    # A specific date may be a boundary, not a launch announcement.
+    date=r'((?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\.? +\d{1,2})\b'
+    for day in re.findall(r'\b(?:no earlier than|not before|at the earliest on) +'+date,original):
+        for line in lines:
+            remaining=re.sub(r'\b(?:no earlier than|not before|at the earliest on) +'+re.escape(day)+r'\b','',line.casefold())
+            if re.search(r'\b'+re.escape(day)+r'\b',remaining):
+                raise ValueError('earliest date presented as confirmed')
+
+
 def check(lines, source):
     title,deck,detail,context = lines
     text=' '.join(lines)
@@ -87,6 +115,7 @@ def check(lines, source):
     numbers = lambda s:set(re.findall(r'\d+(?:\.\d+)?%?',s.replace(',','')))
     if numbers(text) - numbers(source):
         raise ValueError('new number')
+    qualifiers(lines,source)
     named_actions(text,source)
     def words(t):
         return re.findall(r'\w+',t.lower())

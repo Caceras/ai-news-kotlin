@@ -13,6 +13,13 @@ PROFILE = "kokoro-1.0-heart-0.98-v1"
 ROOT = "https://github.com/Caceras/ai-news-kotlin/releases/download/"
 
 
+MONTH_DAY = re.compile(r'\b(January|February|March|April|May|June|July|August|September|October|November|December) ([1-9]|[12][0-9]|3[01])\b')
+DAYS = ("_ first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth "
+        "thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth "
+        "twenty-first twenty-second twenty-third twenty-fourth twenty-fifth twenty-sixth "
+        "twenty-seventh twenty-eighth twenty-ninth thirtieth thirty-first").split()
+
+
 def script(post):
     paragraphs = [post['title'], post['summary']]
     if post.get("format") == "RUMOUR":
@@ -34,6 +41,10 @@ def script(post):
         line = re.sub(r'\bOpenAI\b', 'Open AI', line)
         line = re.sub(r'\bOpenRouter\b', 'Open Router', line)
         line = re.sub(r'\bDenis Villeneuve\b', 'Dennee Veel-nuv', line)
+        if post.get('id','').startswith('desk-'):
+            line = MONTH_DAY.sub(lambda m: m[1]+' '+DAYS[int(m[2])], line)
+        line = re.sub(r'\bTimothée Chalamet\b', 'Timothy Shal-uh-may', line)
+        line = re.sub(r'\bChalamet\b', 'Shal-uh-may', line)
         line = re.sub(r'\bVilleneuve\b', 'Veel-nuv', line)
         line = re.sub(r'\b(Chat)?(GPT|API|LLM|GPU|CPU|CEO|SNL|ASR|TTS|MIT|ML|URL)(s?)\b',
                       lambda m: (m[1] or '') + ' ' + '-'.join(m[2]) + m[3], line)
