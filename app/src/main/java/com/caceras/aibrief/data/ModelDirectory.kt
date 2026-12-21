@@ -19,6 +19,10 @@ data class ModelListing(
     val outputPrice: String?,
     val reference: String?,
 ) {
+    // Construct sort keys on the repository dispatcher, once per listing.
+    internal val nameKey = name.lowercase()
+    internal val makerKey = maker.lowercase()
+    internal val priceKey = inputPrice?.toBigDecimalOrNull()
     val source get() = reference ?: "https://openrouter.ai/$id"
     private val searchable = StorySearch.fold("$maker $name $id ${inputs.joinToString(" ")} ${outputs.joinToString(" ")}")
     fun matches(words: List<String>, output: String?) =

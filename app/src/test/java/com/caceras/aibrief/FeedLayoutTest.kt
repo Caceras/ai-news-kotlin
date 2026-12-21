@@ -23,6 +23,15 @@ class FeedLayoutTest {
         summary = "", category = NewsCategory.ALL, format = format, sponsor = "Acme".takeIf {
             format == StoryFormat.SPONSORED })
 
+    @Test fun backgroundRefreshKeepsVisibleRowsUntilTheReaderReturnsToTheTop() {
+        val old = listOf(story("old", 2), story("row", 3))
+        val fresh = listOf(story("new", 1)) + old
+        assertEquals(old, feedForViewport(old, fresh, browsing = true, searchShown = false))
+        assertEquals(fresh, feedForViewport(old, fresh, browsing = false, searchShown = false))
+        assertEquals(fresh, feedForViewport(old, fresh, browsing = true, searchShown = true))
+        assertEquals(fresh, feedForViewport(emptyList(), fresh, browsing = true, searchShown = false))
+    }
+
     @Test fun emptyEdition() {
         assertEquals(FeedLayout(null, emptyList()), FeedLayout.compose(emptyList(), now))
     }

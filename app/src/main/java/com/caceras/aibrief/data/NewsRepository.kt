@@ -140,6 +140,19 @@ internal object OwnerPostsValidator {
         etag?.trim()?.takeIf { it.isNotEmpty() && !cachedDocument.isNullOrBlank() }
 }
 
+/**
+ * Keep a single parsed edition. A 304 or an offline retry should not inflate
+ * the model directory or parse all the article blocks again. Publication
+ * eligibility still depends on the clock at the time of each refresh.
+ */
+internal class EditionSnapshot(private val raw: String, val extras: EditionExtras) {
+    private val posts = OwnerPosts.parse(raw).sortedByDescending { it.publishedAt }
+
+    fun matches(document: String) = raw == document
+
+    fun published(now: Instant = Instant.now()) = posts.filterNot { it.publishedAt.isAfter(now) }
+}
+
 /** Fetches public editorial feeds and keeps saved reads available without an account. */
 class NewsRepository(context: Context) {
     private val preferences = context.applicationContext.getSharedPreferences(
@@ -158,19 +171,24 @@ class NewsRepository(context: Context) {
         return if (!cached.contains("\"audioUrl\"") && bundledPosts.contains("\"audioUrl\"")) bundledPosts else cached
     }
 
-    private fun visiblePosts(raw: String): List<NewsArticle> =
-        OwnerPosts.published(raw).map { it.toArticle() }
-
     private val bundledExtras by lazy { EditionExtras.parse(bundledPosts) }
+    private var snapshot: EditionSnapshot? = null
 
-    /** A cached pre-upgrade edition can have older scores and no directory. */
-    private fun extrasFor(raw: String) = if (raw == bundledPosts) bundledExtras
-        else EditionExtras.parse(raw).withNewerDataFrom(bundledExtras)
+    // initialLoad and subsequent refreshes are serialized by NewsViewModel.
+    private fun editionFor(raw: String): EditionSnapshot {
+        snapshot?.takeIf { it.matches(raw) }?.let { return it }
+        val extras = if (raw == bundledPosts) bundledExtras
+            else EditionExtras.parse(raw).withNewerDataFrom(bundledExtras)
+        return EditionSnapshot(raw, extras).also { snapshot = it }
+    }
+
+    private fun fallbackArticles() =
+        OwnerPosts.published(bundledPosts).map { it.toArticle() }.ifEmpty { SeedArticles.create() }
 
     fun initialLoad(): NewsLoad {
         val raw = localPostsRaw()
-        val extras = extrasFor(raw)
-        val posts = visiblePosts(raw)
+        val edition = editionFor(raw)
+        val posts = edition.published().map { it.toArticle() }
         val feedCache = if (BuildConfig.EXTERNAL_FEEDS_ENABLED) {
             cachedArticles().orEmpty().filterNot { it.id.startsWith("post-") }
         } else emptyList()
@@ -178,10 +196,10 @@ class NewsRepository(context: Context) {
             .sortedByDescending { it.publishedAt }
         val hasCache = preferences.contains(OWNER_POSTS_KEY) || feedCache.isNotEmpty()
         return NewsLoad(
-            articles = articles.ifEmpty { visiblePosts(bundledPosts).ifEmpty { SeedArticles.create() } },
+            articles = articles.ifEmpty { fallbackArticles() },
             freshness = if (hasCache && articles.isNotEmpty()) FeedFreshness.CACHED else FeedFreshness.OFFLINE,
             updatedAt = cachedAt(),
-            extras = extras,
+            extras = edition.extras,
         )
     }
 
@@ -213,7 +231,7 @@ class NewsRepository(context: Context) {
         }
 
         val postDocument = fetched?.body
-        if (fetched != null) {
+        if (fetched != null && !fetched.unchanged) {
             // Cache the document, not only today's visible posts. Scheduled
             // writing becomes visible on a later refresh even when offline.
             // The ETag is stored with it, or cleared, so the two never disagree.
@@ -224,8 +242,8 @@ class NewsRepository(context: Context) {
             }
         }
         val raw = postDocument ?: localPostsRaw()
-        val extras = extrasFor(raw)
-        val posts = visiblePosts(raw)
+        val edition = editionFor(raw)
+        val posts = edition.published().map { it.toArticle() }
         val feedArticles = if (BuildConfig.EXTERNAL_FEEDS_ENABLED) {
             (liveArticles + cachedArticles().orEmpty().filterNot { it.id.startsWith("post-") })
                 .distinctBy { it.id }.sortedByDescending { it.publishedAt }.take(MAX_ARTICLES)
@@ -235,7 +253,7 @@ class NewsRepository(context: Context) {
         val articles = (posts + feedArticles).distinctBy { it.id }
             .sortedByDescending { it.publishedAt }
         NewsLoad(
-            articles = articles.ifEmpty { visiblePosts(bundledPosts).ifEmpty { SeedArticles.create() } },
+            articles = articles.ifEmpty { fallbackArticles() },
             freshness = when {
                 articles.isEmpty() -> FeedFreshness.OFFLINE
                 refreshed -> FeedFreshness.LIVE
@@ -243,7 +261,7 @@ class NewsRepository(context: Context) {
                 else -> FeedFreshness.OFFLINE
             },
             updatedAt = cachedAt(),
-            extras = extras,
+            extras = edition.extras,
         )
     }
 
@@ -267,7 +285,7 @@ class NewsRepository(context: Context) {
             if (validator != null) connection.setRequestProperty("If-None-Match", validator)
             val code = connection.responseCode
             if (code == HttpURLConnection.HTTP_NOT_MODIFIED) {
-                return if (validator != null && cached != null) FetchedDocument(cached, validator) else null
+                return if (validator != null && cached != null) FetchedDocument(cached, validator, unchanged = true) else null
             }
             if (code !in 200..299) return null
             if (connection.contentLengthLong > MAX_EDITION_BYTES) return null
@@ -280,7 +298,7 @@ class NewsRepository(context: Context) {
         }
     }
 
-    private class FetchedDocument(val body: String, val etag: String?)
+    private class FetchedDocument(val body: String, val etag: String?, val unchanged: Boolean = false)
 
     private fun OwnerPost.toArticle(): NewsArticle = NewsArticle(
         id = "post-$id",

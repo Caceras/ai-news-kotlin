@@ -2,6 +2,8 @@ package com.caceras.aibrief.ui.components
 
 import android.content.ComponentName
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -11,6 +13,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
@@ -115,17 +121,32 @@ fun ListenControl(article: NewsArticle, radio: Radio) {
     val c = Brief.colors
     val same = radio.id == article.id
     val paused = same && !radio.playing
+    // Reserve the widest label at the current reader font scale.
+    // Retry, Play and Pause must leave exactly the same space for the date.
+    val measurer = rememberTextMeasurer()
+    val style = Brief.type.button
+    val density = LocalDensity.current
+    val labelWidth = remember(measurer, style, density) {
+        with(density) {
+            listOf("Listen", "Retry", "Play", "Pause").maxOf {
+                measurer.measure(it, style, maxLines = 1).size.width
+            }.toDp()
+        }
+    }
     Button(onClick = { radio.select(article) }, enabled = radio.controller != null,
         colors = ButtonDefaults.buttonColors(containerColor = c.ink, contentColor = c.paper),
         shape = BriefShapes.pill, contentPadding = PaddingValues(horizontal = Space.m)) {
-        Icon(if (same && radio.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(19.dp))
-        Spacer(Modifier.width(Space.xs))
-        Text(when {
-            !same -> "Listen"
-            radio.failed -> "Retry"
-            paused -> "Play"
-            else -> "Pause"
-        }, style = Brief.type.button)
+        Row(Modifier.widthIn(min = labelWidth + Space.xs + 19.dp),
+            horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
+            Icon(if (same && radio.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(19.dp))
+            Spacer(Modifier.width(Space.xs))
+            Text(when {
+                !same -> "Listen"
+                radio.failed -> "Retry"
+                paused -> "Play"
+                else -> "Pause"
+            }, style = style, maxLines = 1)
+        }
     }
 }
 
@@ -151,20 +172,27 @@ fun FloatingRadio(radio: Radio, modifier: Modifier, articles: List<NewsArticle>,
         border = BorderStroke(Space.hairline, c.rule), shadowElevation = 4.dp) {
         Row(Modifier.padding(start = Space.m, end = Space.xs, top = Space.s, bottom = Space.s),
             verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f).clickable(role = Role.Button, onClickLabel = "Open player") {
-                radio.expanded = true
-            }.padding(vertical = Space.xs, horizontal = Space.xs)) {
-                Text(radio.title, style = Brief.type.button, color = c.ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            // One line and one track in every state, including offline at
+            // large font scales. The transport stays under the same finger.
+            val status = when {
+                radio.failed -> "Can’t play audio"
+                radio.buffering || radio.duration == 0L -> "Loading audio…"
+                else -> null
+            }
+            Column(Modifier.weight(1f).heightIn(min = Space.touch)
+                .clickable(role = Role.Button, onClickLabel = "Open player") { radio.expanded = true }
+                .semantics { if (status != null) stateDescription = status + ", " + radio.title }
+                .padding(horizontal = Space.xs), verticalArrangement = Arrangement.Center) {
+                Text(status ?: radio.title, style = Brief.type.button, color = c.ink,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(Space.xs))
-                if (radio.failed || radio.buffering || radio.duration == 0L) {
-                    Text(if (radio.failed) "Audio unavailable · Retry" else "Loading audio…",
-                        style = Brief.type.meta, color = c.inkMuted)
-                } else {
-                    Box(Modifier.fillMaxWidth().height(2.dp).background(c.rule)) {
-                        Box(Modifier.fillMaxWidth((radio.position.toFloat()/radio.duration).coerceIn(0f,1f))
-                            .fillMaxHeight().background(c.ink))
+                Box(Modifier.fillMaxWidth().height(Space.xxs).background(c.rule).drawBehind {
+                    val duration = radio.duration
+                    if (duration > 0) {
+                        val fraction = (radio.position.toFloat() / duration).coerceIn(0f, 1f)
+                        drawRect(c.ink, size = Size(size.width * fraction, size.height))
                     }
-                }
+                })
             }
             Spacer(Modifier.width(Space.m))
             Transport(radio)
@@ -175,7 +203,7 @@ fun FloatingRadio(radio: Radio, modifier: Modifier, articles: List<NewsArticle>,
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
         var dragging by remember(radio.id) { mutableStateOf<Float?>(null) }
         val value = dragging ?: radio.position.toFloat()
-        Column(Modifier.fillMaxWidth().padding(horizontal = Space.l).navigationBarsPadding()) {
+        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = Space.l).navigationBarsPadding()) {
             Text(radio.title, style = Brief.type.headline, color = c.ink,
                 modifier = Modifier.clickable(role = Role.Button, onClickLabel = "Open article") {
                     articles.find { it.id == radio.id }?.let { radio.expanded = false; open(it) }
@@ -184,7 +212,10 @@ fun FloatingRadio(radio: Radio, modifier: Modifier, articles: List<NewsArticle>,
             Slider(value, { dragging = it }, enabled = radio.duration > 0,
                 valueRange = 0f..radio.duration.coerceAtLeast(1).toFloat(),
                 onValueChangeFinished = {
-                    dragging?.let { radio.controller?.seekTo(it.toLong()) }
+                    dragging?.let {
+                        radio.position = it.toLong()
+                        radio.controller?.seekTo(radio.position)
+                    }
                     dragging = null
                 }, modifier = Modifier.semantics { contentDescription = "Seek" },
                 colors = SliderDefaults.colors(thumbColor = c.ink, activeTrackColor = c.ink, inactiveTrackColor = c.rule))

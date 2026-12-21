@@ -1,6 +1,9 @@
 package com.caceras.aibrief
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -31,7 +34,6 @@ import com.caceras.aibrief.ui.theme.*
 import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.util.Locale
-import kotlinx.coroutines.launch
 
 private val modelDate = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.US).withZone(ZoneOffset.UTC)
 
@@ -42,11 +44,11 @@ internal enum class Ordering(val label: String) {
     fun order(models: List<ModelListing>, scores: Map<String, Double>) = when (this) {
         NEWEST -> models.sortedByDescending { it.listed }
         SCORE -> models.sortedByDescending { scores[it.name] }
-        ALPHA -> models.sortedBy { it.name.lowercase() }
-        COMPANY -> models.sortedWith(compareBy({ it.maker.lowercase() }, { it.name.lowercase() }))
+        ALPHA -> models.sortedBy { it.nameKey }
+        COMPANY -> models.sortedWith(compareBy({ it.makerKey }, { it.nameKey }))
         SIZE -> models.sortedByDescending { it.context }
         PRICE -> models.sortedWith(compareBy<ModelListing> { it.inputPrice == null }
-            .thenBy { it.inputPrice?.toBigDecimalOrNull() })
+            .thenBy { it.priceKey })
     }
 }
 
@@ -63,17 +65,16 @@ private val brandAlias = mapOf("moonshotai" to "kimi", "moonshot" to "kimi", "bl
     "rekaai" to "reka", "typesafe" to "typesafeai", "googledeepmind" to "deepmind", "metaai" to "meta")
 
 internal fun ModelListing.mark(): String? {
-    val makerKey = maker.lowercase().filter { it.isLetterOrDigit() }
-    val family = name.substringBefore(" ").lowercase()
+    val brand = makerKey.filter { it.isLetterOrDigit() }
+    val family = nameKey.substringBefore(" ")
     return family.takeIf { it in setOf("gemini","claude","kimi","grok","qwen","sora") }
-        ?: brandAlias[makerKey] ?: makerKey.takeIf { it in knownMarks }
+        ?: brandAlias[brand] ?: brand.takeIf { it in knownMarks }
 }
 
 @Composable
 internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (String) -> Unit, panel: Dp) {
     val models = extras.directory?.listings.orEmpty()
     val c = Brief.colors
-    val scope = rememberCoroutineScope()
     val keyboard = LocalSoftwareKeyboardController.current
     var order by rememberSaveable { mutableStateOf(Ordering.NEWEST) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -82,7 +83,7 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
     var menu by remember { mutableStateOf(false) }
     fun resetList() {
         expanded = null
-        scope.launch { list.scrollToItem(0) }
+        list.requestScrollToItem(0)
     }
     fun closeSearch() {
         search = false
@@ -96,7 +97,7 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
     val ordered = remember(models, order, scores) { order.order(models, scores) }
     val results = remember(ordered, query) {
         val words = StorySearch.wordsOf(query)
-        ordered.filter { it.matches(words, null) }
+        if (words.isEmpty()) ordered else ordered.filter { it.matches(words, null) }
     }
     Column(Modifier.fillMaxSize().wrapContentWidth().widthIn(max = Measure.text).fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.s, top = Space.s, bottom = Space.s),
@@ -111,11 +112,12 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
                     keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }))
                 IconButton(onClick = ::closeSearch) { Icon(Icons.Outlined.Close, "Close model search", tint = c.ink) }
             } else {
-                Text("Models", style = Brief.type.wordmark, color = c.ink, modifier = Modifier.weight(1f))
-                Box {
+                Text("Models", style = Brief.type.wordmark, color = c.ink)
+                Box(Modifier.weight(1f).padding(start = Space.s), contentAlignment = Alignment.CenterEnd) {
                     Row(Modifier.minimumInteractiveComponentSize().clickable(role = Role.Button,
                         onClickLabel = "Sort models") { menu = true }, verticalAlignment = Alignment.CenterVertically) {
-                        Text(order.label, style = Brief.type.button, color = c.inkMuted)
+                        Text(order.label, style = Brief.type.button, color = c.inkMuted,
+                            modifier = Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Outlined.ExpandMore, "Sort models", tint = c.inkMuted)
                     }
                     DropdownMenu(menu, { menu = false }, containerColor = c.card) {
@@ -130,7 +132,7 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
             }
         }
         LazyColumn(state = list, modifier = Modifier.weight(1f), contentPadding = PaddingValues(bottom = Space.xl + panel)) {
-            if (order == Ordering.SCORE && ranks != null) item {
+            if (order == Ordering.SCORE && ranks != null) item("rank-label", contentType = "label") {
                 Text("Artificial Analysis · Top 10" + ranks.checkedAt?.let { " · ${modelDate.format(it)} ↗" }.orEmpty(),
                     style = Brief.type.meta, color = c.inkMuted,
                     modifier = Modifier.clickable(role = Role.Button) { open(ranks.sourceUrl) }.padding(horizontal = Space.l, vertical = Space.m))
@@ -139,7 +141,7 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
                 Text(if (models.isEmpty()) "Directory unavailable" else "No matching models", style = Brief.type.deck,
                     color = c.inkMuted, modifier = Modifier.padding(Space.l))
             }
-            items(results, key = { it.id }) { model ->
+            items(results, key = { it.id }, contentType = { "model" }) { model ->
                 val metric = when (order) {
                     Ordering.SCORE -> scores[model.name]?.let { "%.1f".format(Locale.US, it) }
                     Ordering.SIZE -> model.context?.let { "%,d".format(Locale.US, it) }
@@ -158,7 +160,8 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
 @Composable
 private fun ModelRow(model: ModelListing, metric: String?, expanded: Boolean, open: (String) -> Unit, toggle: () -> Unit) {
     val c = Brief.colors
-    Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)
+        .animateContentSize(tween(Motion.pageMillis))) {
         Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = toggle)
             .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
             .padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {

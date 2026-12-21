@@ -14,6 +14,14 @@ News and Models are the only primary destinations. Saved articles and settings s
 
 Use the light or dark paper surface with DM Sans and quiet rules. Use the theme’s 20 dp side margin on headlines and reading text. The page stops at 840 dp and prose at 640 dp. The lead and row text can wrap at system font scale. Screen readers get a section heading, selected states and named controls. Reduced emphasis for read headlines must meet the same contrast target.
 
+## Layout stability
+
+Keep each header inside its swipeable page. When moving from News to Models, the top of the Models title must have the same vertical coordinate during the gesture and after release. Keep update actions in the Saved and settings sheet. A dot on the existing menu button signals an update without moving the lead.
+
+Keep the current rows in place during a background refresh while the reader is scrolling or away from the top. Show the new edition at the top and use it immediately for search. Reserve each image’s final aspect ratio, show a topic illustration only on failure, and share work for identical images. A cached cover should be visible in the first frame.
+
+Reserve the widest Listen control label at the active text scale. Keep one line and a track in the floating player, including loading and failure. Verify at 200% font scale by starting an uncached recording offline, reconnecting and tapping retry. The close button and byline must stay in the same position throughout. Compare vertical bounds using Android screenshots and the accessibility tree.
+
 ## How the rules are enforced
 
 | Rule | Where it lives | What fails if broken |

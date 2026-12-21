@@ -8,6 +8,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class OwnerPostsTest {
+    @Test
+    fun unchangedEditionStillReleasesScheduledStoriesOnTime() {
+        val deadline = Instant.parse("2027-01-01T00:00:00Z")
+        val raw = document(post(publishedAt = deadline.toString()))
+        val edition = EditionSnapshot(raw, EditionExtras.EMPTY)
+        assertTrue(edition.matches(String(raw.toCharArray())))
+        assertFalse(edition.matches(raw.replace("2027", "2028")))
+        assertTrue(edition.published(deadline.minusSeconds(1)).isEmpty())
+        assertEquals(OwnerPosts.published(raw, deadline), edition.published(deadline))
+        assertEquals(1, edition.published(deadline).size)
+    }
+
 
     @Test
     fun `incomplete remote editions cannot replace the bundled publication`() {

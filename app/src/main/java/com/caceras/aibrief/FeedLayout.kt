@@ -18,3 +18,12 @@ data class FeedLayout(val lead: NewsArticle?, val latest: List<NewsArticle>) {
             StoryFormat.COMPANY, StoryFormat.BENCHMARK, StoryFormat.EVALUATION)
     }
 }
+
+/** The next edition can change both the lead and the heights of the first rows. */
+internal fun feedForViewport(
+    displayed: List<NewsArticle>,
+    incoming: List<NewsArticle>,
+    browsing: Boolean,
+    searchShown: Boolean,
+): List<NewsArticle> =
+    if (browsing && !searchShown && displayed.isNotEmpty()) displayed else incoming
