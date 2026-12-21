@@ -11,6 +11,95 @@ from delivery import changed_posts, verify_public
 
 
 class Desk(unittest.TestCase):
+    def test_heads_name_the_subject_without_a_topic_list(self):
+        from write import headline_ok
+        reference = dict(headline='OpenAI adds live video to ChatGPT', report='Samsung Galaxy may get ChatGPT.')
+        self.assertTrue(headline_ok('OpenAI adds live video to ChatGPT', reference))
+        self.assertTrue(headline_ok('Galaxy phones may get ChatGPT', reference))
+        for title in ['AI changes the future of work','Company announces a tool',
+                      'What OpenAI means for chat','OpenAI adds voice, video and tools',
+                      'Microsoft introduces live video','OpenAI ' + 'x'*42]:
+            self.assertFalse(headline_ok(title,reference), title)
+
+    def test_repeat_and_length_checks_include_distant_paragraphs(self):
+        import json
+        from write import check
+        reference = json.dumps(dict(headline='OpenAI launches a model',report='Text'))
+        lines = ['OpenAI launches a model', 'The model can read the words in a picture.',
+                 *[' '.join(c + chr(97+i) for i in range(25)) + ' ' +
+                    ' '.join(c+c+chr(97+i) for i in range(15)) for c in 'abcde']]
+        check(lines, reference)
+        with self.assertRaisesRegex(ValueError,'length'):
+            check(lines[:-1],reference)
+        with self.assertRaisesRegex(ValueError,'redundant'):
+            check(lines[:-1]+lines[2:3],reference)
+        with self.assertRaisesRegex(ValueError,'repeated'):
+            repeated = '. These results came from one test.'
+            check(lines[:2]+[lines[2]+repeated]+lines[3:-1]+[lines[-1]+repeated],reference)
+
+        with self.assertRaisesRegex(ValueError,'repeated example'):
+            details = [' plans a holiday dinner with festive decor', ' finds festive decor for a holiday dinner',
+                       ' adds decor for a festive holiday dinner']
+            check(lines[:2]+[p+extra for p,extra in zip(lines[2:],details)]+lines[5:],reference)
+
+    def test_no_article_from_a_teaser(self):
+        from write import brief
+        with patch('write.evidence', return_value='An AI release.'), patch('write.complete') as model:
+            with self.assertRaisesRegex(ValueError,'insufficient evidence'):
+                brief({})
+            model.assert_not_called()
+
+    def test_long_form_source_prefers_full_article_without_duplicating_excerpt(self):
+        from sources import evidence
+        line = 'The model received an image and a short description of the task. ' * 3
+        with patch('sources.fetch', return_value=(f'<p>{line}</p>'*2+'<p>'+'Other evidence. '*32+'</p>').encode()):
+            text = evidence(dict(excerpt=line,url='https://example.org/article'))
+            self.assertEqual(3,text.count('The model'))
+            self.assertIn('Other evidence.',text)
+
+    def test_metric_articles_have_specific_evidence_and_respect_ties(self):
+        from edition import fits, listing_report, ranking_report
+        rows=[dict(name='Alpha',maker='Lab',score=80),dict(name='Beta',maker='Team',score=80),
+              dict(name='Gamma',maker='Studio',score=77)]
+        result=ranking_report(rows)
+        self.assertTrue(fits(result))
+        self.assertIn('shares first',result[0])
+        entry=dict(id='lab/alpha',maker='Lab',name='Alpha',input='text',output='text',
+                   context=32768,prompt='0.000001',completion='0.000003')
+        article=listing_report(entry,[entry])
+        self.assertTrue(fits(article))
+        self.assertIn('$0.013',' '.join(article))
+        self.assertIn('32,768',' '.join(article))
+        self.assertFalse(fits(listing_report(dict(entry,context=0,output='video'),[])))
+
+    def test_dates_are_checked_together(self):
+        with self.assertRaisesRegex(ValueError, 'unsupported date'):
+            qualifiers(['In November 2024 the change arrived.'], 'In 2024 it launched. A change came in November 2026.')
+
+    def test_do_not_repeat_names_or_strip_rumour_qualification(self):
+        from write import brief, headline_ok
+        reference = dict(headline='Samsung may add ChatGPT', report='Samsung Galaxy may get ChatGPT.')
+        self.assertFalse(headline_ok('ChatGPT adds Hey ChatGPT',reference))
+        item = dict(title='Samsung Galaxy rumour',source='Android Authority')
+        with patch('write.evidence', return_value='AI app feature. '*80), patch('write.draft',return_value=['Samsung adds ChatGPT','A new app feature.']):
+            with self.assertRaisesRegex(ValueError,'unqualified report'):
+                brief(item)
+
+    def test_length_retry_and_story_assembly(self):
+        import json
+        from write import draft, OUTPUT
+        material = json.dumps(dict(headline='OpenAI launches a model',report='Text'))
+        short = dict.fromkeys(OUTPUT,'A short sentence.')
+        short.update(headline='OpenAI launches a model',deck='The model can read the words in a picture.')
+        full = short.copy()
+        for k,c in zip(OUTPUT[2:],'abcdefghij'):
+            full[k]=' '.join(c+chr(97+i) for i in range(20))+'.'
+        with patch('write.complete',side_effect=[short,full]) as generator:
+            lines = draft('Source only',material)
+            self.assertEqual(generator.call_count,2)
+            self.assertEqual(7,len(lines))
+            self.assertEqual(full['event']+' '+full['who_and_when'],lines[2])
+
     def test_published_links(self):
         for url in ('http://wired.com/x','https://wired.com.example.net','https://wired.com@evil.org','file:///'):
             self.assertFalse(safe(url,'wired.com'))

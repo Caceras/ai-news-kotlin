@@ -3,12 +3,7 @@ package com.caceras.aibrief
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import android.content.ActivityNotFoundException
-import android.content.Context
-import android.content.Intent
-import androidx.core.net.toUri
 import android.os.Bundle
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
@@ -33,7 +28,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -75,7 +69,6 @@ import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.BookmarkRemove
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
@@ -112,10 +105,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -146,7 +136,6 @@ import com.caceras.aibrief.ui.components.LeadStory
 import com.caceras.aibrief.ui.components.RowCard
 import com.caceras.aibrief.ui.components.Rule
 import com.caceras.aibrief.ui.components.SectionRibbon
-import com.caceras.aibrief.ui.components.spokenAs
 import com.caceras.aibrief.ui.theme.AiBriefTheme
 import com.caceras.aibrief.ui.theme.Brief
 import com.caceras.aibrief.ui.theme.BriefShapes
@@ -161,7 +150,6 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val SUPPORT_EMAIL = "rikicaceras@gmail.com"
 private const val PRIVACY_URL = "https://github.com/Caceras/ai-news-kotlin/blob/main/PRIVACY.md"
 private const val CONTACT_URL = "https://github.com/Caceras/ai-news-kotlin/blob/main/CONTACT.md"
 
@@ -212,7 +200,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     // Report the first frame with the edition so Android vitals can
     // measure time to full display.
     ReportDrawnWhen { !edition.isLoading }
-    // Restore the reader, its font scale and the saved list in one frame. A
+    // Restore the reader and the legacy saved list in one frame. A
     // transient empty list would also consume a restored LazyListState.
     if (edition.isLoading) {
         Box(Modifier.fillMaxSize().background(Brief.colors.paper), contentAlignment = Alignment.Center) {
@@ -288,7 +276,6 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     val density = LocalDensity.current
     val ime = WindowInsets.ime
     val keyboardVisible by remember(ime, density) { derivedStateOf { ime.getBottom(density) > 0 } }
-    val context = LocalContext.current
     val openLink = rememberLinkOpener()
 
     fun selectTab(tab: NavTab) {
@@ -350,17 +337,13 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
         lastShownArticle = article
         selectedArticleId = article.id
     }
-    // Saves or removes a story and says so; a removal can be undone, putting
-    // the story back where it was on the shelf.
-    fun toggleSaved(article: NewsArticle) {
+    fun removeSaved(article: NewsArticle) {
         val shelfIndex = state.savedArticles.indexOfFirst { it.id == article.id }
+        if (shelfIndex < 0) return
         viewModel.toggleSaved(article)
         scope.launch {
             snackbar.currentSnackbarData?.dismiss()
-            if (shelfIndex < 0) {
-                snackbar.showSnackbar("Saved for offline reading",
-                    duration = SnackbarDuration.Short)
-            } else if (snackbar.showSnackbar("Removed from your reading list",
+            if (snackbar.showSnackbar("Removed from your reading list",
                     actionLabel = "Undo", duration = SnackbarDuration.Short) ==
                 SnackbarResult.ActionPerformed) {
                 viewModel.restoreSaved(article, shelfIndex)
@@ -504,16 +487,11 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                                 clip = true
                             }
                     }) {
-                        ArticleReader(article, state.savedArticles.any { it.id == article.id },
+                        ArticleReader(article,
                             radio = radio,
-                            onToggleSaved = { toggleSaved(article) },
-                            onShare = { context.shareArticle(article) },
                             onOpenSource = { openLink(article.url) },
-                            onReportError = { context.reportError(article) },
                             onBack = { closeReader() },
                             listState = readerListState,
-                            textSize = state.readerTextSize,
-                            onCycleTextSize = viewModel::cycleReaderTextSize,
                             seriesParts = article.series?.let { series ->
                                 (state.articles + state.savedArticles).filter { it.series?.id == series.id }
                                     .distinctBy { it.id }.sortedBy { it.series?.part }
@@ -550,14 +528,10 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                             updateViewModel::requestInstallPermission, updateViewModel::dismiss,
                             Modifier.padding(horizontal = Space.gutter))
                     }
-                    item {
-                        SectionRibbon("Saved")
-                        if (state.savedArticles.isEmpty()) Text("Bookmark a story to read it here offline.",
-                            style = Brief.type.deck, color = c.inkMuted,
-                            modifier = Modifier.padding(horizontal = Space.l, vertical = Space.m))
-                    }
+                    // Preserve existing readers’ bookmarks without offering new ones.
+                    if (state.savedArticles.isNotEmpty()) item { SectionRibbon("Previously saved") }
                     items(state.savedArticles, key = { it.id }) { saved ->
-                        SavedRow(saved, { menu = false; openFromFeed(saved) }, { toggleSaved(saved) })
+                        SavedRow(saved, { menu = false; openFromFeed(saved) }, { removeSaved(saved) })
                     }
                     item {
                         Spacer(Modifier.height(Space.m))
@@ -590,7 +564,7 @@ private fun Masthead(more: () -> Unit, hasUpdate: Boolean, onHome: () -> Unit, o
         IconButton(onClick = more) {
             Box {
                 Icon(Icons.Outlined.MoreHoriz,
-                    if (hasUpdate) "Saved and settings, app update" else "Saved and settings", tint = c.ink)
+                    if (hasUpdate) "Settings, app update" else "Settings", tint = c.ink)
                 if (hasUpdate) Box(Modifier.align(Alignment.TopEnd).size(Space.s)
                     .background(c.breakingInk, BriefShapes.pill))
             }
@@ -729,8 +703,8 @@ private fun FeedScreen(
                         }
                     }
                     itemsIndexed(layout.latest, key = { _, item -> "story-${item.id}" },
-                        contentType = { index, _ -> if (index < 2) "illustrated" else "headline" }) { index, story ->
-                        RowCard(story, thumbnail = index < 2) { onOpenArticle(story) }
+                        contentType = { index, _ -> if (layout.hasThumbnail(index)) "illustrated" else "headline" }) { index, story ->
+                        RowCard(story, thumbnail = layout.hasThumbnail(index)) { onOpenArticle(story) }
                     }
                 }
                 if (articles.isEmpty()) {
@@ -787,32 +761,4 @@ private fun LoadingIndicator() {
         .semantics { contentDescription = "Loading stories" }, contentAlignment = Alignment.Center) {
         CircularProgressIndicator(Modifier.size(24.dp), color = Brief.colors.accent, strokeWidth = 2.dp)
     }
-}
-
-private fun Context.startOrExplain(intent: Intent, unavailable: String) {
-    try {
-        startActivity(intent)
-    } catch (_: ActivityNotFoundException) {
-        Toast.makeText(this, unavailable, Toast.LENGTH_LONG).show()
-    }
-}
-
-private fun Context.shareArticle(article: NewsArticle) {
-    val shareIntent = Intent(Intent.ACTION_SEND).apply {
-        type = "text/plain"
-        // The share sheet previews the headline, and mail apps use it as the subject.
-        putExtra(Intent.EXTRA_TITLE, article.title)
-        putExtra(Intent.EXTRA_SUBJECT, article.title)
-        putExtra(Intent.EXTRA_TEXT, shareText(article))
-    }
-    startOrExplain(Intent.createChooser(shareIntent, "Share article"), "No app is available for sharing.")
-}
-
-private fun Context.reportError(article: NewsArticle) {
-    val email = correctionEmail(article, "${BuildConfig.VERSION_NAME} (build ${BuildConfig.BUILD_NUMBER})")
-    val intent = Intent(Intent.ACTION_SENDTO, mailtoUri(SUPPORT_EMAIL, email.subject, email.body).toUri()).apply {
-        putExtra(Intent.EXTRA_SUBJECT, email.subject)
-        putExtra(Intent.EXTRA_TEXT, email.body)
-    }
-    startOrExplain(intent, "No email app is set up. Write to $SUPPORT_EMAIL.")
 }

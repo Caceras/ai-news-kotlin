@@ -6,6 +6,8 @@ import java.time.Instant
 
 /** One feature and one uninterrupted chronological list. */
 data class FeedLayout(val lead: NewsArticle?, val latest: List<NewsArticle>) {
+    fun hasThumbnail(index: Int): Boolean = index in latest.indices && index < 4
+
     companion object {
         fun compose(articles: List<NewsArticle>, now: Instant): FeedLayout {
             val newest = articles.sortedByDescending { it.publishedAt }.distinctBy { it.id }

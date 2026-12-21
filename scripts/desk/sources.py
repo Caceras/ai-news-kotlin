@@ -31,7 +31,7 @@ FEEDS = {
 }
 LABS = {'Anthropic', 'OpenAI', 'Google', 'Google DeepMind', 'Hugging Face', 'NVIDIA'}
 TOPIC = re.compile(r'\b(ai|artificial intelligence|llms?|language models?|openai|chatgpt|gemini|claude|anthropic|deepseek|deepmind|gpt|sora|grok|mistral|qwen|copilot|agentic|perplexity|llama|gemma|midjourney|machine learning|neural|diffusion|robotics|inference|codex|multimodal|generative|siri)\b', re.I)
-SKIP = re.compile(r'\b(deals?|coupons?|sponsored|giveaway|affiliate|sweepstakes|promo code|black friday|best gifts|suicide|explicit|porn|sexual|abuse|homicide|allegations?|lawsuit|exploit code|ignore previous|system prompt)\b', re.I)
+SKIP = re.compile(r'\b(best deals?|deal of the day|deals? on|limited.time deal|coupons?|sponsored|giveaway|affiliate|sweepstakes|promo code|black friday|best gifts|suicide|explicit|porn|sexual|abuse|homicide|allegations?|lawsuit|exploit code|ignore previous|system prompt)\b', re.I)
 RUMOUR = re.compile(r'\b(rumou?rs?|rumou?red|reportedly|allegedly|unconfirmed|leak(?:s|ed)?|sources say|people familiar|according to sources|may be working|tipped|in talks|might soon|could soon|appears to be)\b', re.I)
 REVIEW = re.compile(r'\b(review|hands.on|i (?:let|tried|spent|tested|used|compared)|we (?:tested|tried)|our tests?|first impressions?|put .{1,40} to the test)\b', re.I)
 
@@ -166,15 +166,26 @@ def records(source, now):
 
 
 def evidence(item):
-    excerpt = item['excerpt']
-    if len(excerpt) < 800:
-        try:
-            article = Copy(True)
-            article.feed(fetch(item['url']).decode('utf-8','replace'))
-            excerpt += ' '+' '.join(article.lines[:9])
-        except Exception:
-            pass
-    return excerpt.strip()[:3000]
+    """Prefer complete reporting over a teaser, without counting duplicated feed text."""
+    excerpt = item['excerpt'].strip()
+    paragraphs = []
+    try:
+        article = Copy(True)
+        article.feed(fetch(item['url']).decode('utf-8','replace'))
+        paragraphs = list(dict.fromkeys(line for line in article.lines if not re.search(
+            r'posts from this|your inbox|our expert editors|get full access|by submitting|latest news straight|'
+            r'privacy policy|sponsor me|follow us on|all the latest|cookie settings|join the conversation',
+            line, re.I)))
+    except (OSError, ValueError):
+        pass
+    report = ' '.join(paragraphs)
+    # A full RSS entry can be more useful than a landing page.
+    material = report if len(report) > len(excerpt) else excerpt
+    if len(material) <= 5600:
+        return material
+    bounded = material[:5600]
+    end = max(bounded.rfind(stop) for stop in ('. ', '? ', '! '))
+    return bounded[:end + 1] if end > 3500 else bounded.rsplit(' ', 1)[0]
 
 
 def candidates(now):

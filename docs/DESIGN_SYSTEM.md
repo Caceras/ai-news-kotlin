@@ -2,13 +2,13 @@
 
 ## Reading order
 
-A centered wordmark and search open a single column. Show one 16:10 image, a date and format, and the lead headline. Latest begins immediately below. The first two rows have thumbnails. The remaining rows use headlines and quiet metadata. Omit reading-time estimates everywhere. Every story appears once. Keep the whole row tappable. Sponsored and unconfirmed items stay out of the lead. A breaking story takes priority for 24 hours, then loses its flag.
+A centered wordmark and search open a single column. Show one 16:10 image, a date and format, and the lead headline. Latest begins immediately below. The first four rows have thumbnails. The remaining rows use headlines and quiet metadata. Omit reading-time estimates everywhere. Every story appears once. Keep the whole row tappable. Sponsored and unconfirmed items stay out of the lead. A breaking story takes priority for 24 hours, then loses its flag.
 
-All story formats share a reader. The headline, date, byline and Listen button come before the image. The active player floats above the bottom edge across articles and tabs. Tap the title to expand it. A matching inline cover is omitted. Preserve rating, sponsorship, opinion and uncertainty disclosures. Series navigation belongs inside the article.
+All story formats share a reader. One row contains Back, the story type and Listen. It scrolls away with the headline and byline. Respect the Android font size. Keep each source link once, followed by one optional Up next story without a trailing rule. Omit the progress bar and action footer. The active player floats above the bottom edge across articles and tabs. Tap the title to expand it. A matching inline cover is omitted. Preserve rating, sponsorship, opinion and uncertainty disclosures. Series navigation belongs inside the article.
 
 ## Navigation
 
-News and Models are the only primary destinations. Saved articles and settings share a sheet. Search locally and expose a single sorting menu in Models. Show dates and attribution, expose details on tap and keep the source one tap away from details.
+News and Models are the only primary destinations. The News menu opens settings. Show previous bookmarks only when the device has them. Search locally and expose a single sorting menu in Models. Show dates and attribution, expose details on tap and keep the source one tap away from details.
 
 ## Layout
 
@@ -16,7 +16,7 @@ Use the light or dark paper surface with DM Sans and quiet rules. Use the themeâ
 
 ## Layout stability
 
-Keep each header inside its swipeable page. When moving from News to Models, the top of the Models title must have the same vertical coordinate during the gesture and after release. Keep update actions in the Saved and settings sheet. A dot on the existing menu button signals an update without moving the lead.
+Keep each header inside its swipeable page. When moving from News to Models, the top of the Models title must have the same vertical coordinate during the gesture and after release. Keep update actions in the settings sheet. A dot on the existing menu button signals an update without moving the lead.
 
 Keep the current rows in place during a background refresh while the reader is scrolling or away from the top. Show the new edition at the top and use it immediately for search. Reserve each imageâ€™s final aspect ratio, show a topic illustration only on failure, and share work for identical images. A cached cover should be visible in the first frame.
 

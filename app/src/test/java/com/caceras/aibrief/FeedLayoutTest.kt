@@ -8,6 +8,7 @@ import com.caceras.aibrief.data.EditionExtras
 import com.caceras.aibrief.data.PostBlock
 import com.caceras.aibrief.data.recordingUrl
 import com.caceras.aibrief.data.StoredArticles
+import com.caceras.aibrief.ui.components.readerBlocks
 import java.time.Duration
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -30,6 +31,25 @@ class FeedLayoutTest {
         assertEquals(fresh, feedForViewport(old, fresh, browsing = false, searchShown = false))
         assertEquals(fresh, feedForViewport(old, fresh, browsing = true, searchShown = true))
         assertEquals(fresh, feedForViewport(emptyList(), fresh, browsing = true, searchShown = false))
+    }
+
+    @Test fun exactlyFourThumbnailsAfterTheLead() {
+        val layout = FeedLayout.compose((0..7).map { story(it.toString(), it.toLong()) }, now)
+        assertEquals("0", layout.lead?.id)
+        assertEquals(listOf("1", "2", "3", "4"),
+            layout.latest.filterIndexed { index, _ -> layout.hasThumbnail(index) }.map { it.id })
+        assertFalse(layout.hasThumbnail(-1))
+        assertFalse(FeedLayout.compose(listOf(story("only", 0)), now).hasThumbnail(0))
+    }
+
+    @Test fun readerDoesNotRepeatItsCoverSummaryParagraphsOrSource() {
+        val body = PostBlock.Paragraph("Detail")
+        val link = PostBlock.Link("Source", "https://example.org/post")
+        val more = PostBlock.Link("Other", "https://example.org/other")
+        val article = story("story", 0).copy(summary = "Opening", imageUrl = "cover",
+            blocks = listOf(PostBlock.Image("cover"), PostBlock.Paragraph(" Opening "),
+                body, body, link, link.copy(url = link.url + "/"), more))
+        assertEquals(listOf(body, link, more), article.readerBlocks())
     }
 
     @Test fun emptyEdition() {
