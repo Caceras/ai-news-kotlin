@@ -1,0 +1,14 @@
+{
+  "desk-0e15a65d62de9a2895a8": {
+    "title": "Instinct adds Amazon product search",
+    "summary": "Instinct can put items into an Amazon cart from a conversation in Google Messages. Shoppers still have to open Amazon to pay.",
+    "paragraphs": [
+      "The arrangement gives the small, invitation-only service access that several much larger rivals lack. According to Bloomberg, as reported by Android Authority, Amazon still blocks shopping agents from Google, Meta and OpenAI.",
+      "That distinction matters on Android. Google Messages carries the conversation over RCS, but Instinct handles the request. It works with Alexa for Shopping to find products on Amazon.",
+      "In a demonstration, a shopper planning a holiday meal for eight gave the assistant a $300 ceiling and asked for a festive table. Instinct drew on recipes the shopper had looked up earlier, picked dishes and added decorations to the cart.",
+      "Instinct says it can also draw on what it knows about a customer’s preferences and budget when choosing which products to suggest. Shoppers may see advertising both in the conversation and on Amazon. Neither company disclosed the financial terms of the partnership.",
+      "The service is available to existing Instinct users in the US through iMessage, RCS and the company’s own Android and iOS apps."
+    ],
+    "previous": "6a1372b2ccf2d5b29efc163ababc6ed9.mp3"
+  }
+}

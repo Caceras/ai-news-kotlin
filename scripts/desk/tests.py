@@ -42,6 +42,11 @@ class Desk(unittest.TestCase):
                        ' adds decor for a festive holiday dinner']
             check(lines[:2]+[p+extra for p,extra in zip(lines[2:],details)]+lines[5:],reference)
 
+        with self.assertRaisesRegex(ValueError,'repeated detail'):
+            opening = 'Past recipe searches guide dinner choices.'
+            first = 'Dinner choices depend on past searches for recipes. '
+            check([lines[0],opening,first+lines[2]]+lines[3:],reference)
+
     def test_no_article_from_a_teaser(self):
         from write import brief
         with patch('write.evidence', return_value='An AI release.'), patch('write.complete') as model:

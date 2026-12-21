@@ -2,7 +2,13 @@
 set -euo pipefail
 before="$RUNNER_TEMP/edition-before.json"
 cp content/posts.json "$before"
-env -u GH_TOKEN bash scripts/desk/ingest.sh
+if [ -f scripts/desk/revisions.json ]; then
+  env -u GH_TOKEN python scripts/desk/revise.py
+  python -m pip install -q pillow==11.3.0
+  git rm scripts/desk/revisions.json
+else
+  env -u GH_TOKEN bash scripts/desk/ingest.sh
+fi
 bash scripts/desk/audio.sh
 env -u GH_TOKEN python scripts/desk/delivery.py prepare "$before"
 git add content/posts.json content/media
