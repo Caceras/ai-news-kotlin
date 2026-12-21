@@ -131,6 +131,12 @@ class Desk(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'current edition'):
             verify_public([{'id':'desk-missing'}])
 
+    @patch('delivery.read_public', return_value=b'{"posts":[{"id":"desk-one"},{"id":"desk-two","title":"Old"}]}')
+    def test_unchanged_lead_cannot_mask_a_stale_correction(self, download):
+        current={'posts':[{'id':'desk-one'},{'id':'desk-two','title':'Corrected'}]}
+        with self.assertRaisesRegex(ValueError, 'current edition'):
+            verify_public([],current)
+
     @patch('delivery.cover',return_value=b'correct')
     @patch('delivery.read_public')
     def test_incorrect_cover_fails_delivery_check(self, download, local):

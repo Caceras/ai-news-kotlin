@@ -63,9 +63,14 @@ def cover(post):
     return path.read_bytes()
 
 
-def verify_public(posts):
+def verify_public(posts, expected=None):
     # The unmodified app URL can be cached for several minutes after a push.
-    live = {p['id']:p for p in json.loads(read_public(PUBLIC+'posts.json',FEED_LIMIT))['posts']}
+    public = json.loads(read_public(PUBLIC+'posts.json',FEED_LIMIT))
+    # A correction on main can leave the lead unchanged. Compare the full feed
+    # even when this particular run did not create an additional commit.
+    if expected is not None and public != expected:
+        raise ValueError('Waiting for current edition')
+    live = {p['id']:p for p in public['posts']}
     for post in posts:
         if live.get(post['id']) != post:
             raise ValueError('Waiting for current edition')
@@ -79,7 +84,8 @@ def main():
     raw = EDITION.read_bytes()
     if len(raw)>FEED_LIMIT:
         raise ValueError('Edition exceeds the Android download limit')
-    changed = changed_posts(before,json.loads(raw))
+    edition = json.loads(raw)
+    changed = changed_posts(before,edition)
     if sys.argv[1] == 'prepare':
         for post in changed:
             cover(post)
@@ -88,18 +94,19 @@ def main():
         print('New or revised reports ready for delivery',len(changed))
         return
     # A retry following a failed post-push check may have no further changes.
-    recent = [p for p in json.loads(raw)['posts'] if p['id'].startswith('desk-')][:2]
+    recent = sorted((p for p in edition['posts'] if p['id'].startswith('desk-')),
+                    key=lambda p:p.get('updatedAt') or p['publishedAt'], reverse=True)[:2]
     targets = changed or recent
-    if targets:
-        for attempt in range(24):
-            try:
-                verify_public(targets)
-                break
-            except (OSError,ValueError,KeyError) as err:
-                if attempt == 23:
-                    raise
-                print('Checking feed propagation',attempt+1,type(err).__name__,flush=True)
-                time.sleep(20)
+    for attempt in range(24):
+        try:
+            verify_public(targets,edition)
+            break
+        except (OSError,ValueError,KeyError) as err:
+            if attempt == 23:
+                raise
+            print('Checking feed propagation',attempt+1,type(err).__name__,flush=True)
+            time.sleep(20)
+    print('Public edition matches',len(edition['posts']),'posts',flush=True)
     lines = [f'### {len(changed)} new or revised automated stories']
     if not changed:
         lines.append('No new automated reports in this cycle.')
