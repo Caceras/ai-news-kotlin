@@ -52,10 +52,6 @@ class UpdateViewModel(application: Application) : AndroidViewModel(application) 
     private val _state = MutableStateFlow<UpdateState>(UpdateState.Idle)
     val state = _state.asStateFlow()
 
-    init {
-        checkForUpdate()
-    }
-
     /** Looks for a newer published build, leaving the banner hidden if there is none. */
     fun checkForUpdate() {
         if (!BuildConfig.SELF_UPDATE_ENABLED) return

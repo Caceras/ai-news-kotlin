@@ -38,3 +38,15 @@ needs something new, add a named token or role for it first.
 ## Checks
 
 Run `./gradlew testReleaseUnitTest lintRelease assembleInternalSharing`. Check the first screen, article, listening, model sorting, saved items and dark theme in an emulator. ContrastTest checks text pairings at 4.5:1. Manually check large font scale, TalkBack and speech output on a physical phone before a store submission.
+
+## Measuring performance
+
+Use `scripts/profile-android.py` on a dedicated Android 14 test emulator at 1080 × 2340, 440 dpi, standard text and default animations. Install the minified APK, disable networking to keep the edition fixed, and let the emulator finish booting. Set `ANDROID_SERIAL` to that emulator. Stop local builds before measuring.
+
+```sh
+python3 scripts/profile-android.py /tmp/brief-before --reset-emulator-app
+# Install the next APK, keeping the display, edition and renderer unchanged.
+python3 scripts/profile-android.py /tmp/brief-after --reset-emulator-app
+```
+
+The opt-in flag clears AI Brief data on the selected test emulator. One unmeasured launch precedes five measured cold launches. Compare the median Android fully drawn time separately from first display. Each of three journeys scrolls News, returns to the lead, opens and scrolls the reader, goes Back, then switches to Models, scrolls and returns to News. Inspect the screenshots for navigation mistakes before comparing the frame totals. Use the Android janky frame count divided by rendered frames, plus slow UI thread counts and the raw per-step frame dumps. Shorter animations can render fewer frames. Software rendering and host contention affect the results, so repeat on physical hardware before making frame-rate claims.

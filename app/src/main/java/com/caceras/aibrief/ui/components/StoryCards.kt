@@ -22,7 +22,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -121,11 +122,13 @@ fun NewsArticle.kickerText(): String? = kicker
 @Composable
 fun kickerHeadline(article: NewsArticle): AnnotatedString {
     val red = Brief.colors.breakingInk
-    return buildAnnotatedString {
-        article.kickerText()?.let { kicker ->
-            withStyle(SpanStyle(color = red)) { append(kicker.uppercase(Locale.US)); append(": ") }
+    return remember(article.title, article.kickerText(), red) {
+        buildAnnotatedString {
+            article.kickerText()?.let { kicker ->
+                withStyle(SpanStyle(color = red)) { append(kicker.uppercase(Locale.US)); append(": ") }
+            }
+            append(article.title)
         }
-        append(article.title)
     }
 }
 
@@ -133,7 +136,7 @@ fun kickerHeadline(article: NewsArticle): AnnotatedString {
  * Stories this reader has opened. Provided around the front page and Explore,
  * not the reader, so headlines there turn muted once read.
  */
-val LocalReadStories = staticCompositionLocalOf<Set<String>> { emptySet() }
+val LocalReadStories = compositionLocalOf<Set<String>> { emptySet() }
 
 @Composable
 fun Headline(article: NewsArticle, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = 4,
@@ -254,13 +257,13 @@ fun LeadStory(article: NewsArticle, onClick: () -> Unit) {
 }
 
 @Composable
-fun RowCard(article: NewsArticle, onClick: () -> Unit) = RowCard(article, false, onClick)
+fun RowCard(article: NewsArticle, onClick: () -> Unit) = RowCard(article, false, coverSwipe = true, onClick = onClick)
 
 @Composable
-fun RowCard(article: NewsArticle, thumbnail: Boolean, onClick: () -> Unit) {
+fun RowCard(article: NewsArticle, thumbnail: Boolean, coverSwipe: Boolean = false, onClick: () -> Unit) {
     val c = Brief.colors
     // Cover the swipe-to-remove layer until the reader actually swipes.
-    Column(Modifier.fillMaxWidth().background(c.card).story(onClick).padding(horizontal = Space.l)) {
+    Column(Modifier.fillMaxWidth().then(if (coverSwipe) Modifier.background(c.card) else Modifier).story(onClick).padding(horizontal = Space.l)) {
         Row(Modifier.fillMaxWidth().padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Headline(article, Brief.type.rowTitle, maxLines = Int.MAX_VALUE)

@@ -19,11 +19,13 @@ import com.caceras.aibrief.data.restoredSaved
 import com.caceras.aibrief.data.toggledSaved
 import java.time.Instant
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.async
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -40,8 +42,6 @@ data class NewsUiState(
     val isLoading: Boolean = false,
     val freshness: FeedFreshness = FeedFreshness.OFFLINE,
     val lastUpdated: Instant? = null,
-    /** Model rankings and the radar, read from the same edition document. */
-    val extras: EditionExtras = EditionExtras.EMPTY,
     /** Stories this reader has opened, oldest first; see [ReadHistory]. */
     val readIds: Set<String> = emptySet(),
     /** How large story text is set in the reader; see [ReaderTextSize]. */
@@ -78,6 +78,34 @@ class NewsViewModel(
 ) : AndroidViewModel(application) {
     private val repository = NewsRepository(application)
     private val saveLock = Mutex()
+    private val editionDrawn = CompletableDeferred<Unit>()
+
+    /** Only the first composition in this view model starts background work. */
+    fun onEditionDrawn(): Boolean = editionDrawn.complete(Unit)
+
+    private val _models = MutableStateFlow<ModelIndex?>(null)
+    internal val models = _models.asStateFlow()
+    private var directorySource: Lazy<EditionExtras>? = null
+    private var indexing: Job? = null
+
+    // A cached edition and its 304 refresh share the same lazy source.
+    // Switching editions cancels publication of a superseded index.
+    private fun prepareModels(source: Lazy<EditionExtras>) {
+        if (directorySource === source) return
+        directorySource = source
+        indexing?.cancel()
+        indexing = viewModelScope.launch {
+            try {
+                _models.value = withContext(Dispatchers.Default) { ModelIndex(source.value) }
+            } catch (error: Exception) {
+                if (error is CancellationException) throw error
+                // An unreadable optional module must not take down News.
+                directorySource = null
+                if (_models.value == null) _models.value = ModelIndex(EditionExtras.EMPTY)
+            }
+        }
+    }
+
     /** Monotonic time of the latest refresh attempt, or null before the first one starts. */
     private var lastRefreshAttempt: Long? = null
     /**
@@ -123,19 +151,22 @@ class NewsViewModel(
                     null
                 }
             }
+            var extras = lazyOf(EditionExtras.EMPTY)
             try {
                 val initial = withContext(Dispatchers.IO) { repository.initialLoad() }
                 _uiState.value = _uiState.value.copy(
                     articles = initial.articles,
                     freshness = initial.freshness,
                     lastUpdated = initial.updatedAt,
-                    extras = initial.extras,
                 )
+                extras = initial.extras
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 _uiState.value = _uiState.value.copy(articles = SeedArticles.create())
             }
-            personal.await()?.let { (saved, read, storedSize) ->
+            val stored = personal.await()
+            val historyChangedWhileLoading = historyCleared || _uiState.value.readIds.isNotEmpty()
+            stored?.let { (saved, read, storedSize) ->
                 // A size picked while the device copy was loading wins over the stored one.
                 val textSize = if (textSizeChosen) _uiState.value.readerTextSize else storedSize
                 _uiState.value = _uiState.value.copy(
@@ -148,8 +179,10 @@ class NewsViewModel(
             }
             personalLoaded = true
             _uiState.value = _uiState.value.copy(isLoading = false)
-            // markRead holds back writes while loading; save any change made in that moment.
-            if (historyCleared || _uiState.value.readIds.isNotEmpty()) persistReadHistory()
+            editionDrawn.await()
+            prepareModels(extras)
+            // A normal launch never rewrites an unchanged reading history.
+            if (historyChangedWhileLoading) persistReadHistory()
             loadLatest()
         }
     }
@@ -179,8 +212,8 @@ class NewsViewModel(
                 articles = load.articles,
                 freshness = load.freshness,
                 lastUpdated = load.updatedAt,
-                extras = load.extras,
             )
+            prepareModels(load.extras)
             if (readerWaiting && load.freshness != FeedFreshness.LIVE) _notices.trySend(OFFLINE_NOTICE)
         } catch (error: Exception) {
             if (error is CancellationException) throw error
@@ -279,6 +312,6 @@ class NewsViewModel(
             }
         }
         private const val TOPIC_KEY = "topic"
-        private const val OFFLINE_NOTICE = "Couldn't reach the latest edition. Showing the copy on this device."
+        internal const val OFFLINE_NOTICE = "Couldn't reach the latest edition. Showing the copy on this device."
     }
 }

@@ -70,6 +70,23 @@ class FeedLayoutTest {
         assertEquals(url,StoredArticles.decode(StoredArticles.encode(listOf(story), 1)).single().audioUrl)
     }
 
+    @Test fun modelIndexKeepsEveryOrderingAndReusesRowsBetweenVisits() {
+        val extras = EditionExtras.parse(java.io.File("../content/posts.json").readText())
+        val index = ModelIndex(extras)
+        val rows = requireNotNull(extras.directory).listings
+        val scores = extras.rankings?.entries.orEmpty().associate { it.name to it.score }
+        for (sort in Ordering.entries) {
+            assertEquals(sort.order(rows, scores), index.ordered(sort))
+            assertTrue(index.ordered(sort) === index.ordered(sort))
+        }
+        assertTrue(rows.all { it.mark() == index.mark(it) })
+        assertTrue(rows.all { index.metric(it, Ordering.NEWEST) == null })
+        val withPrice = rows.first { it.inputPrice != null }
+        assertEquals("$${withPrice.inputPrice}/M", index.metric(withPrice, Ordering.PRICE))
+        val empty = ModelIndex(EditionExtras.EMPTY)
+        assertTrue(Ordering.entries.all { empty.ordered(it).isEmpty() })
+    }
+
     @Test fun directoryCanSortAndDisplayMakerMarks() {
         val raw = java.io.File("../content/posts.json").readText()
         val extras = EditionExtras.parse(raw)

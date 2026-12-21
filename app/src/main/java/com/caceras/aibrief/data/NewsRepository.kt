@@ -120,7 +120,7 @@ data class NewsLoad(
     val freshness: FeedFreshness,
     val updatedAt: Instant? = null,
     /** The front page's data modules carried by the same edition document. */
-    val extras: EditionExtras = EditionExtras.EMPTY,
+    val extras: Lazy<EditionExtras> = lazyOf(EditionExtras.EMPTY),
 )
 
 private data class FeedSource(
@@ -145,7 +145,7 @@ internal object OwnerPostsValidator {
  * the model directory or parse all the article blocks again. Publication
  * eligibility still depends on the clock at the time of each refresh.
  */
-internal class EditionSnapshot(private val raw: String, val extras: EditionExtras) {
+internal class EditionSnapshot(private val raw: String, val extras: Lazy<EditionExtras>) {
     private val posts = OwnerPosts.parse(raw).sortedByDescending { it.publishedAt }
 
     fun matches(document: String) = raw == document
@@ -177,8 +177,11 @@ class NewsRepository(context: Context) {
     // initialLoad and subsequent refreshes are serialized by NewsViewModel.
     private fun editionFor(raw: String): EditionSnapshot {
         snapshot?.takeIf { it.matches(raw) }?.let { return it }
-        val extras = if (raw == bundledPosts) bundledExtras
+        // The News screen never has to wait for model decompression.
+        val extras = lazy {
+            if (raw == bundledPosts) bundledExtras
             else EditionExtras.parse(raw).withNewerDataFrom(bundledExtras)
+        }
         return EditionSnapshot(raw, extras).also { snapshot = it }
     }
 
