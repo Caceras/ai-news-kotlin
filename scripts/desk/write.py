@@ -174,12 +174,21 @@ def check(lines, source):
     details = [{w for w in words(p) if len(w) >= 4} - excluded for p in paras]
     if any(len(a & b & c) >= 4 for a,b,c in combinations(details,3)):
         raise ValueError('repeated example')
+    # Compare individual sentences too. A rephrased opening can hide inside a
+    # paragraph that ends with an unrelated fact, defeating paragraph overlap.
+    facts = []
     sentences = set()
     for sentence in re.split(r'(?<=[.!?])\s+', ' '.join(lines[1:])):
         key = tuple(words(sentence))
         if len(key) >= 5 and key in sentences:
             raise ValueError('repeated sentence')
         sentences.add(key)
+        detail = {w.removesuffix('s') for w in key if len(w) >= 4 and w not in excluded}
+        if len(detail) >= 4:
+            for prior in facts:
+                if len(detail & prior) >= 4 and len(detail & prior) / min(len(detail),len(prior)) >= .70:
+                    raise ValueError('repeated detail')
+            facts.append(detail)
 
 
 def draft(prompt, material, rumour=False):
@@ -211,7 +220,7 @@ def draft(prompt, material, rumour=False):
         except ValueError as exc:
             if attempt:
                 raise
-            if str(exc) in ('repeated example','repeated sentence','redundant paragraphs'):
+            if str(exc) in ('repeated example','repeated detail','repeated sentence','redundant paragraphs'):
                 messages[0]['content'] = prompt + ' Use each example exactly once. Spend the remaining space on different evidence. Do not recap.'
                 continue
             if str(exc) != 'length':
