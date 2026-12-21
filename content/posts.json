@@ -5,8 +5,8 @@
       "id": "desk-50cb8b93fdd07ac47096",
       "publishedAt": "2026-12-21T15:00:00Z",
       "format": "NEWS",
-      "title": "Nilay Patel discusses AI regulation, Gates, Musk and 2027 updates",
-      "summary": "The Verge reports Nilay Patel reflects on AI regulation, interviews with Bill Gates and Elon Musk, and future developments in 2027.",
+      "title": "Nilay Patel weighs Gates’ AI jobs forecast",
+      "summary": "If robots make homes cheaper to build, who gets to buy one? A Decoder listener put that question to Nilay Patel after his interview with Bill Gates.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-50cb8b93fdd07ac47096.webp",
@@ -14,11 +14,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Patel talks about interviewing Bill Gates and Elon Musk, focusing on AI regulation and tech ethics. She shares insights into how these conversations shaped her views on AI governance."
+          "text": "Gates had made a case for abundance. Much of the cost of building a house goes toward physical work. If machines could do more of that work cheaply, builders might be able to put up more homes for the same money."
         },
         {
           "type": "paragraph",
-          "text": "Patel reflects on the challenges of discussing complex topics like AI policy and brain rot, noting the difficulty of articulating her show’s core theme in practice."
+          "text": "Listener Jay Madrel saw a problem on the other side of the transaction. A construction worker who lost a paycheck to automation could find even a cheaper house out of reach. More production alone would say little about who could afford the result."
+        },
+        {
+          "type": "paragraph",
+          "text": "On The Verge’s year-end mailbag, Patel said he could see how lower labor costs might eventually bring down housing prices. He was much less certain that today’s robots or housing markets could deliver on that promise."
+        },
+        {
+          "type": "paragraph",
+          "text": "Patel agreed with Madrel on a way to test the argument. He wants an economist on the show to follow the savings through industries such as construction and farming, all the way from the cost of a job to the price a household pays."
         },
         {
           "type": "link",
@@ -26,14 +34,14 @@
           "url": "https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/375d82a94a00a6c35b4569f9c5c9e2c8.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/8620350c359d4779bbc36131e0a61cd3.mp3"
     },
     {
       "id": "desk-07551904032323b22f38",
       "publishedAt": "2026-12-21T12:00:00Z",
       "format": "NEWS",
-      "title": "AI reflections reveal self-centered narratives",
-      "summary": "The Verge reports that AI discussions often reflect personal beliefs, with tech leaders and users alike projecting themselves onto AI developments.",
+      "title": "Claude, ChatGPT and Gemini read tarot",
+      "summary": "A writer at The Verge gave three chatbots tarot spreads and held back the personal stories behind them. All three read the cards more cheerfully than the writer did.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-07551904032323b22f38.webp",
@@ -41,11 +49,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Tech leaders like Zuckerberg, Altman, and Huang frame AI through personal ambitions, such as automation or dominance. Their views align with their own goals, reinforcing self-referential narratives."
+          "text": "The exercise began with a familiar experience. A programmer had asked Claude to edit a résumé and came away impressed by how closely its choices resembled the edits the programmer would have made. For the writer, that was a reason to look more closely at what people see in a chatbot."
         },
         {
           "type": "paragraph",
-          "text": "Users report AI tools producing results similar to their own actions, leading to perceived familiarity. Critics attribute failures to 'vibe-coding,' while supporters see success as validation of AI's potential."
+          "text": "Tarot offered a way to try this without disclosing details about friends or relationships. The writer could draw the cards, form an interpretation and then compare it with each model’s response to the same material."
+        },
+        {
+          "type": "paragraph",
+          "text": "ChatGPT wanted to know more about a relationship. Gemini asked which area of life the cards concerned. Claude suggested questions for the writer to consider before asking what had prompted the reading."
+        },
+        {
+          "type": "paragraph",
+          "text": "With each follow-up, the writer had a chance to supply clues that could make the next answer feel more personal. The essay raises a question that extends beyond tarot. When an answer feels unusually perceptive, how much of the insight did the person asking bring to the conversation?"
         },
         {
           "type": "link",
@@ -53,14 +69,14 @@
           "url": "https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/2e9717210b4412e26efff20bc3940813.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/1ec43b173dac9841939a4b330d6e3a61.mp3"
     },
     {
       "id": "desk-295bb185a97f9f9fa561",
       "publishedAt": "2026-12-21T10:00:00Z",
       "format": "NEWS",
-      "title": "Anthropic’s Claude identifies shark smell genes by accident",
-      "summary": "Tom’s Guide reports Anthropic’s Claude AI unexpectedly discovered genes linked to sharks’ strong sense of smell while studying salt glands, prompting a $100 million grant for scientific validation.",
+      "title": "Claude finds a clue to sharks’ sense of smell",
+      "summary": "An Anthropic research agent looking at shark salt glands came across a possible explanation for a different puzzle. How do sharks detect so many scents with so few known smell genes?",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-295bb185a97f9f9fa561.webp",
@@ -68,11 +84,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Claude analyzed shark salt gland genes during a routine task and found an overlooked gene family active in shark noses. Some species have hundreds of copies of these genes, possibly explaining their keen underwater smell. The discovery emerged from a non-targeted AI investigation."
+          "text": "The clue was a family of genes that had attracted little attention. Researchers found activity in the nose, and some shark species carry hundreds or even thousands of copies. That combination made the family a candidate for a role in detecting odors underwater."
         },
         {
           "type": "paragraph",
-          "text": "Researchers at the University of Chicago are now evaluating the finding. The result is part of a broader set of AI-generated biological hypotheses from Anthropic’s molecular biology team over two months. Claude Conjectures now offers scientists access to these findings and funding for experimental testing."
+          "text": "The missing piece is what the receptors actually do. Evidence that a gene is active in a particular tissue can point to a possible function. It still leaves open whether the receptors respond to smells. Researchers at the University of Chicago are among those looking into the idea, according to Tom’s Guide."
+        },
+        {
+          "type": "paragraph",
+          "text": "The shark story appears in a wider effort at Anthropic to turn observations by Claude into questions scientists can investigate. The company calls its public collection Claude Conjectures. It includes several hundred ideas selected from a much larger pool."
+        },
+        {
+          "type": "paragraph",
+          "text": "Anthropic has also announced up to $100 million in research funding. For the shark hypothesis, the crucial result will be whether independent work bears out the link to smell."
         },
         {
           "type": "link",
@@ -80,14 +104,14 @@
           "url": "https://www.tomsguide.com/ai/claude/claude-may-have-just-solved-a-long-standing-mystery-about-sharks-and-it-did-so-by-accident"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/e2f015753446e2c4c0fcde924a13d7fc.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/8da0f8011fe96c9a0da8ee2d49477adf.mp3"
     },
     {
       "id": "desk-b7ab9c54198194a0cdaf",
       "publishedAt": "2026-12-21T04:40:49Z",
       "format": "RUMOUR",
-      "title": "Reportedly, Samsung Galaxy phones may get 'Hey ChatGPT' wake word",
-      "summary": "Unconfirmed · Android Authority reports evidence of a 'Hey ChatGPT' wake word in a new ChatGPT app version, potentially enabling voice activation on Samsung devices.",
+      "title": "Galaxy phones may get “Hey ChatGPT”",
+      "summary": "Android Authority found signs of a voice shortcut for Samsung phones in ChatGPT’s Android app. The feature was unavailable when the publication checked.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-b7ab9c54198194a0cdaf.webp",
@@ -95,11 +119,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "OpenAI's app code shows a 'Hey ChatGPT' wake word designed for Galaxy phones, with checks for device support. Voice enrollment features may allow voice recognition, though some commands could work without verification."
+          "text": "The phrase would give Galaxy owners a way to call up ChatGPT while their hands are busy. The evidence comes from version 1.2026.349 of the app, where the publication found checks for whether a particular device supports the feature."
         },
         {
           "type": "paragraph",
-          "text": "The feature could let users access ChatGPT via voice, with potential integration into Samsung apps like Calendar, Clock, Gallery, Notes, and Reminder. This aligns with Samsung's existing 'Hey Plex' support on the S26 series. The feature is not yet live or confirmed for specific devices."
+          "text": "Another set of references concerns voice enrollment. Recognizing the words that wake an assistant and identifying the person who said them are separate tasks. The code suggests some requests might work even when the phone cannot verify the speaker. Which requests would qualify remains unclear."
+        },
+        {
+          "type": "paragraph",
+          "text": "The publication also found references to Samsung’s Calendar, Clock, Gallery, Notes and Reminder apps. If those connections ship, someone could potentially ask about their schedule or look for a photo without first opening the relevant app."
+        },
+        {
+          "type": "paragraph",
+          "text": "Samsung already offers a voice shortcut for Perplexity on the Galaxy S26 series. That precedent leaves two questions unanswered for ChatGPT. Neither a release date nor a list of compatible Galaxy phones has been confirmed."
         },
         {
           "type": "link",
@@ -107,14 +139,14 @@
           "url": "https://www.androidauthority.com/open-ai-hey-chatgpt-wake-word-samsung-phones-3748523/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/93c60515152fe44dc4a81451ee8f5732.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/599df805f8888fa8b1b857803f56b155.mp3"
     },
     {
       "id": "desk-3c8ab643b440952f2cf5",
       "publishedAt": "2026-12-20T21:48:42Z",
       "format": "NEWS",
-      "title": "Denis Villeneuve says Dune used no AI",
-      "summary": "The director of Dune Part Three draws a line between helping a filmmaker create something and replacing that work.",
+      "title": "Villeneuve says Dune 3 used no AI",
+      "summary": "Denis Villeneuve says he made Dune Part Three without AI. Asked about other directors using it, he drew a distinction between the tools on a set and the decisions a filmmaker learns to make.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-3c8ab643b440952f2cf5.webp",
@@ -122,11 +154,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "In a Los Angeles Times interview covered by TechCrunch, Denis Villeneuve said his new film was made without AI. He left room for other directors to make a different choice."
+          "text": "Speaking to the Los Angeles Times in an interview covered by TechCrunch, Villeneuve declined to judge colleagues who have chosen to work with AI. He said he could see a place for technology that helps a person carry out a creative idea."
         },
         {
           "type": "paragraph",
-          "text": "For Villeneuve, the important part is what happens while a filmmaker works. He argues that writing a prompt skips the personal experience and learning that shape a film."
+          "text": "His reservations came into focus when he described sitting down to write. A prompt might produce a page of material, but the writer would miss the experience of arriving at the words. For Villeneuve, the knowledge acquired along the way is part of what gives the work value."
+        },
+        {
+          "type": "paragraph",
+          "text": "That distinction helps explain how he could rule AI out of his own film while leaving room for other filmmakers to use it. His comments concern the choices behind Dune Part Three. He gave no technical breakdown of the production in the account published by TechCrunch."
+        },
+        {
+          "type": "paragraph",
+          "text": "The question also followed the film’s lead actor onto television. During his closing remarks on Saturday Night Live, Timothée Chalamet asked the people developing AI to put safeguards in place."
         },
         {
           "type": "link",
@@ -134,14 +174,14 @@
           "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/537bd6f5e13b3ed02d9134105412ccfe.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/46aeec08b8605be69ad8dd418a5fb148.mp3"
     },
     {
       "id": "desk-index-6b2cb8faaed84346",
       "publishedAt": "2026-12-20T21:22:28Z",
       "format": "BENCHMARK",
-      "title": "Claude Fable 5.2 leads the Artificial Analysis Intelligence Index",
-      "summary": "Anthropic’s Claude Fable 5.2 scored 61.6. GPT-6.3 Astra followed with 61.5 and Gemini 4 Neon scored 59.1.",
+      "title": "Claude Fable 5.2 edges GPT-6.3 Astra",
+      "summary": "Anthropic’s Claude Fable 5.2 took first place on the Artificial Analysis Intelligence Index with 61.6 points. OpenAI’s GPT-6.3 Astra scored 61.5.",
       "category": "RESEARCH",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-index-6b2cb8faaed84346.webp",
@@ -149,11 +189,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The gap between first and second is 0.1 points at the displayed precision. The ranking here keeps the highest reported configuration for each model name."
+          "text": "The two leaders are separated by a tenth of a point at the precision shown on the leaderboard. The distance from second place to third is much larger. Google’s Gemini 4 Neon scored 59.1, putting it 2.4 points behind Astra."
         },
         {
           "type": "paragraph",
-          "text": "This index measures performance across a set of tasks. It does not rank the models by price or response time. The source lists the tested settings and individual evaluations."
+          "text": "The ranking combines results from several evaluations into one score. Two models can arrive at almost the same total with different strengths. A reader interested in one kind of work will learn more by comparing those individual results than by treating the order at the top as a verdict on every task."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is also a choice about which result represents a model. AI Brief keeps the highest reported configuration for each name. A different configuration of the same model may produce a different result."
+        },
+        {
+          "type": "paragraph",
+          "text": "This snapshot covers the December 20 standings. The Models tab shows the latest available ranking under Intelligence. Price and response speed are separate questions that the score alone cannot answer."
         },
         {
           "type": "link",
@@ -161,14 +209,14 @@
           "url": "https://artificialanalysis.ai/leaderboards/models"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/5f4d375da48eea7bdb151a6609959625.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6e29490b614f5fe08108a2e527990b8a.mp3"
     },
     {
       "id": "desk-3856b089fcb2acaaa86d",
       "publishedAt": "2026-12-20T17:26:34Z",
       "format": "NEWS",
-      "title": "Timothée Chalamet calls for AI safeguards on SNL",
-      "summary": "As he said goodnight on Saturday Night Live, Chalamet asked the people building AI to put limits on how it can be used.",
+      "title": "Chalamet urges AI safeguards on SNL",
+      "summary": "Timothée Chalamet used the closing moments of Saturday Night Live to ask the people developing AI to put limits on the technology.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-3856b089fcb2acaaa86d.webp",
@@ -176,11 +224,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The appeal came after the sketches were over. TechCrunch reports that Chalamet told the audience he had no special expertise, but wanted to use his time as host to draw attention to warnings from people who study AI."
+          "text": "The actor had finished his fourth turn as host. As the cast gathered to say goodnight, he stepped away from the usual thank-yous to address the industry directly. TechCrunch described the remarks as apparently unscripted."
         },
         {
           "type": "paragraph",
-          "text": "Chuck Schumer said Senate Democrats would make AI safeguards a priority in the new Congress. Elizabeth Warren also backed the appeal and said she had a plan."
+          "text": "AI executives had already become recurring subjects of the show’s comedy. Sketches this season featured impressions of Nvidia’s Jensen Huang and Anthropic’s Dario Amodei. Chalamet delivered his appeal after the sketches ended, without a punchline."
+        },
+        {
+          "type": "paragraph",
+          "text": "He acknowledged that he had little technical expertise and said he was taking his cue from people who study AI. He asked those in a position to act to do so, leaving open which safeguards they should adopt and who should enforce them."
+        },
+        {
+          "type": "paragraph",
+          "text": "The response soon moved beyond the studio. Chuck Schumer, the incoming Senate majority leader, said Senate Democrats would prioritize AI safeguards in the next Congress. Senator Elizabeth Warren also endorsed the appeal and said she had a proposal of her own."
         },
         {
           "type": "link",
@@ -189,14 +245,14 @@
         }
       ],
       "updatedAt": "2026-12-21T00:53:39Z",
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/9c96f2af0e405f7f56155bb147ac94a2.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a20f0ec0acbb94f5778157e40097db5c.mp3"
     },
     {
       "id": "desk-91623eb69893f77aba69",
       "publishedAt": "2026-12-20T16:38:16Z",
       "format": "COMPANY",
-      "title": "Nadella wants security teams to get AI models earlier",
-      "summary": "Microsoft’s CEO says the people protecting systems need more time to prepare for new AI capabilities.",
+      "title": "Nadella seeks early AI access for defenders",
+      "summary": "Microsoft chief Satya Nadella wants AI labs to let security teams use new models earlier. He argues that the time available to protect software is shrinking.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-91623eb69893f77aba69.webp",
@@ -204,11 +260,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Decoder reports that Satya Nadella wants labs to give defenders early access to new models and charge only the computing cost for defensive tools."
+          "text": "Writing on LinkedIn, Nadella responded to JPMorgan chief Jamie Dimon’s criticism of paying AI companies for protection against risks their own products can amplify. The Decoder reports that Nadella acknowledged the concern and outlined changes he wants the industry to make."
         },
         {
           "type": "paragraph",
-          "text": "His argument turns on timing. He says the time it takes to discover a flaw is shrinking faster than the time it takes organizations to fix it."
+          "text": "His argument centers on the difference between spotting a problem and fixing it. Even when a team knows what needs to change, it may still have to isolate affected systems, distribute updates and coordinate the work with customers. Nadella pointed to those demands on Microsoft’s own staff."
+        },
+        {
+          "type": "paragraph",
+          "text": "Earlier access would give defenders time to prepare. Nadella also wants labs to devote more effort to building defenses and businesses to be able to combine several models for protection while paying only the cost of computing."
+        },
+        {
+          "type": "paragraph",
+          "text": "The proposals address different constraints. One would change when teams get access to new capabilities. The other would change how much organizations pay to keep using them. Nadella’s post describes requests to the industry, with no timetable for a shared program."
         },
         {
           "type": "link",
@@ -216,14 +280,14 @@
           "url": "https://the-decoder.com/microsoft-ceo-satya-nadella-warns-ai-favors-cyberattackers-and-urges-labs-to-prioritize-defense/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/fb26e6af294491f66922150f860daa24.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/3519a25ece261df0add3ad81995128f8.mp3"
     },
     {
       "id": "desk-059e30c204431836bb9c",
       "publishedAt": "2026-12-20T13:38:00Z",
       "format": "NEWS",
-      "title": "How Muse chats can shape ads on Instagram and Facebook",
-      "summary": "Meta’s new Interests feature turns conversations with Muse into a summary of what you like and might buy. Meta says it could start using that information for ads no earlier than March 31.",
+      "title": "Meta links Muse chats to ad targeting",
+      "summary": "Meta’s Interests feature uses conversations with Muse to build a profile of what someone likes and might buy. That profile can shape what appears on Instagram and Facebook.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-059e30c204431836bb9c.webp",
@@ -231,11 +295,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Decoder reports that Interests shares the summary across profiles on the same Meta account. Meta says the summary excludes full conversations and highly personal information."
+          "text": "The link runs through profiles on the same Meta account. According to The Decoder, Muse creates a summary and shares it with the connected profiles. Meta says it leaves out full conversations and highly personal information. The report offers little detail on where Meta draws that boundary."
         },
         {
           "type": "paragraph",
-          "text": "For new Muse users with other profiles on their account, sharing is on by default. In the Interests settings, users can review and delete entries, disconnect profiles or turn sharing off."
+          "text": "Two dates matter here. Meta said it would begin rolling out Interests in most regions over the next few days. It put the earliest start for personalized ads based on the feature at March 31. The arrival of the setting alone does not mean those ads have started."
+        },
+        {
+          "type": "paragraph",
+          "text": "For new Muse users who already have other profiles on their account, Meta enables sharing by default. The Interests settings show the summary, so a user can see what Muse inferred from a conversation."
+        },
+        {
+          "type": "paragraph",
+          "text": "Users can change or delete individual entries, ask Muse to make a correction or set rules for future sharing. They can also disconnect particular profiles or switch Interests off altogether."
         },
         {
           "type": "link",
@@ -244,14 +316,14 @@
         }
       ],
       "updatedAt": "2026-12-21T00:53:39Z",
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/90b337d21da5360ac67d08d0f194cd88.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/5d0996da214a0e95a3d791a2f6506481.mp3"
     },
     {
       "id": "desk-a120ee989c6284727532",
       "publishedAt": "2026-12-20T12:00:19Z",
       "format": "NEWS",
-      "title": "Google Lens gets Nano Banana 3 photo editing",
-      "summary": "The new image model is available inside Google Search. Android Authority tried it on everyday photo edits.",
+      "title": "Nano Banana 3 struggles with faces in Lens",
+      "summary": "Android Authority tried Google’s latest image editor on a crowded landmark, a bedroom and a portrait. The hardest part was keeping the photographer’s own face intact.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-a120ee989c6284727532.webp",
@@ -259,11 +331,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "In the test, the editing tool was in the camera view of Lens, under Create. A user could pick an existing photo there and describe the changes in words."
+          "text": "The reviewer opened the camera view in Google Lens, selected Create and picked an existing photo. That route brings the new version of Nano Banana into Google Search, where an earlier version of the image tool was already available."
         },
         {
           "type": "paragraph",
-          "text": "That location matters for anyone used to opening Gemini for image edits. Lens already offered a version of Nano Banana, and the latest upgrade brings the newer model into the same flow."
+          "text": "In the first test, the reviewer asked the model to remove people walking past a monument. The result kept the texture of the nearby tree and the building, with no obvious traces of the people in the foreground."
+        },
+        {
+          "type": "paragraph",
+          "text": "A second test involved matching curtains and furniture to a new wall color. The reviewer could ask for further changes to the headboard and television unit, down to a reflection on the screen."
+        },
+        {
+          "type": "paragraph",
+          "text": "The portrait request sounded simpler. The reviewer wanted a plain background for a professional photo. Lens separated the subject from the background cleanly, yet the face looked like someone else’s on close inspection. In this test, a convincing cutout concealed a much more consequential change to the original."
         },
         {
           "type": "link",
@@ -271,14 +351,14 @@
           "url": "https://www.androidauthority.com/google-search-ai-photo-editing-3748154/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/cbfc36aabaa0c50cd43882d74a8e3b23.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/654d33fa112a552a38782fa540dfee20.mp3"
     },
     {
       "id": "desk-b0948ff7c98dbaa8b93d",
       "publishedAt": "2026-12-20T10:30:00Z",
       "format": "REVIEW",
-      "title": "How Skydive handled an iPhone mirrored to a Mac",
-      "summary": "A WIRED reviewer put OpenAI’s computer agent through four phone tasks. Its speed impressed the reviewer, but the access it needed gave them pause.",
+      "title": "WIRED tries OpenAI Skydive on an iPhone",
+      "summary": "A WIRED reviewer asked OpenAI’s Skydive to edit a basketball video and navigate TikTok. The agent sometimes acted faster than the person supervising it could follow.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-b0948ff7c98dbaa8b93d.webp",
@@ -286,11 +366,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The setup matters. The reviewer used Apple’s iPhone Mirroring to display the phone on a MacBook. Skydive could then act on the phone through the Mac, following spoken instructions."
+          "text": "The iPhone was visible on a MacBook through Apple’s iPhone Mirroring. Skydive operated the Mac in response to spoken requests, giving it a route into the phone’s apps through the mirrored screen."
         },
         {
           "type": "paragraph",
-          "text": "The agent played Candy Crush and responded to TikTok messages. OpenAI told WIRED that users should stay nearby to supervise the agent. Only some actions can be undone."
+          "text": "For one test, the reviewer asked for a short video made from five recent clips. Skydive chose footage from a Golden State Warriors game, opened CapCut, looked for music and added captions. Its 37-second edit put the winning shot in the middle of the montage."
+        },
+        {
+          "type": "paragraph",
+          "text": "A more consequential moment came when a Bluetooth permission request briefly appeared. The reviewer missed which button the agent pressed. After the reviewer spoke up, Skydive displayed a message saying it had closed the prompt."
+        },
+        {
+          "type": "paragraph",
+          "text": "The software offers a setting to slow its actions down. OpenAI told WIRED that people should stay close enough to watch the agent work and that only some actions can be reversed. The permission prompt illustrates how little time supervision can leave for a decision."
         },
         {
           "type": "link",
@@ -298,14 +386,14 @@
           "url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/97e2d929e0b6d6984b8150681d4bcac5.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/294b9eb1a9d269428426017d972a85f0.mp3"
     },
     {
       "id": "desk-5ec797aa59fa7f02b0b6",
       "publishedAt": "2026-12-20T05:30:00Z",
       "format": "NEWS",
-      "title": "What ChatGPT adds to a shared link",
-      "summary": "Tom’s Guide found a small addition to links copied from ChatGPT, even when the page itself belonged to another site.",
+      "title": "ChatGPT tags the links it shares",
+      "summary": "Tom’s Guide found that links copied from ChatGPT could keep identifying the chatbot as the source long after the conversation ended.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-5ec797aa59fa7f02b0b6.webp",
@@ -313,11 +401,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "In the publication’s test, the address included a source parameter identifying ChatGPT. A destination site can use that parameter to distinguish visits referred by the chatbot."
+          "text": "The clue sits at the end of the web address. In the publication’s examples, ChatGPT added a tracking parameter called utm_source and filled it with its own domain. The destination page still opened normally, which makes the addition easy to miss."
         },
         {
           "type": "paragraph",
-          "text": "The comparison also covered Claude and Gemini. The writer reported seeing the extra tag consistently in ChatGPT links, a difference that becomes visible when a reader inspects the full address."
+          "text": "Web publishers use that field to tell where visitors came from. A link in a newsletter, for example, can carry a label identifying that newsletter. In this case the label names ChatGPT, even when the article belongs to a completely different publisher."
+        },
+        {
+          "type": "paragraph",
+          "text": "That distinction matters when a link changes hands. Someone might copy a citation into a report and send it to colleagues. If the tag stays attached, visits from those colleagues can still be attributed to ChatGPT. The source field itself contains neither a person’s name nor the conversation."
+        },
+        {
+          "type": "paragraph",
+          "text": "The writer suggested asking for plain web addresses inside a code block. For a document that already contains clickable citations, inspecting the destination behind the visible text shows which links still carry the tag."
         },
         {
           "type": "link",
@@ -325,14 +421,14 @@
           "url": "https://www.tomsguide.com/ai/chatgpt/chatgpt-is-quietly-tagging-the-links-you-share-heres-how-to-stop-it"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/0174f9e292235b9685a4e52aeedfa844.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/0bcd2d676222d0403827db39f57c5041.mp3"
     },
     {
       "id": "desk-09f4f39bbaa4d32cc99b",
       "publishedAt": "2026-12-19T23:56:01Z",
       "format": "NEWS",
-      "title": "Datasette.io built on Datasette with MacWhisper and Claude Code",
-      "summary": "Simon Willison explains how datasette.io operates using Datasette, the new Advent calendar, and video transcript pages generated with MacWhisper and Claude Code, with third-party coverage.",
+      "title": "Claude Code builds Datasette transcripts",
+      "summary": "Simon Willison has turned the job of publishing an illustrated transcript for each Datasette Advent video into a recurring task for Claude Code.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-09f4f39bbaa4d32cc99b.webp",
@@ -340,11 +436,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Datasette.io runs on top of the Datasette platform. It uses the Baked Data architectural pattern. The new Advent calendar features interactive content. Video transcript pages are built using MacWhisper and Claude Code."
+          "text": "The starting point is a transcript made with MacWhisper and subtitles that Willison has reviewed. Claude Code uses the timing of the words to pick out matching moments in the recording. A reader following a software demonstration can then see the screen that goes with a particular explanation."
         },
         {
           "type": "paragraph",
-          "text": "The setup mirrors real user workflows. Pages are dynamically generated from input data. The GitHub repository hosts the full implementation. Simon Willison provides ongoing updates and technical details."
+          "text": "Willison refined the process over several videos and saved the instructions as a reusable skill. It describes the files to create, where to put them and how to turn the material into a readable page. The pages themselves begin as Markdown files."
+        },
+        {
+          "type": "paragraph",
+          "text": "He has kept the work in one ongoing conversation. For another installment, he can point Claude Code toward the feed on his blog to find the latest video and apply the same process again."
+        },
+        {
+          "type": "paragraph",
+          "text": "The transcript pages sit inside a site that runs on Datasette itself. Willison packages the site’s SQLite databases with the application code. A GitHub Actions workflow builds the data, checks the result and deploys the site to Fly.io."
         },
         {
           "type": "link",
@@ -352,14 +456,14 @@
           "url": "https://simonwillison.net/2026/Dec/19/datasette-io/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/2f03114fa36985b82b10f6510fdbdd29.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/4dcb2480d8c3302907a30e595967d8f5.mp3"
     },
     {
       "id": "desk-dee0a60b25195ed253e2",
       "publishedAt": "2026-12-19T20:05:57Z",
       "format": "NEWS",
-      "title": "Anthropic restricts AI research access on new Opus model",
-      "summary": "TechCrunch reports Anthropic is blocking AI research on pretraining for its Opus model, citing safety and competitive concerns.",
+      "title": "Anthropic limits pretraining work in Opus",
+      "summary": "Anthropic plans to block some research into how large language models are first trained. The change applies to the next version of Claude Opus.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-dee0a60b25195ed253e2.webp",
@@ -367,11 +471,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Anthropic will block research on pretraining in its next Opus model, warning users when their work is restricted. Users can continue such work using older models. The company says it won’t block all AI research, such as financial modeling or fraud detection."
+          "text": "Co-founder Sam McCandlish said users would see a notice when a request hit the restriction and could continue the work on an older model. According to TechCrunch, he also acknowledged that the system might flag legitimate projects, particularly those related to training language models."
         },
         {
           "type": "paragraph",
-          "text": "Anthropic claims these restrictions prevent dangerous compute multipliers and uncontrolled AI growth, especially in China. The company says it prefers government laws with 60–90 day waiting periods for model training and releases."
+          "text": "The distinction Anthropic is trying to draw concerns what a research project would help build. McCandlish gave fraud prevention and financial modeling as examples of work the company intends to keep available. He said the restriction targets research that could substantially increase the capabilities of future AI systems."
+        },
+        {
+          "type": "paragraph",
+          "text": "Anthropic argues that improvements in training efficiency could allow developers to build more capable systems with the same computing resources. The company says it wants to limit the role its own models play in accelerating that process."
+        },
+        {
+          "type": "paragraph",
+          "text": "Critics quoted or described by TechCrunch questioned the competitive effects of the policy. Outside researchers using Opus would face limits set by a company that also develops competing models. How often the restrictions catch unrelated work remains an open question."
         },
         {
           "type": "link",
@@ -379,14 +491,14 @@
           "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/af94c5922c8ca4649d337bcd05d0795d.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/9ece5dc2222182d7afeac09ec861e04b.mp3"
     },
     {
       "id": "desk-router-2026-12-19",
       "publishedAt": "2026-12-19T02:07:52Z",
       "format": "RELEASE",
-      "title": "OpenRouter adds INTELLECT-4",
-      "summary": "Prime Intellect’s INTELLECT-4 accepts text and produces text.",
+      "title": "INTELLECT-4 joins OpenRouter",
+      "summary": "Prime Intellect’s open-weight INTELLECT-4 is available through OpenRouter. Its listing specifies a context window of 1,048,576 tokens for text tasks.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-router-2026-12-19.webp",
@@ -394,11 +506,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The listing specifies a context window of 1,048,576 tokens. OpenRouter’s listing date records when the model appeared in its catalogue. The developer may have made it available earlier through another service."
+          "text": "The catalogue lists text on both sides of the exchange. A developer can send a written prompt or a collection of documents and receive a written answer. The listing gives no indication that this particular route accepts images or audio."
         },
         {
           "type": "paragraph",
-          "text": "The model page lists supported providers and their current limits. Compare the input and output rates separately when estimating the cost for a specific task."
+          "text": "The posted rates differ for the two directions. At the time of the listing, a million input tokens cost ten cents and a million output tokens cost forty cents. That makes each generated token four times as expensive as one supplied in the prompt."
+        },
+        {
+          "type": "paragraph",
+          "text": "Consider a request with 100,000 input tokens and a 5,000-token reply. At those rates the input would cost one cent and the reply another fifth of a cent. The example uses the standard listing and excludes any other provider charges."
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenRouter also lists a free variant under a separate identifier. The two entries have similar names, so the model identifier matters when comparing routes. The catalogue date records when a listing appeared on OpenRouter and may differ from Prime Intellect’s own release date."
         },
         {
           "type": "link",
@@ -406,14 +526,14 @@
           "url": "https://openrouter.ai/prime-intellect/intellect-4"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6725eafc02fa114a9e4e2e439d3774e0.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/f1bb070e82406841bf86dc066eb0d9c4.mp3"
     },
     {
       "id": "desk-cd3b59b84363b85ef858",
       "publishedAt": "2026-12-18T19:38:56Z",
       "format": "RELEASE",
-      "title": "Gemini Helium rolls out as the model behind Gemini Agent",
-      "summary": "Google is pitching Helium for jobs that involve many small steps, including agents that divide work among several helpers.",
+      "title": "Gemini Helium powers Google’s AI agent",
+      "summary": "Google has made Gemini Helium the default model for Gemini Agent. The company says Helium can handle more of the small tasks that make up a longer request at a lower cost.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-cd3b59b84363b85ef858.webp",
@@ -421,11 +541,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "According to Android Authority, Google says Helium matched Hydrogen’s best intelligence score while producing 40 percent fewer output tokens."
+          "text": "An agent can divide a job among several helpers or call outside tools repeatedly. Each step adds time and generates more text for the model to process. Google is pitching Helium for workloads where those costs accumulate over many calls."
         },
         {
           "type": "paragraph",
-          "text": "Google also reported lower costs in its internal coding tests. Those results depended on the reasoning setting, so the reported savings apply to the tested tasks."
+          "text": "According to Android Authority, Google compared Helium with Gemini Hydrogen and reported that Helium matched Hydrogen’s best intelligence score while generating 40 percent fewer output tokens. That figure describes the amount of text the model produced during the comparison."
+        },
+        {
+          "type": "paragraph",
+          "text": "Google also ran internal coding tests. At the medium reasoning setting, the company reported a cost reduction of 20 to 30 percent. At the highest setting, it said some coding turns finished up to twice as fast."
+        },
+        {
+          "type": "paragraph",
+          "text": "The two results come from different settings. Someone estimating the time and cost of a particular coding job would need figures for that job at the same reasoning level to know how much of each gain carries over."
         },
         {
           "type": "link",
@@ -433,14 +561,14 @@
           "url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/993db79a6b426e1dbae1c5ea2fddb308.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/c8224674247cdfb046fd520df2f57b40.mp3"
     },
     {
       "id": "desk-e5cd94b5a0bdca7baf7e",
       "publishedAt": "2026-12-18T17:58:51Z",
       "format": "RUMOUR",
-      "title": "Gemini may get a shortcut for adding passes to Wallet",
-      "summary": "Android Authority found signs of an unfinished feature in Google Wallet for Android. There is no confirmed release date.",
+      "title": "Gemini may add passes to Google Wallet",
+      "summary": "Android Authority found an unfinished shortcut in Google Wallet that could let Gemini start the process of adding a pass on Android.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-e5cd94b5a0bdca7baf7e.webp",
@@ -448,11 +576,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The publication spotted an action called addPass in the app. It could let Gemini open the steps for adding a loyalty card, gift card or transit pass."
+          "text": "Gemini can already help people find loyalty cards and travel passes they have saved. The new clue concerns what happens a step earlier, when someone has a card they want to put into Wallet for the first time."
         },
         {
           "type": "paragraph",
-          "text": "A shortcut would still leave part of the task to the user. The evidence does not establish that Gemini could complete the process on its own, or that Google will ship the feature."
+          "text": "The publication spotted an action named addPass in an Android version of Wallet. The action appears to use AppFunctions, a way for Android apps to make particular tasks available to an assistant. References in the app point to gift cards, loyalty cards and transit passes."
+        },
+        {
+          "type": "paragraph",
+          "text": "The distinction between starting and finishing the task matters. A request to add a store card could take the user straight to the relevant screen in Wallet. The person might still have to supply the card details and confirm the addition."
+        },
+        {
+          "type": "paragraph",
+          "text": "The evidence concerns passes rather than credit or debit cards. Android Authority could not establish how far along the work was. The report gives no launch date, and an unfinished action in the app can change or disappear before release."
         },
         {
           "type": "link",
@@ -460,14 +596,14 @@
           "url": "https://www.androidauthority.com/wallet-gemini-passes-3748389/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/11af08f51f11b2ebd75c8dd86246abfc.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/18c55933a17962a3e151c76ee8ecc3c6.mp3"
     },
     {
       "id": "desk-59a3bc9939b05d6be576",
       "publishedAt": "2026-12-18T08:00:00Z",
       "format": "RELEASE",
-      "title": "OpenAI adds live video to GPT-Live-1.2",
-      "summary": "OpenAI says its new voice model can follow a camera view or a shared phone screen during a conversation.",
+      "title": "OpenAI adds video to GPT-Live-1.2",
+      "summary": "ChatGPT can now follow a changing camera view while it listens and speaks. OpenAI is also making the video capability available to developers through its API.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-59a3bc9939b05d6be576.webp",
@@ -475,11 +611,19 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "A person assembling furniture, for example, can show the next part as they ask a question. The model can keep looking while it responds, so the view can change as the conversation continues."
+          "text": "Earlier GPT-Live models could listen while talking. The new version adds a stream of images to that exchange. As the scene changes, the model can take account of what is in front of the camera even while an answer is underway."
         },
         {
           "type": "paragraph",
-          "text": "OpenAI says live video and screen sharing are included on iOS and Android for ChatGPT Plus, Pro, Business and Enterprise. Camera access starts when the user turns on live video."
+          "text": "OpenAI gives the example of someone putting furniture together. A person can hold up a part, ask where it fits and move the camera toward the assembly as the conversation continues. Another example is reading street signs while walking in an unfamiliar place."
+        },
+        {
+          "type": "paragraph",
+          "text": "On a phone, the same conversation can use a shared screen. A user trying to find a setting in an unfamiliar app can show the current menu and move to the next screen while talking through the steps."
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenAI says GPT-Live-1.2 is the default voice model for ChatGPT Plus, Pro, Business and Enterprise. Live video and screen sharing are included on iOS and Android. The camera feed begins when the user turns on live video."
         },
         {
           "type": "link",
@@ -487,7 +631,7 @@
           "url": "https://openai.com/index/introducing-gpt-live-1-2"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/e11d80712cad70bdb832acb90fd350c3.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/25fb9f5eaaa62d207a1bedca18d1bf94.mp3"
     },
     {
       "id": "2026-11-05-pick-up-the-phone",
