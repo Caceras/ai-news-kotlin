@@ -3,7 +3,7 @@ from art import headline_mark
 from sources import classify, safe, fetch, candidates, records
 from urllib.error import HTTPError, URLError
 from voice import script, digest, needed, ROOT
-from write import check, named_actions, confirm
+from write import check, named_actions, confirm, qualifiers
 from unittest.mock import patch
 from datetime import datetime, timezone, timedelta
 from edition import similar, select_reports
@@ -138,6 +138,23 @@ class Desk(unittest.TestCase):
         download.side_effect=[b'{"posts":[{"id":"desk-new","imageUrl":"https://example.com/image"}]}',b'wrong']
         with self.assertRaisesRegex(ValueError, 'cover differs'):
             verify_public([post])
+
+    def test_date_bound_must_survive_in_every_field(self):
+        source='A setting rolls out now. Ads will begin no earlier than March 31.'
+        qualifiers(['Meta rolls out a new setting','Ads could start no earlier than March 31.'],source)
+        with self.assertRaisesRegex(ValueError,'earliest date'):
+            qualifiers(['New setting starts March 31','Ads begin no earlier than March 31.'],source)
+
+    def test_no_invented_finale_or_lost_qualifications(self):
+        source='The apparently unscripted remarks came at the end of the show. The incoming Senate Majority Leader responded.'
+        for claim in ('At the SNL finale', 'The Senate Majority Leader replied.', 'An unscripted plea'):
+            with self.assertRaises(ValueError):
+                qualifiers([claim],source)
+        qualifiers(['The incoming Senate Majority Leader replied.','Apparently unscripted remarks'], source)
+
+    def test_news_dates_in_narration(self):
+        story=dict(id='desk-one', title='March 31', summary='May 2027 or June 2',blocks=[])
+        self.assertEqual(list(script(story)), ['March thirty-first.', 'May 2027 or June second.'])
 
     def test_duplicates(self):
         self.assertTrue(similar('OpenAI releases new ChatGPT desktop app','New ChatGPT desktop app launches at OpenAI'))

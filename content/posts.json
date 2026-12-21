@@ -59,8 +59,8 @@
       "id": "desk-3856b089fcb2acaaa86d",
       "publishedAt": "2026-12-20T17:26:34Z",
       "format": "NEWS",
-      "title": "Chalamet urges AI guardrails at SNL finale",
-      "summary": "TechCrunch reports Timothée Chalamet made an unscripted plea for AI guardrails at his SNL finale, citing expert warnings about AI risks without claiming expertise.",
+      "title": "Timothée Chalamet calls for AI safeguards on SNL",
+      "summary": "As he said goodnight on Saturday Night Live, Chalamet asked the people building AI to put limits on how it can be used.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-3856b089fcb2acaaa86d.webp",
@@ -68,11 +68,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Chalamet delivered the message during a live goodnight segment, not in a sketch, emphasizing that experts say guardrails are needed to prevent AI-related harm. He stressed the urgency, stating 'we don’t all want to fucking die' after a brief self-deprecating disclaimer."
+          "text": "The appeal came after the sketches were over. TechCrunch reports that Chalamet told the audience he had no special expertise, but wanted to use his time as host to draw attention to warnings from people who study AI."
         },
         {
           "type": "paragraph",
-          "text": "Democratic lawmakers responded publicly, with Senate Majority Leader Chuck Schumer and Senator Elizabeth Warren endorsing the call, stating they will prioritize AI guardrails in their legislative agendas."
+          "text": "Chuck Schumer said Senate Democrats would make AI safeguards a priority in the new Congress. Elizabeth Warren also backed the appeal and said she had a plan."
         },
         {
           "type": "link",
@@ -80,7 +80,8 @@
           "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a34702dcd3afba3f9ddd9214854ec2ab.mp3"
+      "updatedAt": "2026-12-21T00:53:39Z",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/9c96f2af0e405f7f56155bb147ac94a2.mp3"
     },
     {
       "id": "desk-91623eb69893f77aba69",
@@ -113,8 +114,8 @@
       "id": "desk-059e30c204431836bb9c",
       "publishedAt": "2026-12-20T13:38:00Z",
       "format": "NEWS",
-      "title": "Meta links Muse AI chats to Instagram and Facebook ads",
-      "summary": "The Decoder reports Meta is connecting Muse AI conversations to Instagram and Facebook through a new Interests feature, starting March 31.",
+      "title": "How Muse chats can shape ads on Instagram and Facebook",
+      "summary": "Meta’s new Interests feature turns conversations with Muse into a summary of what you like and might buy. Meta says it could start using that information for ads no earlier than March 31.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-059e30c204431836bb9c.webp",
@@ -122,11 +123,11 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Meta's Interests feature summarizes user chat preferences and shares them with other profiles on the same account. It activates by default for new Muse users with multiple Meta profiles. Users can disable it or disconnect profiles in settings."
+          "text": "The Decoder reports that Interests shares the summary across profiles on the same Meta account. Meta says the summary excludes full conversations and highly personal information."
         },
         {
           "type": "paragraph",
-          "text": "Meta says it won't share full chat histories or highly personal data. Users can edit or delete interest summaries in settings. Personalized ads begin no earlier than March 31."
+          "text": "For new Muse users with other profiles on their account, sharing is on by default. In the Interests settings, users can review and delete entries, disconnect profiles or turn sharing off."
         },
         {
           "type": "link",
@@ -134,7 +135,8 @@
           "url": "https://the-decoder.com/meta-turns-your-muse-ai-chats-into-personalized-instagram-and-facebook-ads/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/bb28f05f8cca23c4d344f589d1a46fc5.mp3"
+      "updatedAt": "2026-12-21T00:53:39Z",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/90b337d21da5360ac67d08d0f194cd88.mp3"
     },
     {
       "id": "desk-a120ee989c6284727532",
