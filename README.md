@@ -8,7 +8,7 @@ AI Brief is a native Kotlin and Jetpack Compose reader. The GitHub download is t
 
 - **News** opens on one illustrated lead. The next four stories have thumbnails, then the list becomes text only. Search stories with the magnifier. Pull down to refresh.
 - **Listen** plays English [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) audio. Tap the floating title for seeking, 15-second jumps or another article. The player follows you across tabs and keeps playing with the phone locked. Tap × to close it. First playback needs a connection.
-- **Models** offers one list of [all public OpenRouter listings](https://openrouter.ai/api/v1/models?output_modalities=all) and [editorial additions](scripts/collection.json). Search by company, name or modality. Tap Newest to sort by name, company, context size, input price or [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) Intelligence Index. Scores reflect the best reported setting per name in the dated top ten. Unscored entries remain below them.
+- **Models** offers one row per model from the [OpenRouter catalogue](https://openrouter.ai/api/v1/models?output_modalities=all) and [editorial additions](scripts/collection.json). Tap a model for its capabilities and available prices. Search by company, name or modality. Tap Newest to sort by name, company, context size, input price or [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) Intelligence Index. Scores reflect the best reported setting per name in the dated top ten. Unscored entries remain below them.
 - Use the **…** button on News for privacy, contact and reading history. Older bookmarks remain available in that menu. These settings stay on the device.
 
 ## Publishing

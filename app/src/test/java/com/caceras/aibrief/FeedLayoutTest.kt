@@ -9,6 +9,7 @@ import com.caceras.aibrief.data.PostBlock
 import com.caceras.aibrief.data.recordingUrl
 import com.caceras.aibrief.data.StoredArticles
 import com.caceras.aibrief.ui.components.readerBlocks
+import com.caceras.aibrief.ui.components.symbol
 import java.time.Duration
 import java.time.Instant
 import org.junit.Assert.assertEquals
@@ -93,7 +94,7 @@ class FeedLayoutTest {
     @Test fun modelIndexKeepsEveryOrderingAndReusesRowsBetweenVisits() {
         val extras = EditionExtras.parse(java.io.File("../content/posts.json").readText())
         val index = ModelIndex(extras)
-        val rows = requireNotNull(extras.directory).listings
+        val rows = catalogue(requireNotNull(extras.directory).listings)
         val scores = extras.rankings?.entries.orEmpty().associate { it.name to it.score }
         for (sort in Ordering.entries) {
             assertEquals(sort.order(rows, scores), index.ordered(sort))
@@ -105,6 +106,31 @@ class FeedLayoutTest {
         assertEquals("$${withPrice.inputPrice}/M", index.metric(withPrice, Ordering.PRICE))
         val empty = ModelIndex(EditionExtras.EMPTY)
         assertTrue(Ordering.entries.all { empty.ordered(it).isEmpty() })
+    }
+
+    @Test fun expansionScrollOnlyRevealsClippedDetails() {
+        assertEquals(0, expansionScroll(150, 300, 620))
+        assertEquals(130, expansionScroll(450, 300, 620))
+        assertEquals(200, expansionScroll(200, 800, 620))
+        assertEquals(0, expansionScroll(-25, 800, 620))
+    }
+
+    @Test fun storyFormatsHaveDistinctIcons() {
+        assertEquals(StoryFormat.entries.size, StoryFormat.entries.map { it.symbol().name }.distinct().size)
+    }
+
+    @Test fun aliasesCollapseWithoutLosingFreeOnlyModelsOrSeparateVersions() {
+        val template = EditionExtras.parse(java.io.File("../content/posts.json").readText()).directory!!.listings.first()
+        fun model(id: String, name: String) = template.copy(id = id, name = name, maker = "Maker")
+        val rows = listOf(model("m/a:batch", "Alpha (batch)"), model("m/a:free", "Alpha (free)"),
+            model("m/a:tee", "Alpha (TEE)"), model("~m/a-latest", "Alpha Latest"), model("m/a", "Alpha"),
+            model("m/anon", "Alpha"), model("m/a2", "Alpha 2"), model("m/b:free", "Beta (free)"),
+            model("m/c-latest", "Charlie Latest"), model("openrouter/auto", "Auto Router"),
+            model("m/mini", "Alpha Mini"), model("m/dated", "Alpha (2026-03-04)"))
+        val expected = setOf("Alpha", "Alpha 2", "Beta", "Alpha Mini", "Alpha (2026-03-04)")
+        assertEquals(expected, catalogue(rows).map { it.name }.toSet())
+        assertEquals("m/a", catalogue(rows).first().id)
+        assertEquals(expected.size, catalogue(rows.reversed()).size)
     }
 
     @Test fun directoryCanSortAndDisplayMakerMarks() {
@@ -119,7 +145,13 @@ class FeedLayoutTest {
         val models = directory.listings
         val scores = mapOf(models.last().name to 50.0)
         assertEquals(models.last().name, Ordering.SCORE.order(models,scores).first().name)
-        assertTrue(models.count { it.mark() != null } > models.size / 2)
+        val visible = catalogue(models)
+        assertTrue(visible.size < models.size)
+        assertEquals(visible.size, visible.distinctBy { it.makerKey to it.nameKey }.size)
+        assertTrue(visible.none { it.name.endsWith("Latest") || it.name.endsWith("(batch)") })
+        val files = java.io.File("../content/media/logos").listFiles()!!.map { it.nameWithoutExtension }.toSet()
+        val missing = visible.filter { it.mark() !in files }.map { it.maker }.distinct()
+        assertTrue("Missing bundled logos for $missing", missing.isEmpty())
         assertEquals(models.mapNotNull { it.context }.maxOrNull(), Ordering.SIZE.order(models,scores).first().context)
         assertEquals(models.mapNotNull { it.inputPrice?.toBigDecimal() }.minOrNull(),
             Ordering.PRICE.order(models,scores).first().inputPrice?.toBigDecimal())

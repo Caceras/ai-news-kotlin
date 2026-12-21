@@ -371,6 +371,7 @@ fun AsyncArticleImage(
     /** Show the whole picture, such as a logo, instead of filling the box. */
     fit: Boolean = false,
     fixedSide: Dp? = null,
+    placeholderIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
 ) {
     if (imageUrl.isNullOrBlank()) return
 
@@ -385,6 +386,9 @@ fun AsyncArticleImage(
             LaunchedEffect(imageUrl, wanted) {
                 ArticleImageCache.load(context, imageUrl, wanted)?.let { image = it }
             }
+        }
+        if (image == null && placeholderIcon != null) {
+            androidx.compose.material3.Icon(placeholderIcon, null, tint = com.caceras.aibrief.ui.theme.LightBrief.ink)
         }
         image?.bitmap?.let {
             Image(remember(it) { it.asImageBitmap() }, contentDescription, modifier,

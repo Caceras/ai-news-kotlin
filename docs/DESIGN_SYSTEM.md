@@ -8,7 +8,7 @@ All story formats share a reader. One row contains Back, the story type and List
 
 ## Navigation
 
-News and Models are the only primary destinations. The News menu opens settings. Show previous bookmarks only when the device has them. Search locally and expose a single sorting menu in Models. Show dates and attribution, expose details on tap and keep the source one tap away from details.
+News and Models are the only primary destinations. The News menu opens settings. Show previous bookmarks only when the device has them. Search locally and expose a single sorting menu in Models. Put a 16 dp symbol beside each written story format in the feed and reader. Use a single logo per model. Keep the company under the model name. On tap, line up input, output, context and pricing in two columns. Stack labels over values at large font sizes. Leave out route IDs and provider links. Keep the dated source for Intelligence rankings.
 
 ## Layout
 
