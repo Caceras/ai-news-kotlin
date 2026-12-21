@@ -245,12 +245,10 @@ internal fun NewsArticle.sectionLabel(): String = when (format) {
 
 @Composable
 fun LeadStory(article: NewsArticle, onClick: () -> Unit) {
-    val c = Brief.colors
     Column(Modifier.fillMaxWidth().story(onClick).padding(horizontal = Space.l)) {
         ArticleArtwork(article, Modifier.clip(BriefShapes.button))
         Spacer(Modifier.height(Space.gutter))
-        Text(article.sectionLabel() + "  ·  " + article.metaText(), style = Brief.type.meta,
-            color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
+        StoryLabel(article.format, article.sectionLabel() + "  ·  " + article.metaText())
         Spacer(Modifier.height(Space.s))
         Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
     }
@@ -268,8 +266,7 @@ fun RowCard(article: NewsArticle, thumbnail: Boolean, coverSwipe: Boolean = fals
             Column(Modifier.weight(1f)) {
                 Headline(article, Brief.type.rowTitle, maxLines = Int.MAX_VALUE)
                 Spacer(Modifier.height(Space.xs))
-                Text(article.sectionLabel() + "  ·  " + article.metaText(), style = Brief.type.meta,
-                    color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
+                StoryLabel(article.format, article.sectionLabel() + "  ·  " + article.metaText())
             }
             if (thumbnail) {
                 Spacer(Modifier.width(Space.m))

@@ -104,9 +104,8 @@ fun ArticleReader(
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Back", tint = c.ink)
                     }
                     val label = if (article.format == StoryFormat.OPINION) "Opinion" else article.sectionLabel()
-                    Text(listOfNotNull(label, article.series?.label).joinToString(" · "),
-                        modifier = Modifier.weight(1f).padding(end = Space.s), style = Brief.type.meta,
-                        color = if (article.format == StoryFormat.BREAKING) c.breakingInk else c.inkMuted)
+                    StoryLabel(article.format, listOfNotNull(label, article.series?.label).joinToString(" · "),
+                        modifier = Modifier.weight(1f).padding(end = Space.s))
                     ListenControl(article, radio)
                 }
                 Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)) {

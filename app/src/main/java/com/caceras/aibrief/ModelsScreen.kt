@@ -4,6 +4,8 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.background
@@ -28,7 +30,8 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import com.caceras.aibrief.data.*
 import com.caceras.aibrief.ui.components.AsyncArticleImage
 import com.caceras.aibrief.ui.components.Rule
@@ -54,31 +57,10 @@ internal enum class Ordering(val label: String) {
     }
 }
 
-private val knownMarks = """
-    primeintellect scaledown deepgram openai google anthropic meta kimi gemini deepmind claude deepseek qwen mistral zai
-    nvidia perplexity recraft cohere minimax bfl aws microsoft bytedance elevenlabs fishaudio liquid
-    voyage tencent alibaba openrouter aionlabs typesafeai cloudflare morph upstage baseten stepfun
-    assemblyai xiaomimimo krea sakana xai baai baidu perceptron runway reka relace langchain grok
-    huggingface ideogram stability luma adobe github apple flux sora
-""".trim().split(Regex("""\s+""")).toSet()
-private val brandAlias = mapOf("moonshotai" to "kimi", "moonshot" to "kimi", "blackforestlabs" to "bfl",
-    "amazon" to "aws", "microsoftai" to "microsoft", "bytedanceseed" to "bytedance",
-    "liquidai" to "liquid", "voyageaibymongodb" to "voyage", "xiaomi" to "xiaomimimo",
-    "rekaai" to "reka", "typesafe" to "typesafeai", "googledeepmind" to "deepmind", "metaai" to "meta")
-
-private val familyMarks = setOf("gemini", "claude", "kimi", "grok", "qwen", "sora")
-
-internal fun ModelListing.mark(): String? {
-    val brand = makerKey.filter { it.isLetterOrDigit() }
-    val family = nameKey.substringBefore(" ")
-    return family.takeIf { it in familyMarks }
-        ?: brandAlias[brand] ?: brand.takeIf { it in knownMarks }
-}
-
 /** Built once on a worker for each edition, shared across tab visits. */
 internal class ModelIndex(extras: EditionExtras) {
     val ranks = extras.rankings
-    private val listings = extras.directory?.listings.orEmpty()
+    private val listings = catalogue(extras.directory?.listings.orEmpty())
     private val scores = ranks?.entries.orEmpty().associate { it.name to it.score }
     private val orders = Ordering.entries.associateWith { it.order(listings, scores) }
     private val marks = listings.associate { it.id to it.mark() }
@@ -102,6 +84,8 @@ internal class ModelIndex(extras: EditionExtras) {
 internal fun ModelsScreen(index: ModelIndex?, list: LazyListState, open: (String) -> Unit, panel: Dp, active: Boolean) {
     val c = Brief.colors
     val keyboard = LocalSoftwareKeyboardController.current
+    val scope = rememberCoroutineScope()
+    val overlay = with(LocalDensity.current) { panel.roundToPx() }
     var order by rememberSaveable { mutableStateOf(Ordering.NEWEST) }
     var query by rememberSaveable { mutableStateOf("") }
     var search by rememberSaveable { mutableStateOf(false) }
@@ -176,7 +160,18 @@ internal fun ModelsScreen(index: ModelIndex?, list: LazyListState, open: (String
                 }, style = Brief.type.deck, color = c.inkMuted, modifier = Modifier.padding(Space.l))
             }
             items(results, key = { it.id }, contentType = { "model" }) { model ->
-                ModelRow(model, index?.mark(model), index?.metric(model, order), expanded == model.id, open) {
+                ModelRow(model, index?.mark(model), index?.metric(model, order), expanded == model.id,
+                    onExpanded = {
+                        // Only the tapped row may move the viewport. Never fight an active gesture.
+                        scope.launch {
+                            withFrameNanos { }
+                            if (expanded != model.id || list.isScrollInProgress) return@launch
+                            val layout = list.layoutInfo
+                            val row = layout.visibleItemsInfo.firstOrNull { it.key == model.id } ?: return@launch
+                            val shift = expansionScroll(row.offset, row.size, layout.viewportEndOffset - overlay)
+                            if (shift > 0) list.animateScrollBy(shift.toFloat())
+                        }
+                    }) {
                     keyboard?.hide()
                     expanded = if (expanded == model.id) null else model.id
                 }
@@ -186,45 +181,80 @@ internal fun ModelsScreen(index: ModelIndex?, list: LazyListState, open: (String
 }
 
 @Composable
-private fun ModelRow(model: ModelListing, icon: String?, metric: String?, expanded: Boolean, open: (String) -> Unit, toggle: () -> Unit) {
+private fun ModelRow(model: ModelListing, icon: String?, metric: String?, expanded: Boolean,
+                     onExpanded: () -> Unit, toggle: () -> Unit) {
     val c = Brief.colors
-    Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)
-        .animateContentSize(tween(Motion.pageMillis))) {
-        Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = toggle)
-            .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
-            .padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(Measure.modelMark).clip(BriefShapes.button).background(if (icon != null) c.onImage else c.rule)
-                .padding(Space.xs), contentAlignment = Alignment.Center) {
-                if (icon != null) AsyncArticleImage(
-                    "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/logos/$icon.${if (icon == "primeintellect") "jpg" else "png"}",
-                    null, Modifier.matchParentSize(), aspectRatio = null, fit = true,
-                    fixedSide = Measure.modelMark - Space.xs * 2)
-                else Text(model.maker.split(" ").take(2).joinToString("") { it.take(1) }.uppercase(),
-                    style = Brief.type.button, color = c.ink)
+    Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)) {
+        Column(Modifier.fillMaxWidth().animateContentSize(tween(Motion.pageMillis)) { before, after ->
+                if (after.height > before.height) onExpanded()
             }
-            Spacer(Modifier.width(Space.m))
-            Column(Modifier.weight(1f)) {
-                Text(model.name, style = Brief.type.rowTitle, color = c.ink)
-                Text(model.maker, style = Brief.type.meta, color = c.inkMuted)
+            .clickable(role = Role.Button, onClickLabel = if (expanded) "Hide details" else "Show details", onClick = toggle)
+            .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }) {
+            Row(Modifier.fillMaxWidth().padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+                ModelMark(model, icon)
+                Spacer(Modifier.width(Space.m))
+                Column(Modifier.weight(1f)) {
+                    Text(model.name, style = Brief.type.rowTitle, color = c.ink)
+                    Text(if (expanded && model.openWeights) model.maker + " · Open weights" else model.maker,
+                        style = Brief.type.meta, color = c.inkMuted)
+                }
+                if (metric != null) Text(metric, style = Brief.type.button, color = c.ink,
+                    modifier = Modifier.padding(start = Space.s))
             }
-            if (metric != null) Text(metric, style = Brief.type.button, color = c.ink, modifier = Modifier.padding(start = Space.s))
-        }
-        if (expanded) {
-            val info = listOfNotNull(
-                if (model.reference == null) model.id else "AI Brief selection",
-                "Input · " + model.inputs.joinToString(", "),
-                "Output · " + model.outputs.joinToString(", "),
-                model.listed?.let { "Listed on OpenRouter · ${modelDate.format(it)}" },
-                model.context?.let { "Context · ${"%,d".format(Locale.US, it)} tokens" },
-                "Open weights".takeIf { model.openWeights },
-                model.inputPrice?.let { "Input · $$it / million text tokens" },
-                model.outputPrice?.let { "Output · $$it / million text tokens" },
-            )
-            info.forEach { Text(it, style = Brief.type.deck, color = c.inkMuted, modifier = Modifier.padding(bottom = Space.xs)) }
-            Text(if (model.reference == null) "View on OpenRouter ↗" else "Original source ↗",
-                style = Brief.type.button, color = c.ink, modifier = Modifier.minimumInteractiveComponentSize()
-                    .clickable(role = Role.Button) { open(model.source) })
+            if (expanded) ModelDetails(model)
         }
         Rule()
+    }
+}
+
+@Composable
+private fun ModelDetails(model: ModelListing) {
+    val roomy = LocalDensity.current.fontScale <= 1.3f
+    Column(Modifier.fillMaxWidth().padding(start = if (roomy) Measure.modelMark + Space.m else Space.xxs,
+        bottom = Space.gutter), verticalArrangement = Arrangement.spacedBy(Space.s)) {
+        val fields = remember(model) {
+            listOfNotNull(
+                "Input" to model.inputs.modalities(),
+                "Output" to model.outputs.modalities(),
+                model.context?.let { "Context" to ("%,d".format(Locale.US, it) + " tokens") },
+                model.rates()?.let { (if (it == "Free") "Price" else "Per 1M tokens") to it },
+            ).filter { it.second.isNotBlank() }
+        }
+        fields.forEach { (label, value) ->
+            if (roomy) {
+                Row(Modifier.fillMaxWidth()) {
+                    Text(label, style = Brief.type.meta, color = Brief.colors.inkMuted,
+                        modifier = Modifier.weight(1f).alignByBaseline())
+                    Text(value, style = Brief.type.deck, color = Brief.colors.ink,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.weight(2f).alignByBaseline())
+                }
+            } else {
+                Column {
+                    Text(label, style = Brief.type.meta, color = Brief.colors.inkMuted)
+                    Text(value, style = Brief.type.deck, color = Brief.colors.ink)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ModelMark(model: ModelListing, icon: String?) {
+    val fallback = when (model.outputs.firstOrNull()) {
+        "image", "segmentation" -> Icons.Outlined.Image
+        "video" -> Icons.Outlined.Videocam
+        "speech", "audio", "music", "transcription" -> Icons.Outlined.GraphicEq
+        "embeddings", "rerank" -> Icons.Outlined.Hub
+        "structure", "3D" -> Icons.Outlined.ViewInAr
+        else -> Icons.Outlined.AutoAwesome
+    }
+    Box(Modifier.size(Measure.modelMark).clip(BriefShapes.button).background(Brief.colors.onImage)
+        .padding(Space.xs), contentAlignment = Alignment.Center) {
+        if (icon == null) Icon(fallback, null, tint = LightBrief.ink)
+        else AsyncArticleImage(
+            "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/logos/$icon.${if (icon == "primeintellect") "jpg" else "png"}",
+            null, Modifier.matchParentSize(), aspectRatio = null, fit = true,
+            fixedSide = Measure.modelMark - Space.xs * 2, placeholderIcon = fallback)
     }
 }
