@@ -1,6 +1,6 @@
 # AI Brief Privacy Policy
 
-Effective date: 20 December 2026
+Effective date: 21 December 2026
 
 AI Brief (Android package `com.caceras.aibrief`) is published by Caceras. Contact for privacy, editorial corrections and support: rikicaceras@gmail.com.
 
@@ -10,7 +10,7 @@ AI Brief does not require an account. It does not request location, contacts, mi
 
 ## Your device
 
-Saved articles, their text, cached editions, and the list of stories you have opened (used to mark them as read), and the story text size you choose are kept in private app storage on your device. Search is performed on your device; search queries are not sent to a search service. Images and narration can be cached in private app storage. The audio cache keeps up to 96 MiB of recent playback. Android cloud backup is disabled for app data.
+Cached editions, articles saved in earlier versions and the list of stories you have opened stay in private app storage on your device. The reader follows your Android text size. Search runs locally on your device. Images and narration can be cached in private app storage. The audio cache keeps up to 96 MiB of recent playback. Android cloud backup is disabled for app data.
 
 We do not upload your bookmarks, reading history, or search queries. Local data remains until you remove a saved article, tap Clear reading history in the News menu, clear the app’s storage in Android Settings, uninstall the app, or the system removes a cache. These actions do not delete copies of our public articles from the publication.
 
@@ -26,7 +26,7 @@ The separate direct-install test edition can also check GitHub Releases for app 
 
 ## Links, sharing and email
 
-Source, contact and privacy links open in your device’s browser. Those websites operate under their own privacy policies. Sharing opens Android’s share sheet and sends the text you choose to the app you select. Contacting the editor opens your email app; sending a message shares your address and message with the recipient through your chosen email service.
+Source, contact and privacy links open in your device’s browser. Those websites operate under their own privacy policies. If you email the editor, your email service shares your address and message with the recipient.
 
 Support correspondence may be kept as needed to answer your request and resolve the reported issue. To request deletion of correspondence we control, contact the email below. We cannot delete an email provider’s or hosting provider’s independent records.
 

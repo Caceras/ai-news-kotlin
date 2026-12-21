@@ -44,8 +44,6 @@ data class NewsUiState(
     val lastUpdated: Instant? = null,
     /** Stories this reader has opened, oldest first; see [ReadHistory]. */
     val readIds: Set<String> = emptySet(),
-    /** How large story text is set in the reader; see [ReaderTextSize]. */
-    val readerTextSize: ReaderTextSize = ReaderTextSize.STANDARD,
 )
 
 /** Reads a topic saved by [NewsViewModel.selectCategory], falling back to all topics. */
@@ -114,8 +112,6 @@ class NewsViewModel(
      * reader is waiting on the spinner and must hear if the edition was offline.
      */
     private var readerWaiting = false
-    /** True once the reader has changed the text size in this session. */
-    private var textSizeChosen = false
     /** True once the reader cleared the read list in this session. */
     private var historyCleared = false
     /**
@@ -145,7 +141,7 @@ class NewsViewModel(
             // the next save would overwrite every saved story on disk.
             val personal = async(Dispatchers.IO) {
                 try {
-                    Triple(repository.savedArticles(), repository.readStoryIds(), repository.readerTextSize())
+                    repository.savedArticles() to repository.readStoryIds()
                 } catch (error: Exception) {
                     if (error is CancellationException) throw error
                     null
@@ -166,15 +162,12 @@ class NewsViewModel(
             }
             val stored = personal.await()
             val historyChangedWhileLoading = historyCleared || _uiState.value.readIds.isNotEmpty()
-            stored?.let { (saved, read, storedSize) ->
-                // A size picked while the device copy was loading wins over the stored one.
-                val textSize = if (textSizeChosen) _uiState.value.readerTextSize else storedSize
+            stored?.let { (saved, read) ->
                 _uiState.value = _uiState.value.copy(
                     savedArticles = saved,
                     // A story opened while the device copy was loading stays read,
                     // and a history cleared in that moment stays cleared.
                     readIds = mergedReadIds(read, _uiState.value.readIds, historyCleared),
-                    readerTextSize = textSize,
                 )
             }
             personalLoaded = true
@@ -276,17 +269,6 @@ class NewsViewModel(
         if (!personalLoaded) historyCleared = false
         _uiState.update { it.copy(readIds = mergedReadIds(forgotten, it.readIds, cleared = false)) }
         if (personalLoaded) persistReadHistory()
-    }
-
-    /** Moves story text to the next size and says which; stored on the IO dispatcher. */
-    fun cycleReaderTextSize() {
-        textSizeChosen = true
-        _uiState.update { it.copy(readerTextSize = it.readerTextSize.next()) }
-        val size = _uiState.value.readerTextSize
-        _notices.trySend("Text size: ${size.label}")
-        viewModelScope.launch(Dispatchers.IO) {
-            saveLock.withLock { runCatching { repository.persistReaderTextSize(_uiState.value.readerTextSize) } }
-        }
     }
 
     private fun persistReadHistory() {

@@ -21,9 +21,9 @@ Read original explainers and editorial briefings in a native Android reader. Eac
 - Read explainers, guides, signed opinion columns, reviews with star ratings, and multi-part series.
 - Browse OpenRouter listings, selected outside models and dated Artificial Analysis rankings.
 - Search headlines and article bodies on your device.
-- Keep your reading list in Saved and see which stories you have read.
+- See which stories you have read.
 - Read a bundled edition when you first open the app offline, and keep downloaded writing available when the connection fails.
-- Open source links in your browser and share stories through Android.
+- Open source links in your browser.
 
 The edition combines automated, sourced news briefs with original editorial writing. Pull down on News to refresh. Publication dates and offline-edition labels make the reading context clear.
 
@@ -42,7 +42,7 @@ https://github.com/Caceras/ai-news-kotlin/blob/main/PRIVACY.md
 
 All reader functionality is available without sign-in, payment, membership, or special access. No test credentials are needed.
 
-News has a single lead story, Latest and local search. Tap a headline to open the reader. Listen streams pre-generated Kokoro narration. Tap the floating player to seek or change stories. Tap the bookmark to save a story and open the News menu for saved stories, publisher details, privacy and history controls. Models offers one searchable list. Tap Newest for sorting including Intelligence scores. Automated briefs carry an explicit byline and link to their sources.
+News has a single lead story, Latest and local search. Tap a headline to open the reader. Listen streams pre-generated Kokoro narration. Tap the floating player to seek or change stories. Open the News menu for publisher details, privacy and history controls. Readers upgrading from a previous version can still find existing bookmarks there. Models offers one searchable list. Tap Newest for sorting including Intelligence scores. Automated briefs carry an explicit byline and link to their sources.
 
 Sponsored stories, when published, are labelled Sponsored with the sponsor's name on the card and in the story, and never lead the front page. Opinion columns are signed and labelled Opinion.
 

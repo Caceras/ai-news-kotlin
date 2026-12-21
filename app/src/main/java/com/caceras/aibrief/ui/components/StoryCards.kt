@@ -260,7 +260,7 @@ fun LeadStory(article: NewsArticle, onClick: () -> Unit) {
 fun RowCard(article: NewsArticle, onClick: () -> Unit) = RowCard(article, false, coverSwipe = true, onClick = onClick)
 
 @Composable
-fun RowCard(article: NewsArticle, thumbnail: Boolean, coverSwipe: Boolean = false, onClick: () -> Unit) {
+fun RowCard(article: NewsArticle, thumbnail: Boolean, coverSwipe: Boolean = false, divider: Boolean = true, onClick: () -> Unit) {
     val c = Brief.colors
     // Cover the swipe-to-remove layer until the reader actually swipes.
     Column(Modifier.fillMaxWidth().then(if (coverSwipe) Modifier.background(c.card) else Modifier).story(onClick).padding(horizontal = Space.l)) {
@@ -276,7 +276,7 @@ fun RowCard(article: NewsArticle, thumbnail: Boolean, coverSwipe: Boolean = fals
                 ArticleArtwork(article, Modifier.width(104.dp).clip(BriefShapes.button), ratio = Ratio.THUMB)
             }
         }
-        Rule()
+        if (divider) Rule()
     }
 }
 

@@ -166,9 +166,9 @@ class NewsRepository(context: Context) {
     }
 
     private fun localPostsRaw(): String {
-        val cached = preferences.getString(OWNER_POSTS_KEY, null) ?: return bundledPosts
-        // Upgrade the pre-audio edition even on the first offline app launch.
-        return if (!cached.contains("\"audioUrl\"") && bundledPosts.contains("\"audioUrl\"")) bundledPosts else cached
+        // The bundled long-form edition replaces the old short reports even
+        // on an offline upgrade. Bookmarks and history use separate keys.
+        return preferences.getString(OWNER_POSTS_KEY, null) ?: bundledPosts
     }
 
     private val bundledExtras by lazy { EditionExtras.parse(bundledPosts) }
@@ -239,6 +239,8 @@ class NewsRepository(context: Context) {
             // writing becomes visible on a later refresh even when offline.
             // The ETag is stored with it, or cleared, so the two never disagree.
             preferences.edit {
+                remove("owner_posts_document")
+                remove("owner_posts_etag")
                 putString(OWNER_POSTS_KEY, fetched.body)
                 if (fetched.etag != null) putString(OWNER_POSTS_ETAG_KEY, fetched.etag)
                 else remove(OWNER_POSTS_ETAG_KEY)
@@ -342,15 +344,6 @@ class NewsRepository(context: Context) {
     /** Writes the read list to disk, so callers run it off the main thread. */
     fun persistReadStoryIds(ids: Set<String>) {
         preferences.edit { putString(READ_STORIES_KEY, com.caceras.aibrief.ReadHistory.encode(ids)) }
-    }
-
-    /** The story text size picked in the reader; see [com.caceras.aibrief.ReaderTextSize]. */
-    fun readerTextSize(): com.caceras.aibrief.ReaderTextSize =
-        com.caceras.aibrief.ReaderTextSize.decode(preferences.getString(READER_TEXT_SIZE_KEY, null))
-
-    /** Writes the text size to disk, so callers run it off the main thread. */
-    fun persistReaderTextSize(size: com.caceras.aibrief.ReaderTextSize) {
-        preferences.edit { putString(READER_TEXT_SIZE_KEY, size.name) }
     }
 
     private fun fetchFeed(feed: FeedSource): List<NewsArticle> {
@@ -528,11 +521,10 @@ class NewsRepository(context: Context) {
     private fun stableId(url: String): String = "article-${url.hashCode().toUInt().toString(16)}"
 
     private companion object {
-        const val OWNER_POSTS_KEY = "owner_posts_document"
-        const val OWNER_POSTS_ETAG_KEY = "owner_posts_etag"
+        const val OWNER_POSTS_KEY = "owner_posts_document_v2"
+        const val OWNER_POSTS_ETAG_KEY = "owner_posts_etag_v2"
         const val SAVED_ARTICLES_KEY = "saved_articles"
         const val READ_STORIES_KEY = "read_story_ids"
-        const val READER_TEXT_SIZE_KEY = "reader_text_size"
         const val CACHED_ARTICLES_KEY = "cached_articles"
         const val CACHED_AT_KEY = "cached_at"
         const val NETWORK_TIMEOUT_MILLIS = 7_000
