@@ -20,6 +20,9 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshotFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
@@ -29,6 +32,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.Shape
 import com.caceras.aibrief.BuildConfig
@@ -126,6 +131,8 @@ object ArticleImageCache {
     }
 
     private fun keep(url: String, image: DecodedImage) {
+        // Schedule the texture upload before the first frame that needs it.
+        image.bitmap.prepareToDraw()
         memoryCache.put(memoryKey(url, image.size), image)
         latestSize[url] = image.size
     }
@@ -167,7 +174,7 @@ object ArticleImageCache {
         if (!url.startsWith("http")) return null
 
         // The APK carries published covers under their immutable filenames.
-        val prefix = "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/"
+        val prefix = EDITION_MEDIA
         if (url.startsWith(prefix)) {
             val name = url.removePrefix(prefix)
             if (name.matches(Regex("""(logos/)?[a-zA-Z0-9_-]+[.](webp|png|jpg)"""))) {
@@ -340,6 +347,7 @@ object ArticleImageCache {
     }
 }
 
+private const val EDITION_MEDIA = "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/"
 private const val BUNDLED_PREFIX = "bundled:"
 
 /**
@@ -362,30 +370,54 @@ fun AsyncArticleImage(
     shape: Shape = BriefShapes.none,
     /** Show the whole picture, such as a logo, instead of filling the box. */
     fit: Boolean = false,
+    fixedSide: Dp? = null,
 ) {
     if (imageUrl.isNullOrBlank()) return
 
     val context = LocalContext.current
     var image by remember(imageUrl) { mutableStateOf(ArticleImageCache.cached(imageUrl)) }
+    if (fixedSide != null) {
+        // Model marks have a known slot. Cached marks need no measurement
+        // callback, animation, extra layer or coroutine during a fling.
+        val side = with(LocalDensity.current) { fixedSide.roundToPx() }
+        val wanted = DecodeSize.forBox(IntSize(side, side)) ?: return
+        if (image?.size?.covers(wanted) != true) {
+            LaunchedEffect(imageUrl, wanted) {
+                ArticleImageCache.load(context, imageUrl, wanted)?.let { image = it }
+            }
+        }
+        image?.bitmap?.let {
+            Image(remember(it) { it.asImageBitmap() }, contentDescription, modifier,
+                contentScale = if (fit) ContentScale.Fit else ContentScale.Crop)
+        }
+        return
+    }
     var decodeSize by remember { mutableStateOf<DecodeSize?>(null) }
     var failed by remember(imageUrl) { mutableStateOf(false) }
     val bitmap = image?.bitmap
 
     // Waits for the box to be measured, then decodes for its size. A picture
     // already decoded at least that large is kept as it is.
-    LaunchedEffect(imageUrl, decodeSize) {
-        val wanted = decodeSize ?: return@LaunchedEffect
-        if (image?.size?.covers(wanted) == true) return@LaunchedEffect
-        val loaded = ArticleImageCache.load(context, imageUrl, wanted)
-        if (loaded != null) image = loaded
-        failed = loaded == null && image == null
+    LaunchedEffect(imageUrl) {
+        // Observing measurements here avoids recomposing every cached
+        // thumbnail and logo after its first layout.
+        snapshotFlow { decodeSize }.filterNotNull().collectLatest { wanted ->
+            if (image?.size?.covers(wanted) == true) return@collectLatest
+            val loaded = ArticleImageCache.load(context, imageUrl, wanted)
+            if (loaded != null) image = loaded
+            failed = loaded == null && image == null
+        }
     }
 
-    val opacity by animateFloatAsState(
+    // Bundled covers are local. Draw them as soon as they are decoded,
+    // without blending a full-screen layer over several startup frames.
+    val fade = remember(imageUrl) { !fit && bitmap == null && !imageUrl.startsWith(BUNDLED_PREFIX) &&
+        !imageUrl.startsWith(EDITION_MEDIA) }
+    val opacity = if (fade) animateFloatAsState(
         targetValue = if (bitmap != null) 1f else 0f,
-        animationSpec = tween(durationMillis = if (fit) 0 else Motion.imageMillis, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = Motion.imageMillis, easing = FastOutSlowInEasing),
         label = "imageCrossfade",
-    )
+    ) else null
 
     // The Box always reserves the exact aspect ratio to prevent ANY layout shift during loading
     Box(
@@ -408,7 +440,7 @@ fun AsyncArticleImage(
                 contentScale = if (fit) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
-                    .graphicsLayer { alpha = opacity },
+                    .then(if (opacity == null) Modifier else Modifier.graphicsLayer { alpha = opacity.value }),
             )
         }
     }

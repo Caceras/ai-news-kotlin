@@ -22,6 +22,9 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
@@ -35,6 +38,10 @@ import com.caceras.aibrief.ui.theme.Measure
 import kotlinx.coroutines.delay
 
 class Radio : Player.Listener {
+    var connect by mutableStateOf(AudioService.running)
+    var pending by mutableStateOf<NewsArticle?>(null)
+    var connectionError by mutableStateOf<String?>(null)
+
     var controller by mutableStateOf<MediaController?>(null)
     var id by mutableStateOf<String?>(null)
     var title by mutableStateOf("")
@@ -60,7 +67,13 @@ class Radio : Player.Listener {
 
     fun select(article: NewsArticle) {
         val url = article.audioUrl ?: return
-        val player = controller ?: return
+        connectionError = null
+        val player = controller
+        if (player == null) {
+            pending = article
+            connect = true
+            return
+        }
         if (article.id == id) return toggle()
         val metadata = MediaMetadata.Builder().setTitle(article.title).setArtist("AI Brief").build()
         player.setMediaItem(MediaItem.Builder().setMediaId(article.id).setUri(url)
@@ -89,6 +102,7 @@ class Radio : Player.Listener {
 fun rememberRadio(): Radio {
     val context = LocalContext.current.applicationContext
     val radio = remember { Radio() }
+    if (!radio.connect) return radio
     DisposableEffect(context) {
         val token = SessionToken(context, ComponentName(context, AudioService::class.java))
         val future = MediaController.Builder(context, token).buildAsync()
@@ -98,7 +112,14 @@ fun rememberRadio(): Radio {
                 radio.controller = it
                 it.addListener(radio)
                 radio.sync(it)
-            }.onFailure { radio.failed = true }
+                val request = radio.pending
+                radio.pending = null
+                if (request != null && (request.id != radio.id || !radio.playing)) radio.select(request)
+            }.onFailure {
+                radio.connectionError = radio.pending?.id
+                radio.pending = null
+                radio.connect = false
+            }
         }, ContextCompat.getMainExecutor(context))
         onDispose {
             disposed = true
@@ -106,10 +127,14 @@ fun rememberRadio(): Radio {
             MediaController.releaseFuture(future)
         }
     }
-    LaunchedEffect(radio.playing, radio.id) {
-        while (radio.playing) {
-            delay(450)
-            radio.controller?.let { radio.position = it.currentPosition.coerceIn(0, radio.duration) }
+    val owner = LocalLifecycleOwner.current
+    LaunchedEffect(owner, radio.playing, radio.id) {
+        if (!radio.playing) return@LaunchedEffect
+        owner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+            while (radio.playing) {
+                radio.controller?.let { radio.position = it.currentPosition.coerceIn(0, radio.duration) }
+                delay(450)
+            }
         }
     }
     return radio
@@ -133,14 +158,19 @@ fun ListenControl(article: NewsArticle, radio: Radio) {
             }.toDp()
         }
     }
-    Button(onClick = { radio.select(article) }, enabled = radio.controller != null,
+    val starting = radio.pending?.id == article.id
+    Button(onClick = { radio.select(article) }, enabled = !starting,
         colors = ButtonDefaults.buttonColors(containerColor = c.ink, contentColor = c.paper),
         shape = BriefShapes.pill, contentPadding = PaddingValues(horizontal = Space.m)) {
         Row(Modifier.widthIn(min = labelWidth + Space.xs + 19.dp),
             horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically) {
-            Icon(if (same && radio.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(19.dp))
+            if (starting) CircularProgressIndicator(Modifier.size(19.dp).semantics {
+                contentDescription = "Starting audio"
+            }, strokeWidth = Space.xxs, color = c.ink)
+            else Icon(if (same && radio.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, Modifier.size(19.dp))
             Spacer(Modifier.width(Space.xs))
             Text(when {
+                radio.connectionError == article.id -> "Retry"
                 !same -> "Listen"
                 radio.failed -> "Retry"
                 paused -> "Play"

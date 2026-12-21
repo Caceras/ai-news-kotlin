@@ -9,10 +9,20 @@ import org.junit.Test
 
 class OwnerPostsTest {
     @Test
+    fun readingNewsDoesNotInflateTheModelDirectory() {
+        var calls = 0
+        val snapshot = EditionSnapshot(document(post()), lazy { calls++; EditionExtras.EMPTY })
+        assertEquals(1, snapshot.published(now).size)
+        assertEquals(0, calls)
+        repeat(2) { assertEquals(EditionExtras.EMPTY, snapshot.extras.value) }
+        assertEquals(1, calls)
+    }
+
+    @Test
     fun unchangedEditionStillReleasesScheduledStoriesOnTime() {
         val deadline = Instant.parse("2027-01-01T00:00:00Z")
         val raw = document(post(publishedAt = deadline.toString()))
-        val edition = EditionSnapshot(raw, EditionExtras.EMPTY)
+        val edition = EditionSnapshot(raw, lazyOf(EditionExtras.EMPTY))
         assertTrue(edition.matches(String(raw.toCharArray())))
         assertFalse(edition.matches(raw.replace("2027", "2028")))
         assertTrue(edition.published(deadline.minusSeconds(1)).isEmpty())

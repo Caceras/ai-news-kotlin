@@ -266,6 +266,7 @@ object Space {
 /** Widest content on large screens: tablets, foldables and landscape phones. */
 object Measure {
     val aboveTabs = 66.dp
+    val modelMark = 38.dp
     /** The column every screen is centred in. */
     val page = 840.dp
     /** The widest a column of reading text gets, about 70 characters of body type. */
@@ -284,6 +285,7 @@ object ReaderScale {
 
 /** Motion values shared by every screen. */
 object Motion {
+    const val tabMillis = 240
     const val pageMillis = 180
     const val imageMillis = 150
     /** How small an open story gets while a back swipe previews leaving it (Material predictive back). */

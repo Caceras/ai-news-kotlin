@@ -20,6 +20,14 @@ import java.io.File
 /** A single playback session across navigation, screen locks and activity recreation. */
 @androidx.annotation.OptIn(UnstableApi::class)
 class AudioService : MediaSessionService() {
+    // Service callbacks and controller attachment run on the main thread.
+    // Reconnect after activity recreation without starting a service for
+    // someone who has never asked to listen.
+    companion object {
+        internal var running = false
+            private set
+    }
+
     private lateinit var session: MediaSession
     private lateinit var files: SimpleCache
 
@@ -44,12 +52,14 @@ class AudioService : MediaSessionService() {
             Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP),
             PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         session = MediaSession.Builder(this, player).setSessionActivity(launch).build()
+        running = true
     }
 
     override fun onGetSession(controllerInfo: MediaSession.ControllerInfo): MediaSession? =
         session.takeIf { controllerInfo.packageName == packageName || controllerInfo.isTrusted }
 
     override fun onDestroy() {
+        running = false
         session.player.release()
         session.release()
         files.release()

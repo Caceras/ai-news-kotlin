@@ -2,6 +2,8 @@ package com.caceras.aibrief
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateContentSize
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.background
@@ -64,16 +66,40 @@ private val brandAlias = mapOf("moonshotai" to "kimi", "moonshot" to "kimi", "bl
     "liquidai" to "liquid", "voyageaibymongodb" to "voyage", "xiaomi" to "xiaomimimo",
     "rekaai" to "reka", "typesafe" to "typesafeai", "googledeepmind" to "deepmind", "metaai" to "meta")
 
+private val familyMarks = setOf("gemini", "claude", "kimi", "grok", "qwen", "sora")
+
 internal fun ModelListing.mark(): String? {
     val brand = makerKey.filter { it.isLetterOrDigit() }
     val family = nameKey.substringBefore(" ")
-    return family.takeIf { it in setOf("gemini","claude","kimi","grok","qwen","sora") }
+    return family.takeIf { it in familyMarks }
         ?: brandAlias[brand] ?: brand.takeIf { it in knownMarks }
 }
 
+/** Built once on a worker for each edition, shared across tab visits. */
+internal class ModelIndex(extras: EditionExtras) {
+    val ranks = extras.rankings
+    private val listings = extras.directory?.listings.orEmpty()
+    private val scores = ranks?.entries.orEmpty().associate { it.name to it.score }
+    private val orders = Ordering.entries.associateWith { it.order(listings, scores) }
+    private val marks = listings.associate { it.id to it.mark() }
+    private val prices = listings.associate { it.id to it.inputPrice?.let { price -> "$$price/M" } }
+    private val sizes = java.text.NumberFormat.getIntegerInstance(Locale.US).let { format ->
+        listings.associate { it.id to it.context?.let { size -> format.format(size) } }
+    }
+    private val scoreLabels = scores.mapValues { "%.1f".format(Locale.US, it.value) }
+
+    fun ordered(order: Ordering) = orders.getValue(order)
+    fun mark(model: ModelListing) = marks[model.id]
+    fun metric(model: ModelListing, order: Ordering) = when (order) {
+        Ordering.SCORE -> scoreLabels[model.name]
+        Ordering.SIZE -> sizes[model.id]
+        Ordering.PRICE -> prices[model.id]
+        else -> null
+    }
+}
+
 @Composable
-internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (String) -> Unit, panel: Dp) {
-    val models = extras.directory?.listings.orEmpty()
+internal fun ModelsScreen(index: ModelIndex?, list: LazyListState, open: (String) -> Unit, panel: Dp, active: Boolean) {
     val c = Brief.colors
     val keyboard = LocalSoftwareKeyboardController.current
     var order by rememberSaveable { mutableStateOf(Ordering.NEWEST) }
@@ -91,20 +117,25 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
         keyboard?.hide()
         resetList()
     }
-    BackHandler(enabled = search) { closeSearch() }
-    val ranks = extras.rankings
-    val scores = remember(ranks) { ranks?.entries.orEmpty().associate { it.name to it.score } }
-    val ordered = remember(models, order, scores) { order.order(models, scores) }
-    val results = remember(ordered, query) {
-        val words = StorySearch.wordsOf(query)
-        if (words.isEmpty()) ordered else ordered.filter { it.matches(words, null) }
+    BackHandler(enabled = active && search) { closeSearch() }
+    val ranks = index?.ranks
+    val ordered = index?.ordered(order).orEmpty()
+    val results = if (query.isBlank()) ordered else {
+        val filtered by produceState(ordered, ordered, query) {
+            val text = query
+            value = withContext(Dispatchers.Default) {
+                val words = StorySearch.wordsOf(text)
+                ordered.filter { it.matches(words, null) }
+            }
+        }
+        filtered
     }
     Column(Modifier.fillMaxSize().wrapContentWidth().widthIn(max = Measure.text).fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.s, top = Space.s, bottom = Space.s),
             verticalAlignment = Alignment.CenterVertically) {
             if (search) {
                 val focus = remember { FocusRequester() }
-                LaunchedEffect(Unit) { focus.requestFocus() }
+                LaunchedEffect(active) { if (active && query.isEmpty()) focus.requestFocus() }
                 OutlinedTextField(query, { query = it; resetList() }, singleLine = true,
                     modifier = Modifier.weight(1f).focusRequester(focus),
                     placeholder = { Text("Model, company or modality", style = Brief.type.deck) },
@@ -138,17 +169,14 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
                     modifier = Modifier.clickable(role = Role.Button) { open(ranks.sourceUrl) }.padding(horizontal = Space.l, vertical = Space.m))
             }
             if (results.isEmpty()) item {
-                Text(if (models.isEmpty()) "Directory unavailable" else "No matching models", style = Brief.type.deck,
-                    color = c.inkMuted, modifier = Modifier.padding(Space.l))
+                Text(when {
+                    index == null -> "Loading models…"
+                    ordered.isEmpty() -> "Directory unavailable"
+                    else -> "No matching models"
+                }, style = Brief.type.deck, color = c.inkMuted, modifier = Modifier.padding(Space.l))
             }
             items(results, key = { it.id }, contentType = { "model" }) { model ->
-                val metric = when (order) {
-                    Ordering.SCORE -> scores[model.name]?.let { "%.1f".format(Locale.US, it) }
-                    Ordering.SIZE -> model.context?.let { "%,d".format(Locale.US, it) }
-                    Ordering.PRICE -> model.inputPrice?.let { "$$it/M" }
-                    else -> null
-                }
-                ModelRow(model, metric, expanded == model.id, open) {
+                ModelRow(model, index?.mark(model), index?.metric(model, order), expanded == model.id, open) {
                     keyboard?.hide()
                     expanded = if (expanded == model.id) null else model.id
                 }
@@ -158,19 +186,19 @@ internal fun ModelsScreen(extras: EditionExtras, list: LazyListState, open: (Str
 }
 
 @Composable
-private fun ModelRow(model: ModelListing, metric: String?, expanded: Boolean, open: (String) -> Unit, toggle: () -> Unit) {
+private fun ModelRow(model: ModelListing, icon: String?, metric: String?, expanded: Boolean, open: (String) -> Unit, toggle: () -> Unit) {
     val c = Brief.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)
         .animateContentSize(tween(Motion.pageMillis))) {
         Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = toggle)
             .semantics { stateDescription = if (expanded) "Expanded" else "Collapsed" }
             .padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
-            val icon = model.mark()
-            Box(Modifier.size(38.dp).clip(BriefShapes.button).background(if (icon != null) c.onImage else c.rule)
+            Box(Modifier.size(Measure.modelMark).clip(BriefShapes.button).background(if (icon != null) c.onImage else c.rule)
                 .padding(Space.xs), contentAlignment = Alignment.Center) {
                 if (icon != null) AsyncArticleImage(
                     "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/logos/$icon.${if (icon == "primeintellect") "jpg" else "png"}",
-                    null, Modifier.matchParentSize(), aspectRatio = null, fit = true)
+                    null, Modifier.matchParentSize(), aspectRatio = null, fit = true,
+                    fixedSide = Measure.modelMark - Space.xs * 2)
                 else Text(model.maker.split(" ").take(2).joinToString("") { it.take(1) }.uppercase(),
                     style = Brief.type.button, color = c.ink)
             }
