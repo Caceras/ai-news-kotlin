@@ -75,7 +75,8 @@ def scroll_until(needle, reverse=False):
 
 
 try:
-    candidate = Path('app/build/outputs/apk/internalSharing/app-internalSharing.apk')
+    candidate = Path(os.environ.get('AIBRIEF_DEVICE_APK',
+                                    'app/build/outputs/apk/internalSharing/app-internalSharing.apk'))
     if os.environ.get('AIBRIEF_SKIP_INSTALL') == '1':
         paths = adb('shell', 'pm', 'path', PACKAGE).splitlines()
         base = next((p.removeprefix('package:') for p in paths if p.endswith('/base.apk')), None)
@@ -112,6 +113,24 @@ try:
     require_text('Save article')
     require_text('Listen')
     capture('02-reader')
+    # The radio must not push the byline or story as its state changes.
+    # This run starts with cleared storage and no network, so expect retry.
+    def reader_bounds():
+        root = hierarchy()
+        return {node.get('text'): node.get('bounds') for node in root.iter('node')
+                if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
+                and node.get('text') != lead}
+
+    before_audio = reader_bounds()
+    tap('Listen')
+    require_text('Retry audio')
+    after_audio = reader_bounds()
+    common = before_audio.keys() & after_audio.keys()
+    if not common or any(before_audio[k] != after_audio[k] for k in common):
+        raise AssertionError('Visible reader text moved during offline audio startup')
+    checks.append('Reader text stays in place on offline audio startup')
+    capture('02-offline-audio')
+    tap('Close player')
     tap('Save article')
     require_text('Remove from saved')
     scroll_until('UP NEXT')

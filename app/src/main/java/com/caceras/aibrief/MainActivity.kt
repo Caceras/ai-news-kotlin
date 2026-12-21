@@ -1,5 +1,6 @@
 package com.caceras.aibrief
 
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import android.content.ActivityNotFoundException
@@ -14,7 +15,10 @@ import androidx.activity.compose.PredictiveBackHandler
 import androidx.activity.compose.ReportDrawnWhen
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
@@ -35,6 +39,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -112,6 +117,7 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -138,7 +144,6 @@ import com.caceras.aibrief.ui.theme.Measure
 import com.caceras.aibrief.ui.theme.Motion
 import com.caceras.aibrief.ui.theme.Space
 import com.caceras.aibrief.update.UpdateBanner
-import com.caceras.aibrief.update.UpdateManifest
 import com.caceras.aibrief.update.UpdateState
 import com.caceras.aibrief.update.UpdateViewModel
 import java.time.Instant
@@ -153,12 +158,13 @@ private const val CONTACT_URL = "https://github.com/Caceras/ai-news-kotlin/blob/
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Launch disk reads in parallel with edge-to-edge and Compose setup.
+        val news = viewModels<NewsViewModel> { NewsViewModel.Factory }.value
         enableEdgeToEdge()
         setContent {
             AiBriefTheme {
-                val newsViewModel: NewsViewModel = viewModel(factory = NewsViewModel.Factory)
                 val updateViewModel: UpdateViewModel = viewModel()
-                AiBriefApp(newsViewModel, updateViewModel)
+                AiBriefApp(news, updateViewModel)
             }
         }
     }
@@ -193,17 +199,28 @@ private enum class NavTab(val label: String) { HOME("News"), MODELS("Models") }
 @Composable
 private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewModel) {
     val edition by viewModel.uiState.collectAsStateWithLifecycle()
-    // Startup is finished when the edition is on screen, not when the first
-    // frame (a loading spinner) is drawn. Reporting it lets Android vitals
-    // measure time to full display and lets the system end launch work early.
+    // Report the first frame with the edition so Android vitals can
+    // measure time to full display.
     ReportDrawnWhen { !edition.isLoading }
+    // Restore the reader, its font scale and the saved list in one frame. A
+    // transient empty list would also consume a restored LazyListState.
+    if (edition.isLoading) {
+        Box(Modifier.fillMaxSize().background(Brief.colors.paper), contentAlignment = Alignment.Center) {
+            val slow by produceState(false) {
+                delay(Motion.pageMillis.toLong())
+                value = true
+            }
+            if (slow) LoadingIndicator()
+        }
+        return
+    }
     // Breaking news loses its flag a day after it broke, on every screen.
     val now = rememberNow()
     val hour = now.epochSecond / 3600
-    val state = remember(edition, hour) {
-        edition.copy(articles = edition.articles.map { it.asOf(now) },
-            savedArticles = edition.savedArticles.map { it.asOf(now) })
-    }
+    val state = edition.copy(
+        articles = remember(edition.articles, hour) { edition.articles.map { it.asOf(now) } },
+        savedArticles = remember(edition.savedArticles, hour) { edition.savedArticles.map { it.asOf(now) } },
+    )
     val updateState by updateViewModel.state.collectAsStateWithLifecycle()
     var currentTab by rememberSaveable { mutableStateOf(NavTab.HOME) }
     var selectedArticleId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -223,8 +240,10 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     // removing a saved story the current edition no longer carries, so the
     // reader can save it again instead of being thrown back to the feed.
     var lastShownArticle by remember { mutableStateOf<NewsArticle?>(null) }
-    val listedArticle = (state.articles + state.savedArticles)
-        .firstOrNull { it.id == selectedArticleId }
+    val playlist = remember(state.articles, state.savedArticles) {
+        (state.articles + state.savedArticles).distinctBy { it.id }
+    }
+    val listedArticle = playlist.firstOrNull { it.id == selectedArticleId }
     val selectedArticle = listedArticle ?: lastShownArticle?.takeIf { it.id == selectedArticleId }
     SideEffect { if (listedArticle != null) lastShownArticle = listedArticle }
     LaunchedEffect(selectedArticle?.id) { selectedArticle?.let(viewModel::markRead) }
@@ -232,6 +251,15 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
         pageCount = { NavTab.entries.size })
     val scope = rememberCoroutineScope()
     val homeListState = rememberLazyListState()
+    // A background edition can change both the lead and which rows have
+    // thumbnails. Keep the current edition under the finger until the top
+    // is reached. Explicit refresh and search always use the newest copy.
+    val browsing by remember(homeListState) {
+        derivedStateOf { homeListState.canScrollBackward || homeListState.isScrollInProgress }
+    }
+    var displayed by remember { mutableStateOf(state.articles) }
+    val feed = feedForViewport(displayed, state.articles, browsing, searchShown)
+    SideEffect { displayed = feed }
     val modelsListState = rememberLazyListState()
     val radio = rememberRadio()
     var menu by rememberSaveable { mutableStateOf(false) }
@@ -270,8 +298,8 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     }
     // A story restored after the app was reclaimed, or dropped by a newer
     // edition, must not reopen later out of nowhere once the device copy loads.
-    LaunchedEffect(state.isLoading, selectedArticle) {
-        if (!state.isLoading && selectedArticle == null) {
+    LaunchedEffect(selectedArticle) {
+        if (selectedArticle == null) {
             selectedArticleId = null
             readerTrail = ReaderTrail()
         }
@@ -287,6 +315,7 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
     fun openFromFeed(article: NewsArticle) {
         readerTrail = ReaderTrail()
         returnTo = null
+        lastShownArticle = article
         selectedArticleId = article.id
     }
     // Saves or removes a story and says so; a removal can be undone, putting
@@ -360,16 +389,16 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
             .padding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal).asPaddingValues())) {
             val panel = if (radio.id != null && !keyboardVisible) 86.dp else 0.dp
             AnimatedContent(targetState = selectedArticle, modifier = Modifier.fillMaxSize(),
-                transitionSpec = { fadeIn() togetherWith fadeOut() },
+                transitionSpec = { fadeIn(tween(Motion.pageMillis)) togetherWith fadeOut(tween(Motion.pageMillis)) },
                 // A refreshed copy of the open story updates in place, keeping the reader's place.
                 contentKey = { it?.id }, label = "articleTransition") { article ->
                 if (article != null) {
                     // The story leaving keeps the shape the swipe left it in while it fades.
-                    val preview = if (article.id == selectedArticleId) backProgress else exitProgress
                     val shift = with(LocalDensity.current) { Motion.backPreviewShift.toPx() }
                     val start = returnTo?.takeIf { it.id == article.id }
                     val readerListState = rememberLazyListState(start?.index ?: 0, start?.offset ?: 0)
                     Box(Modifier.fillMaxSize().windowInsetsPadding(bottomInset).graphicsLayer {
+                        val preview = if (article.id == selectedArticleId) backProgress else exitProgress
                         val scale = BackPreview.scale(preview)
                         scaleX = scale
                         scaleY = scale
@@ -409,41 +438,40 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                     // With the tab bar hidden for the keyboard, the list stops above the keyboard.
                     Column(Modifier.fillMaxSize().then(if (keyboardVisible) Modifier.windowInsetsPadding(bottomInset)
                         else Modifier)) {
-                        if (currentTab == NavTab.HOME) Masthead(
-                            more = { menu = true },
-                            onHome = { selectTab(NavTab.HOME) },
-                            onSearch = if (currentTab == NavTab.HOME) ({
-                                searchShown = !searchShown
-                                query = ""
-                                if (searchShown) viewModel.selectCategory(NewsCategory.ALL)
-                                else keyboard?.hide()
-                                scope.launch { homeListState.scrollToItem(0) }
-                            }) else null,
-                        )
                         CompositionLocalProvider(LocalReadStories provides state.readIds) {
                             HorizontalPager(state = pagerState, modifier = Modifier.weight(1f),
                                 beyondViewportPageCount = 0) { page ->
                                 when (NavTab.entries[page]) {
-                                    NavTab.HOME -> FeedScreen(state, updateState, homeListState,
-                                        searchShown, query,
-                                        // New words reorder the results, so the best match is at the top.
-                                        onQueryChange = {
-                                            if (it != query) scope.launch { homeListState.scrollToItem(0) }
-                                            query = it
-                                        },
-                                        // Like the masthead's search button, closing returns to the top of the front page.
-                                        onCloseSearch = {
-                                            query = ""; searchShown = false; keyboard?.hide()
-                                            scope.launch { homeListState.scrollToItem(0) }
-                                        },
-                                        onOpenArticle = { keyboard?.hide(); openFromFeed(it) },
-                                        onInstallUpdate = updateViewModel::downloadAndInstall,
-                                        onGrantInstallPermission = updateViewModel::requestInstallPermission,
-                                        onDismissUpdate = updateViewModel::dismiss,
-                                        panel = panel,
-                                        onRefresh = {
-                                            viewModel.refresh(userRequested = true); updateViewModel.checkForUpdate()
-                                        })
+                                    NavTab.HOME -> Column(Modifier.fillMaxSize()) {
+                                        Masthead(
+                                            more = { menu = true },
+                                            hasUpdate = updateState !is UpdateState.Idle,
+                                            onHome = { selectTab(NavTab.HOME) },
+                                            onSearch = {
+                                                searchShown = !searchShown
+                                                query = ""
+                                                if (searchShown) viewModel.selectCategory(NewsCategory.ALL)
+                                                else keyboard?.hide()
+                                                homeListState.requestScrollToItem(0)
+                                            },
+                                        )
+                                        FeedScreen(state.copy(articles = feed), homeListState,
+                                            searchShown, query,
+                                            onQueryChange = {
+                                                if (it != query) homeListState.requestScrollToItem(0)
+                                                query = it
+                                            },
+                                            onCloseSearch = {
+                                                query = ""; searchShown = false; keyboard?.hide()
+                                                homeListState.requestScrollToItem(0)
+                                            },
+                                            onOpenArticle = { keyboard?.hide(); openFromFeed(it) },
+                                            panel = panel,
+                                            onRefresh = {
+                                                viewModel.refresh(userRequested = true)
+                                                updateViewModel.checkForUpdate()
+                                            })
+                                    }
                                     NavTab.MODELS -> ModelsScreen(state.extras, modelsListState, openLink,
                                         panel)
                                 }
@@ -453,13 +481,23 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
                     }
                 }
             }
-            if (!keyboardVisible) FloatingRadio(radio,
-                Modifier.align(Alignment.BottomCenter).windowInsetsPadding(bottomInset)
-                    .padding(horizontal = Space.m).padding(bottom = if (selectedArticle == null) 66.dp else Space.s),
-                state.articles + state.savedArticles.filterNot { saved -> state.articles.any { it.id == saved.id } },
-                ::openFromFeed)
+            if (!keyboardVisible && radio.id != null) {
+                val playerBottom by animateDpAsState(
+                    if (selectedArticle == null) Measure.aboveTabs else Space.s,
+                    tween(Motion.pageMillis), label = "playerBottom")
+                FloatingRadio(radio,
+                    Modifier.align(Alignment.BottomCenter).windowInsetsPadding(bottomInset)
+                        .padding(horizontal = Space.m)
+                        .offset { IntOffset(0, -playerBottom.roundToPx()) },
+                    playlist, ::openFromFeed)
+            }
             if (menu) ModalBottomSheet(onDismissRequest = { menu = false }, containerColor = c.card) {
                 LazyColumn(Modifier.fillMaxWidth().heightIn(max = 440.dp)) {
+                    if (updateState !is UpdateState.Idle) item("update") {
+                        UpdateBanner(updateState, updateViewModel::downloadAndInstall,
+                            updateViewModel::requestInstallPermission, updateViewModel::dismiss,
+                            Modifier.padding(horizontal = Space.gutter))
+                    }
                     item {
                         SectionRibbon("Saved")
                         if (state.savedArticles.isEmpty()) Text("Bookmark a story to read it here offline.",
@@ -493,17 +531,24 @@ private fun AiBriefApp(viewModel: NewsViewModel, updateViewModel: UpdateViewMode
 }
 
 @Composable
-private fun Masthead(more: () -> Unit, onHome: () -> Unit, onSearch: (() -> Unit)?) {
+private fun Masthead(more: () -> Unit, hasUpdate: Boolean, onHome: () -> Unit, onSearch: () -> Unit) {
     val c = Brief.colors
     Row(Modifier.fillMaxWidth().background(c.paper).padding(horizontal = Space.s, vertical = Space.s),
         verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = more) { Icon(Icons.Outlined.MoreHoriz, "Saved and settings", tint = c.ink) }
+        IconButton(onClick = more) {
+            Box {
+                Icon(Icons.Outlined.MoreHoriz,
+                    if (hasUpdate) "Saved and settings, app update" else "Saved and settings", tint = c.ink)
+                if (hasUpdate) Box(Modifier.align(Alignment.TopEnd).size(Space.s)
+                    .background(c.breakingInk, BriefShapes.pill))
+            }
+        }
         Text("AI Brief", style = Brief.type.wordmark, color = c.ink, textAlign = TextAlign.Center,
             modifier = Modifier.weight(1f).minimumInteractiveComponentSize()
                 .clickable(role = Role.Button, onClickLabel = "Go to latest stories", onClick = onHome))
-        if (onSearch != null) IconButton(onClick = onSearch) {
+        IconButton(onClick = onSearch) {
             Icon(Icons.Outlined.Search, "Search articles", tint = c.ink)
-        } else Spacer(Modifier.width(Space.touch))
+        }
     }
 }
 
@@ -538,23 +583,19 @@ private fun BottomNavigation(
 @Composable
 private fun FeedScreen(
     state: NewsUiState,
-    updateState: UpdateState,
     listState: LazyListState,
     searchShown: Boolean,
     query: String,
     onQueryChange: (String) -> Unit,
     onCloseSearch: () -> Unit,
     onOpenArticle: (NewsArticle) -> Unit,
-    onInstallUpdate: (UpdateManifest) -> Unit,
-    onGrantInstallPermission: () -> Unit,
-    onDismissUpdate: () -> Unit,
     panel: androidx.compose.ui.unit.Dp,
     onRefresh: () -> Unit,
 ) {
     val c = Brief.colors
     val focus = remember { FocusRequester() }
     // The spinner under the finger shows only for a refresh the reader pulled
-    // for; the silent launch and resume refreshes use the masthead button.
+    // for; the launch and resume refreshes stay silent.
     var pulled by remember { mutableStateOf(false) }
     LaunchedEffect(state.isRefreshing, pulled) { if (!state.isRefreshing) pulled = false }
     val pullState = rememberPullToRefreshState()
@@ -599,11 +640,6 @@ private fun FeedScreen(
         }) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = Space.xl + panel)) {
-                item("update") {
-                    Box(Modifier.padding(horizontal = Space.gutter)) {
-                        UpdateBanner(updateState, onInstallUpdate, onGrantInstallPermission, onDismissUpdate)
-                    }
-                }
                 if (searchShown) {
                     item("results-label") {
                         Text("${articles.size} ${if (articles.size == 1) "story" else "stories"}" +
@@ -618,28 +654,30 @@ private fun FeedScreen(
                     }
                 } else {
                     layout.lead?.let { story ->
-                        item("lead-${story.id}") {
+                        item("lead", contentType = "lead") {
                             LeadStory(story) { onOpenArticle(story) }
                         }
                     }
-                    if (layout.latest.isNotEmpty()) item("latest") {
+                    if (layout.latest.isNotEmpty()) item("latest", contentType = "section") {
                         Row(Modifier.fillMaxWidth().padding(start = Space.l, end = Space.l, top = Space.xl, bottom = Space.xs),
                             verticalAlignment = Alignment.CenterVertically) {
                             Text("Latest", style = Brief.type.headlineSmall, color = c.ink,
-                                modifier = Modifier.weight(1f).semantics { heading() })
+                                modifier = Modifier.semantics { heading() })
                             if (state.freshness != com.caceras.aibrief.data.FeedFreshness.LIVE) {
                                 Text(editionLabel(state.freshness, state.lastUpdated, now),
+                                    modifier = Modifier.weight(1f).padding(start = Space.s), textAlign = TextAlign.End,
+                                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                                     style = Brief.type.meta, color = c.inkMuted)
                             }
                         }
                     }
-                    itemsIndexed(layout.latest, key = { _, item -> "story-${item.id}" }) { index, story ->
+                    itemsIndexed(layout.latest, key = { _, item -> "story-${item.id}" },
+                        contentType = { index, _ -> if (index < 2) "illustrated" else "headline" }) { index, story ->
                         RowCard(story, thumbnail = index < 2) { onOpenArticle(story) }
                     }
                 }
                 if (articles.isEmpty()) {
-                    if (state.isLoading) item("loading") { LoadingIndicator() }
-                    else item("empty") {
+                    item("empty") {
                         val copy = emptyFeedCopy(query, NewsCategory.ALL)
                         Column(Modifier.fillMaxWidth().padding(horizontal = Space.xl, vertical = Space.section)) {
                             Text(copy.title, style = Brief.type.headline, color = c.ink)

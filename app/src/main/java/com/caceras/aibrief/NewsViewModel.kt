@@ -23,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -114,6 +115,14 @@ class NewsViewModel(
             // The edition and the reader's own lists are read separately: a stored
             // edition that cannot be read must not leave the shelf looking empty, or
             // the next save would overwrite every saved story on disk.
+            val personal = async(Dispatchers.IO) {
+                try {
+                    Triple(repository.savedArticles(), repository.readStoryIds(), repository.readerTextSize())
+                } catch (error: Exception) {
+                    if (error is CancellationException) throw error
+                    null
+                }
+            }
             try {
                 val initial = withContext(Dispatchers.IO) { repository.initialLoad() }
                 _uiState.value = _uiState.value.copy(
@@ -126,10 +135,7 @@ class NewsViewModel(
                 if (error is CancellationException) throw error
                 _uiState.value = _uiState.value.copy(articles = SeedArticles.create())
             }
-            try {
-                val (saved, read, storedSize) = withContext(Dispatchers.IO) {
-                    Triple(repository.savedArticles(), repository.readStoryIds(), repository.readerTextSize())
-                }
+            personal.await()?.let { (saved, read, storedSize) ->
                 // A size picked while the device copy was loading wins over the stored one.
                 val textSize = if (textSizeChosen) _uiState.value.readerTextSize else storedSize
                 _uiState.value = _uiState.value.copy(
@@ -139,12 +145,9 @@ class NewsViewModel(
                     readIds = mergedReadIds(read, _uiState.value.readIds, historyCleared),
                     readerTextSize = textSize,
                 )
-            } catch (error: Exception) {
-                if (error is CancellationException) throw error
-            } finally {
-                personalLoaded = true
-                _uiState.value = _uiState.value.copy(isLoading = false)
             }
+            personalLoaded = true
+            _uiState.value = _uiState.value.copy(isLoading = false)
             // markRead holds back writes while loading; save any change made in that moment.
             if (historyCleared || _uiState.value.readIds.isNotEmpty()) persistReadHistory()
             loadLatest()

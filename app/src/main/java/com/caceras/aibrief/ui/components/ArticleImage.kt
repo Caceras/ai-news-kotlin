@@ -22,7 +22,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.graphicsLayer
+import com.caceras.aibrief.ui.theme.Motion
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -43,7 +44,6 @@ import java.security.MessageDigest
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.withContext
 
 /**
  * The pixel size a picture is decoded for: the box it fills, rounded up to a
@@ -102,6 +102,12 @@ object ArticleImageCache {
      */
     private val downloads = SingleFlight<String, ByteArray?>(CoroutineScope(SupervisorJob() + Dispatchers.IO))
 
+    // Adjacent models often use the same logo. Share the actual bitmap
+    // decode as well as the download, including when reading APK assets.
+    @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+    private val decodes = SingleFlight<String, DecodedImage?>(
+        CoroutineScope(SupervisorJob() + Dispatchers.IO.limitedParallelism(3)))
+
     /** The size each picture was most recently decoded at, so the first frame can find it. */
     private val latestSize = ConcurrentHashMap<String, DecodeSize>()
 
@@ -143,17 +149,22 @@ object ArticleImageCache {
     }
 
     /** Loads [url] decoded for a box of [size]. */
-    suspend fun load(context: Context, url: String, size: DecodeSize): DecodedImage? = withContext(Dispatchers.IO) {
-        if (url.isBlank()) return@withContext null
+    suspend fun load(context: Context, url: String, size: DecodeSize): DecodedImage? {
+        val app = context.applicationContext
+        return decodes.run(memoryKey(url, size)) { decode(app, url, size) }
+    }
+
+    private suspend fun decode(context: Context, url: String, size: DecodeSize): DecodedImage? {
+        if (url.isBlank()) return null
 
         // 1. Check memory cache (instant 0ms return)
-        memoryCache.get(memoryKey(url, size))?.let { return@withContext it }
+        memoryCache.get(memoryKey(url, size))?.let { return it }
 
         bundledResourceId(url)?.let { id ->
-            return@withContext runCatching { decodeResourceSafely(context, id, size) }.getOrNull()
+            return runCatching { decodeResourceSafely(context, id, size) }.getOrNull()
                 ?.let { DecodedImage(it, size).also { image -> keep(url, image) } }
         }
-        if (!url.startsWith("http")) return@withContext null
+        if (!url.startsWith("http")) return null
 
         // The APK carries published covers under their immutable filenames.
         val prefix = "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/"
@@ -162,7 +173,7 @@ object ArticleImageCache {
             if (name.matches(Regex("""(logos/)?[a-zA-Z0-9_-]+[.](webp|png|jpg)"""))) {
                 runCatching { context.assets.open("covers/$name").use { decodeBytesSafely(it.readBytes(), size) } }
                     .getOrNull()?.let { bitmap ->
-                        return@withContext DecodedImage(bitmap, size).also { keep(url, it) }
+                        return DecodedImage(bitmap, size).also { keep(url, it) }
                     }
             }
         }
@@ -178,14 +189,14 @@ object ArticleImageCache {
                 diskFile.setLastModified(System.currentTimeMillis())
                 val image = DecodedImage(decoded, size)
                 keep(url, image)
-                return@withContext image
+                return image
             } else {
                 runCatching { diskFile.delete() }
             }
         }
 
         // 3. Network fetch, shared with any other box waiting for the same picture
-        return@withContext runCatching {
+        return runCatching {
             val bytes = downloads.run(url) {
                 download(url)?.also { storeOnDisk(diskCacheDir, diskFile, it) }
             } ?: return@runCatching null
@@ -356,8 +367,8 @@ fun AsyncArticleImage(
 
     val context = LocalContext.current
     var image by remember(imageUrl) { mutableStateOf(ArticleImageCache.cached(imageUrl)) }
-    var boxSize by remember { mutableStateOf(IntSize.Zero) }
-    val decodeSize = DecodeSize.forBox(boxSize)
+    var decodeSize by remember { mutableStateOf<DecodeSize?>(null) }
+    var failed by remember(imageUrl) { mutableStateOf(false) }
     val bitmap = image?.bitmap
 
     // Waits for the box to be measured, then decodes for its size. A picture
@@ -365,12 +376,14 @@ fun AsyncArticleImage(
     LaunchedEffect(imageUrl, decodeSize) {
         val wanted = decodeSize ?: return@LaunchedEffect
         if (image?.size?.covers(wanted) == true) return@LaunchedEffect
-        ArticleImageCache.load(context, imageUrl, wanted)?.let { image = it }
+        val loaded = ArticleImageCache.load(context, imageUrl, wanted)
+        if (loaded != null) image = loaded
+        failed = loaded == null && image == null
     }
 
-    val alpha by animateFloatAsState(
+    val opacity by animateFloatAsState(
         targetValue = if (bitmap != null) 1f else 0f,
-        animationSpec = tween(durationMillis = 350, easing = FastOutSlowInEasing),
+        animationSpec = tween(durationMillis = if (fit) 0 else Motion.imageMillis, easing = FastOutSlowInEasing),
         label = "imageCrossfade",
     )
 
@@ -378,25 +391,24 @@ fun AsyncArticleImage(
     Box(
         modifier = modifier
             .then(if (aspectRatio != null) Modifier.fillMaxWidth().aspectRatio(aspectRatio) else Modifier)
-            .onSizeChanged { boxSize = it }
+            .onSizeChanged { decodeSize = DecodeSize.forBox(it) }
             .clip(shape)
             .then(if (fit) Modifier else Modifier.background(Brief.colors.placeholder)),
     ) {
-        // The topic illustration is only composed while the picture is missing or
-        // still fading in. It loads like any picture: decoded off the main thread at
-        // the box's size, and shared by every card of that topic.
-        if (fallbackResource != null && (bitmap == null || alpha < 1f)) {
+        // A topic picture is a fallback, never a temporary frame of a
+        // different illustration while the actual cover is being decoded.
+        if (fallbackResource != null && failed && bitmap == null) {
             AsyncArticleImage(bundledArt(fallbackResource), contentDescription, Modifier.fillMaxSize(),
                 aspectRatio = null)
         }
         bitmap?.let {
             Image(
-                bitmap = it.asImageBitmap(),
+                bitmap = remember(it) { it.asImageBitmap() },
                 contentDescription = contentDescription,
                 contentScale = if (fit) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxSize()
-                    .alpha(alpha),
+                    .graphicsLayer { alpha = opacity },
             )
         }
     }
