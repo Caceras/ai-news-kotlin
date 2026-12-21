@@ -41,7 +41,7 @@
       "publishedAt": "2026-12-21T14:54:54Z",
       "format": "NEWS",
       "title": "Instinct adds Amazon product search",
-      "summary": "Android Authority · Instinct’s AI assistant now finds Amazon items using user preferences, like past recipe searches and budgets.",
+      "summary": "Instinct can put items into an Amazon cart from a conversation in Google Messages. Shoppers still have to open Amazon to pay.",
       "category": "PRODUCTS",
       "author": "AI Brief · Automated",
       "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-0e15a65d62de9a2895a8.webp",
@@ -49,23 +49,23 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Instinct’s AI assistant now finds Amazon products based on user lifestyle, budget, and past recipe searches. Instinct users in the US can access the feature today via iMessage, RCS, and Android/iOS apps."
+          "text": "The arrangement gives the small, invitation-only service access that several much larger rivals lack. According to Bloomberg, as reported by Android Authority, Amazon still blocks shopping agents from Google, Meta and OpenAI."
         },
         {
           "type": "paragraph",
-          "text": "A user asks for a festive holiday dinner for eight under $300; the assistant pulls from past recipe searches and adds table decor. The assistant generates a shopping list with tableware and dishes tailored to the user’s history."
+          "text": "That distinction matters on Android. Google Messages carries the conversation over RCS, but Instinct handles the request. It works with Alexa for Shopping to find products on Amazon."
         },
         {
           "type": "paragraph",
-          "text": "The assistant suggests a holiday meal with festive table settings after recognizing the user’s prior interest in recipes. The assistant connects with Amazon’s shopping features through Amazon’s Alexa for Shopping integration."
+          "text": "In a demonstration, a shopper planning a holiday meal for eight gave the assistant a $300 ceiling and asked for a festive table. Instinct drew on recipes the shopper had looked up earlier, picked dishes and added decorations to the cart."
         },
         {
           "type": "paragraph",
-          "text": "Amazon previously blocked AI shopping tools from Meta, Google, and OpenAI, but now allows Instinct to access its marketplace. Users must still visit Amazon to complete purchases, and ads appear both in the Instinct chat and on Amazon."
+          "text": "Instinct says it can also draw on what it knows about a customer’s preferences and budget when choosing which products to suggest. Shoppers may see advertising both in the conversation and on Amazon. Neither company disclosed the financial terms of the partnership."
         },
         {
           "type": "paragraph",
-          "text": "No checkout is possible within the Instinct chat; final purchase remains on Amazon’s site. Available to all Instinct users in the US via messaging and apps, with no financial terms disclosed by either company."
+          "text": "The service is available to existing Instinct users in the US through iMessage, RCS and the company’s own Android and iOS apps."
         },
         {
           "type": "link",
@@ -73,7 +73,7 @@
           "url": "https://www.androidauthority.com/instinct-amazon-shopping-integration-3748765/"
         }
       ],
-      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6a1372b2ccf2d5b29efc163ababc6ed9.mp3"
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/58a93ca5dc48cb688abe073b17a0de35.mp3"
     },
     {
       "id": "desk-07551904032323b22f38",
