@@ -41,6 +41,41 @@
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/4888c7ae3e6f1c7d94cf3f693824355b.mp3"
     },
     {
+      "id": "desk-router-2026-12-25",
+      "publishedAt": "2026-12-25T13:57:46Z",
+      "format": "RELEASE",
+      "title": "Kimi K3.2 Flash joins OpenRouter",
+      "summary": "MoonshotAI’s Kimi K3.2 Flash accepts text, image, video as input and produces text.",
+      "category": "PRODUCTS",
+      "author": "AI Brief · Automated",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/desk-router-2026-12-25.webp",
+      "imageCredit": "Illustration by AI Brief",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The catalogue identifies this route as moonshotai/kimi-k3.2-flash. That identifier selects the listing when an application sends a request. A model with a similar display name can have a different identifier, price or set of supported inputs."
+        },
+        {
+          "type": "paragraph",
+          "text": "The listing specifies a context window of 1,048,576 tokens. A long conversation can use part of that budget before a new question arrives. The system instructions, earlier exchanges and any documents supplied with the request all take up space."
+        },
+        {
+          "type": "paragraph",
+          "text": "The listed text rates are $0.3 per million input tokens and $1.2 per million output tokens. For example, a request with 10,000 input tokens and a reply of 1,000 tokens would cost $0.0042 at those rates, before any other charges. The example uses the standard rate for uncached text and assumes the entire reply is billed at the output rate."
+        },
+        {
+          "type": "paragraph",
+          "text": "The date on this report records when Kimi K3.2 Flash appeared on OpenRouter. MoonshotAI may have offered access through another service earlier. The linked page shows the current providers for this route and any changes to its limits since the listing appeared."
+        },
+        {
+          "type": "link",
+          "text": "Kimi K3.2 Flash on OpenRouter",
+          "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+        }
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6f8978bb962475850c18d338096a322b.mp3"
+    },
+    {
       "id": "desk-ffc4db7543a2a95299df",
       "publishedAt": "2026-12-24T15:00:00Z",
       "format": "NEWS",
