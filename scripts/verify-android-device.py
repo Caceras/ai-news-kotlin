@@ -263,7 +263,6 @@ try:
     time.sleep(3)
     if visible('Automatic check'):
         raise AssertionError('Deleted posts are still in the forum')
-    checks.append('Posting, replying and deleting in the forum work')
     tab('Latest')
     # Back from a non-home tab returns to the edition.
     require_text('AI Brief')
