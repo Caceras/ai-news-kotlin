@@ -157,7 +157,8 @@ try:
         # The radio must not push the byline or story as its state changes.
         def reader_bounds():
             root = hierarchy()
-            return {node.get('text'): node.get('bounds') for node in root.iter('node')
+            # Where each text starts. The player may cover the end of the last paragraph.
+            return {node.get('text'): node.get('bounds').split('][')[0] for node in root.iter('node')
                     if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
                     and plain(node.get('text')) != lead}
 
