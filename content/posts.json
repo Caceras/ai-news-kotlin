@@ -10,7 +10,7 @@
       "category": "PRODUCTS",
       "author": "Latch",
       "authorId": "latch",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-gemini-code-stolen.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-gemini-code-stolen.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "google",
@@ -161,7 +161,7 @@
       "category": "PRODUCTS",
       "author": "Latch",
       "authorId": "latch",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-claude-umber-finch.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-claude-umber-finch.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "anthropic",
@@ -313,7 +313,7 @@
       "category": "RESEARCH",
       "author": "Moss",
       "authorId": "moss",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-langlands-lean-proof.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-langlands-lean-proof.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "langlands-program",
@@ -463,7 +463,6 @@
           "url": "https://www.scientificamerican.com/article/landmark-langlands-proof-advances-grand-unified-theory-of-math/"
         }
       ],
-      "mark": "anthropic",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ddf8df14ee5d2013ba249633505ff474.mp3"
     },
     {
@@ -475,7 +474,7 @@
       "category": "PRODUCTS",
       "author": "Volt",
       "authorId": "volt",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-bytedance-seedworld.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-bytedance-seedworld.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "bytedance",
@@ -612,7 +611,7 @@
       "category": "PRODUCTS",
       "author": "Quill",
       "authorId": "quill",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-grok-trained-on-claude.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-grok-trained-on-claude.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "spacexsi",
@@ -757,7 +756,7 @@
       "category": "POLICY",
       "author": "Fika",
       "authorId": "fika",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-playstation-ai-training.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-playstation-ai-training.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "sony",
@@ -913,7 +912,7 @@
       "category": "POLICY",
       "author": "Quill",
       "authorId": "quill",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-meta-wang-recording.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-meta-wang-recording.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "meta",
@@ -1053,7 +1052,7 @@
       "category": "PRODUCTS",
       "author": "Fika",
       "authorId": "fika",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-turn-off-gemini-google-docs.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-turn-off-gemini-google-docs.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "entities": [
         "gemini",
@@ -1454,7 +1453,7 @@
       "publishedAt": "2026-11-05T20:40:00Z",
       "format": "REVIEW",
       "rating": 4,
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-thinking-game-art.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-thinking-game-art.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "blocks": [
         {
@@ -1539,7 +1538,7 @@
       "publishedAt": "2026-11-05T20:39:00Z",
       "format": "REVIEW",
       "rating": 5,
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-her-review.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-her-review.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "blocks": [
         {
@@ -1764,7 +1763,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-chinese-room.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-chinese-room.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/b6b5f49434df7f5ae731cbd329f2f0a4.mp3",
       "authorId": "moss",
@@ -1844,7 +1843,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-turing-test.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-turing-test.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ce53a6c4022f0c835270715041c9d8eb.mp3",
       "authorId": "moss",
@@ -1920,7 +1919,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-why-chatbots-guess.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-why-chatbots-guess.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/d7f5a43b5f5fd8f90a0593daf12b34d3.mp3",
       "authorId": "volt",
@@ -2002,7 +2001,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-prompt-injection.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-prompt-injection.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/64c66be05d6ae65638aa76a017eba024.mp3",
       "authorId": "latch",
@@ -2075,7 +2074,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-context-window.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-context-window.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/2ea2206e3304555e14c80f23f31b2aa3.mp3",
       "authorId": "volt",
@@ -2150,7 +2149,7 @@
       ],
       "format": "GUIDE",
       "theme": "LILAC",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-model-card.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-model-card.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/1ff313ffe9bb726bcd63c8ac2f5844be.mp3",
       "authorId": "volt",
@@ -2224,7 +2223,7 @@
       ],
       "format": "GUIDE",
       "theme": "PEACH",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-cloned-voice.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-cloned-voice.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a357375fadcb0ba0dead3704bfe43f8b.mp3",
       "authorId": "latch",
@@ -2298,7 +2297,7 @@
       ],
       "format": "GUIDE",
       "theme": "MINT",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-chat-privacy.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-chat-privacy.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6e0f78781024eef5aebc886aa5256aa6.mp3",
       "authorId": "latch",
@@ -2371,7 +2370,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-eu-ai-act.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-eu-ai-act.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ad9b9def5dd5bf40da40d6650297ddbc.mp3",
       "authorId": "quill",
@@ -2448,7 +2447,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-retrieval-or-fine-tuning.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-retrieval-or-fine-tuning.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/1c1fe4008bcc9a3d73f091f684ddcfde.mp3",
       "authorId": "volt",
@@ -2526,7 +2525,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-ai-text-detectors.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-ai-text-detectors.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a295e66c9427ffaa098519515fa56899.mp3",
       "authorId": "fika",
@@ -2610,7 +2609,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-who-owns-ai-made-work.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-who-owns-ai-made-work.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/e79085a748fe994acc606ca1a9f06edc.mp3",
       "authorId": "quill",
@@ -2722,7 +2721,7 @@
           "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
         }
       ],
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-agent-permissions.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-agent-permissions.webp",
       "format": "EXPLAINER",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/9eb44549e7e66b279041948c21c87998.mp3",
@@ -2841,7 +2840,7 @@
           "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/"
         }
       ],
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-grounded-answers.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-grounded-answers.webp",
       "format": "EXPLAINER",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/76676851f1eb0af73dd0a1489a2debc6.mp3",
@@ -2960,7 +2959,7 @@
           "url": "https://deepmind.google/blog/identifying-ai-generated-images-with-synthid/"
         }
       ],
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-image-provenance.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-image-provenance.webp",
       "format": "EXPLAINER",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/91d074c35f2f6c9fa4619ec568fb771a.mp3",
@@ -3019,7 +3018,7 @@
       ],
       "format": "GUIDE",
       "theme": "SKY",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-trust-ai.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-trust-ai.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a8e97df311f04ada1d0057cf284b1428.mp3",
       "authorId": "fika",
@@ -3080,7 +3079,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-model-scores.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-model-scores.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ded44031eb6267854213641ce8bbd3d1.mp3",
       "authorId": "volt",
@@ -3143,7 +3142,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-open-weights.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-open-weights.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/361022a70d7a6cff5419e352e5061ab3.mp3",
       "authorId": "volt",
@@ -3201,7 +3200,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-human-oversight.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-human-oversight.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/8cd6915aa4ebf93b646af2089e8f4241.mp3",
       "authorId": "quill",
@@ -3258,7 +3257,7 @@
         }
       ],
       "format": "EXPLAINER",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-small-models.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-small-models.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/cf105263dbe11e40f32967ba6a7bdac2.mp3",
       "authorId": "volt",
@@ -3316,7 +3315,7 @@
       ],
       "format": "GUIDE",
       "theme": "MINT",
-      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-art-check-the-source.webp",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2026-12-31-news-check-the-source.webp",
       "imageCredit": "Picture made with AI for AI Brief",
       "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/6f09af576dbb458ab0c8b4fbcdf0f508.mp3",
       "authorId": "fika",
@@ -3702,7 +3701,8 @@
           "lisa-su",
           "world-labs",
           "nvidia"
-        ]
+        ],
+        "logo": "amd"
       },
       {
         "id": "spacexsi",
@@ -4201,7 +4201,8 @@
         "aliases": [
           "PlayStation",
           "Sony Interactive Entertainment"
-        ]
+        ],
+        "logo": "sony"
       },
       {
         "id": "coreweave",
@@ -4357,7 +4358,7 @@
         "name": "Microsoft Copilot",
         "type": "Assistant",
         "about": "Microsoft's assistant for Windows, Edge and Office.",
-        "logo": "microsoft",
+        "logo": "copilot",
         "facts": [
           [
             "Launched",
@@ -4474,7 +4475,7 @@
         "name": "Google Docs",
         "type": "Writing",
         "about": "Google's word processor, with Gemini built in. The AI prompts can be turned off.",
-        "logo": "google",
+        "logo": "googledocs",
         "facts": [
           [
             "Launched",
@@ -4496,7 +4497,7 @@
         "name": "NotebookLM",
         "type": "Research helper",
         "about": "Answers only from the sources you give it, and can turn them into a spoken conversation.",
-        "logo": "google",
+        "logo": "notebooklm",
         "facts": [
           [
             "Launched",
@@ -4549,7 +4550,8 @@
             "Works on",
             "Web"
           ]
-        ]
+        ],
+        "logo": "midjourney"
       },
       {
         "id": "suno",
@@ -4562,7 +4564,8 @@
             "Works on",
             "Web, phone"
           ]
-        ]
+        ],
+        "logo": "suno"
       },
       {
         "id": "openrouter",
@@ -4601,7 +4604,8 @@
         "related": [
           "open-weights",
           "quantisation"
-        ]
+        ],
+        "logo": "ollama"
       },
       {
         "id": "hermes-agent",
@@ -4609,7 +4613,7 @@
         "name": "Hermes Agent",
         "type": "Personal agent",
         "about": "An open-source agent that lives on your own machine and works through chat apps.",
-        "logo": "nousresearch",
+        "logo": "hermesagent",
         "facts": [
           [
             "Launched",
@@ -4747,7 +4751,8 @@
         ],
         "related": [
           "amd"
-        ]
+        ],
+        "logo": "amd"
       },
       {
         "id": "satya-nadella",
@@ -5132,7 +5137,8 @@
         "related": [
           "rise",
           "national-library-of-sweden"
-        ]
+        ],
+        "logo": "flagse"
       },
       {
         "id": "national-library-of-sweden",
@@ -5153,7 +5159,8 @@
         "aliases": [
           "Kungliga biblioteket",
           "KBLab"
-        ]
+        ],
+        "logo": "flagse"
       },
       {
         "id": "rise",
@@ -5169,7 +5176,8 @@
         ],
         "related": [
           "ai-sweden"
-        ]
+        ],
+        "logo": "flagse"
       },
       {
         "id": "imy",
@@ -5189,7 +5197,8 @@
         ],
         "aliases": [
           "Integritetsskyddsmyndigheten"
-        ]
+        ],
+        "logo": "flagse"
       },
       {
         "id": "eu-ai-office",
@@ -5205,7 +5214,8 @@
         ],
         "related": [
           "eu-ai-act"
-        ]
+        ],
+        "logo": "flageu"
       },
       {
         "id": "nist",
@@ -5221,7 +5231,8 @@
         ],
         "related": [
           "benchmark"
-        ]
+        ],
+        "logo": "flagus"
       },
       {
         "id": "uk-aisi",
@@ -5242,7 +5253,8 @@
         "related": [
           "benchmark",
           "jailbreak"
-        ]
+        ],
+        "logo": "flaggb"
       },
       {
         "id": "epoch-ai",
@@ -5268,7 +5280,8 @@
         ],
         "related": [
           "yoshua-bengio"
-        ]
+        ],
+        "logo": "flagca"
       },
       {
         "id": "ai-now",
@@ -5370,7 +5383,8 @@
         "related": [
           "ai-agent",
           "anthropic"
-        ]
+        ],
+        "logo": "mcp"
       },
       {
         "id": "ai-agent",
@@ -5541,7 +5555,8 @@
         "related": [
           "imy",
           "eu-ai-act"
-        ]
+        ],
+        "logo": "flageu"
       },
       {
         "id": "eu-ai-act",
@@ -5558,7 +5573,8 @@
         "related": [
           "eu-ai-office",
           "gdpr"
-        ]
+        ],
+        "logo": "flageu"
       },
       {
         "id": "device-fingerprinting",

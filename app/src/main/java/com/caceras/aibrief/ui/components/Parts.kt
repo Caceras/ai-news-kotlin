@@ -1,6 +1,7 @@
 package com.caceras.aibrief.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -19,10 +20,16 @@ import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
@@ -36,14 +43,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.ImeAction
 import com.caceras.aibrief.ui.theme.Brief
+import com.caceras.aibrief.ui.theme.BriefShapes
 import com.caceras.aibrief.ui.theme.Measure
 import com.caceras.aibrief.ui.theme.Space
 
@@ -82,13 +95,47 @@ fun <T> TabStrip(options: List<T>, selected: T, label: (T) -> String, onSelect: 
                 Box(Modifier.selectable(chosen, role = Role.Tab) { onSelect(option) }.heightIn(min = Space.touch)
                     .padding(horizontal = Space.s).drawBehind {
                         val line = Space.xxs.toPx()
-                        if (chosen) drawRect(c.ink, Offset(0f, size.height - line), Size(size.width, line))
+                        if (chosen) drawRect(c.brandInk, Offset(0f, size.height - line), Size(size.width, line))
                     }, contentAlignment = Alignment.Center) {
-                    Text(label(option), style = Brief.type.button, color = if (chosen) c.ink else c.inkMuted, maxLines = 1)
+                    Text(label(option), style = Brief.type.button, color = if (chosen) c.brandInk else c.inkMuted, maxLines = 1)
                 }
             }
         }
         Rule()
+    }
+}
+
+/** An open search field, always in the same place under the tabs. */
+@Composable
+fun SearchField(query: String, label: String, onChange: (String) -> Unit) {
+    val c = Brief.colors
+    val keyboard = LocalSoftwareKeyboardController.current
+    BasicTextField(query, onChange, singleLine = true, textStyle = Brief.type.deck.copy(color = c.ink), cursorBrush = SolidColor(c.ink),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
+        modifier = Modifier.column().padding(horizontal = Space.l, vertical = Space.m).semantics { contentDescription = label },
+        decorationBox = { field ->
+            Row(Modifier.fillMaxWidth().background(c.field, BriefShapes.button).border(Space.hairline, c.rule, BriefShapes.button)
+                .heightIn(min = Space.touch).padding(start = Space.m), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Outlined.Search, null, tint = c.inkMuted)
+                Spacer(Modifier.width(Space.s))
+                Box(Modifier.weight(1f)) {
+                    if (query.isEmpty()) Text(label, style = Brief.type.deck, color = c.inkMuted, modifier = Modifier.clearAndSetSemantics { })
+                    field()
+                }
+                if (query.isNotEmpty()) IconButton(onClick = { onChange("") }) { Icon(Icons.Outlined.Close, "Clear search", tint = c.inkMuted) }
+            }
+        })
+}
+
+/** The one main thing a tab lets you do, such as starting a thread. */
+@Composable
+fun MainButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    val c = Brief.colors
+    Row(modifier.minimumInteractiveComponentSize().clip(BriefShapes.button).background(c.brand).clickable(role = Role.Button, onClick = onClick)
+        .padding(horizontal = Space.m, vertical = Space.s), verticalAlignment = Alignment.CenterVertically) {
+        Icon(Icons.Outlined.Add, null, tint = c.onBrand)
+        Spacer(Modifier.width(Space.xs))
+        Text(label, style = Brief.type.button, color = c.onBrand, maxLines = 1)
     }
 }
 
@@ -123,8 +170,10 @@ internal fun EntryRow(
     mark: @Composable () -> Unit,
     rank: Int? = null,
     value: String? = null,
-    /** Zero to one, drawn as a thin bar under the words. */
+    /** Zero to one, drawn as a bar under the name. */
     bar: Float? = null,
+    /** The small logo of the maker, before the words under the name. */
+    detailMark: (@Composable () -> Unit)? = null,
 ) {
     val c = Brief.colors
     Column(Modifier.column().clickable(role = Role.Button, onClick = onClick).padding(horizontal = Space.l)) {
@@ -134,11 +183,14 @@ internal fun EntryRow(
             Spacer(Modifier.width(Space.m))
             Column(Modifier.weight(1f)) {
                 Text(name, style = Brief.type.rowTitle, color = c.ink)
-                if (detail.isNotBlank()) Text(detail, style = Brief.type.meta, color = c.inkMuted)
+                if (detail.isNotBlank()) Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (detailMark != null) { detailMark(); Spacer(Modifier.width(Space.xs)) }
+                    Text(detail, style = Brief.type.meta, color = c.inkMuted)
+                }
                 if (bar != null) {
-                    Spacer(Modifier.height(Space.xs))
-                    Box(Modifier.fillMaxWidth().height(Space.xs).background(c.rule)) {
-                        Box(Modifier.fillMaxWidth(bar.coerceIn(0f, 1f)).height(Space.xs).background(c.inkMuted))
+                    Spacer(Modifier.height(Space.s))
+                    Box(Modifier.fillMaxWidth().height(Space.s).background(c.rule, BriefShapes.thumb)) {
+                        Box(Modifier.fillMaxWidth(bar.coerceIn(0f, 1f)).height(Space.s).background(c.bar, BriefShapes.thumb))
                     }
                 }
             }

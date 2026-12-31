@@ -157,8 +157,9 @@ def check(path, now, past, authors, known):
                 summary=head["summary"], category=head["category"], author=authors[head["author"]]["name"], authorId=head["author"],
                 imageUrl=f"{RAW}{now:%Y-%m-%d}-{head['slug']}.webp", imageCredit=head.get("credit", CREDIT), entities=entities,
                 blocks=blocks)
-    # The first company or tool in the story lends its logo to the headline.
-    mark = next((known[e]["logo"] for e in entities if e in known and known[e].get("logo")), None)
+    # The app sets a logo before every company it knows in a headline. This is the one for older versions
+    # and for a name the app does not know yet, so the headline has to say the name.
+    mark = next((known[e]["logo"] for e in entities if e in known and known[e].get("logo") and known[e].get("name", e) in head["title"]), None)
     if mark:
         post["mark"] = mark
     if head["format"] == "REVIEW":

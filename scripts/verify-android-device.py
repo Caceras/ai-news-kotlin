@@ -33,10 +33,15 @@ def hierarchy():
     return ET.fromstring(raw)
 
 
+def plain(text):
+    """A headline's words. A logo between them reads as a space and a no-break space."""
+    return ' '.join(text.split())
+
+
 def visible(needle, root=None):
     root = hierarchy() if root is None else root
     return [node for node in root.iter('node')
-            if needle in (node.get('text', '') + ' ' + node.get('content-desc', ''))
+            if needle in plain(node.get('text', '')) + ' ' + node.get('content-desc', '')
             and node.get('bounds', '[0,0][0,0]') != '[0,0][0,0]']
 
 
@@ -54,7 +59,7 @@ def tap(needle):
     if not candidates:
         raise AssertionError('Cannot tap: ' + needle)
     # The exact words win over a longer text that contains them.
-    exact = [n for n in candidates if needle in (n.get('text'), n.get('content-desc'))]
+    exact = [n for n in candidates if needle in (plain(n.get('text', '')), n.get('content-desc'))]
     candidates = exact or candidates
     node = next((n for n in candidates if n.get('clickable') == 'true'), candidates[0])
     x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
@@ -130,7 +135,7 @@ try:
     with zipfile.ZipFile(candidate) as apk:
         titles = {p['title'] for p in json.loads(apk.read('assets/posts.json'))['posts']}
     # A logo before the headline reads as a space.
-    lead = next(t.strip() for t in texts if t.strip() in titles)
+    lead = next(plain(t) for t in texts if plain(t) in titles)
     require_text('AI Brief')
     scroll_until('Offline edition')
     scroll_until(lead, reverse=True)
@@ -155,7 +160,7 @@ try:
             root = hierarchy()
             return {node.get('text'): node.get('bounds') for node in root.iter('node')
                     if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
-                    and node.get('text').strip() != lead}
+                    and plain(node.get('text')) != lead}
 
         before_audio = reader_bounds()
         tap('Listen')
@@ -233,7 +238,7 @@ try:
     if visible("Couldn't reach the forum"):
         raise AssertionError('No answer from the forum')
     capture('06-forum')
-    tap('Start a discussion')
+    tap('New thread')
     write(0, 'Automatic check')
     write(1, 'Deleted in a moment')
     capture('06-compose')
@@ -251,7 +256,7 @@ try:
     require_text('And a reply')
     capture('06-discussion')
     for _ in range(3):
-        if visible('Start a discussion'):
+        if visible('New thread'):
             break
         back()
     require_text('Automatic check')

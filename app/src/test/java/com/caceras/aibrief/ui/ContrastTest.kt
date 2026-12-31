@@ -29,6 +29,7 @@ class ContrastTest {
             put("ink on $name", c.ink to surface)
             put("inkMuted on $name", c.inkMuted to surface)
             put("accent on $name", c.accent to surface)
+            put("brandInk on $name", c.brandInk to surface)
             put("breakingInk on $name", c.breakingInk to surface)
             put("opinionInk on $name", c.opinionInk to surface)
         }
@@ -42,6 +43,9 @@ class ContrastTest {
         put("mastheadAction on masthead", c.mastheadAction to c.masthead)
         put("opinionAccent on masthead", c.opinionAccent to c.masthead)
         put("onMasthead on ribbonLabel", c.onMasthead to c.ribbonLabel)
+        put("onBrand on brand", c.onBrand to c.brand)
+        put("inkMuted on field", c.inkMuted to c.field)
+        put("ink on field", c.ink to c.field)
         put("onAccent on accent", c.onAccent to c.accent)
         put("onBreaking on breaking", c.onBreaking to c.breaking)
         put("breaking ribbon title", c.onMasthead to c.masthead)

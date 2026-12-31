@@ -83,7 +83,12 @@ class Snaps {
         paparazzi.snapshot("models") { Tab(NavTab.DIRECTORY) }
         snapshotModality = "IMAGE"
         paparazzi.snapshot("images") { Tab(NavTab.DIRECTORY) }
-        snapshotSection = null; snapshotModality = null
+        snapshotModality = null
+        listOf("TOOLS", "PEOPLE", "CONCEPTS", "ORGANISATIONS").forEach { part ->
+            snapshotSection = part
+            paparazzi.snapshot(part.lowercase()) { Tab(NavTab.DIRECTORY) }
+        }
+        snapshotSection = null
     }
     @Test fun directoryDark() { dark(); snapshotSection = "MODELS"; paparazzi.snapshot { Tab(NavTab.DIRECTORY) }; snapshotSection = null }
     private fun entry(id: String) = paparazzi.snapshot(id.replace('/', '-')) {

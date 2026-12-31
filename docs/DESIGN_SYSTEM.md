@@ -6,7 +6,7 @@ Nothing on a screen that the reader does not need there. When in doubt, leave it
 
 ## Reading order
 
-A centered wordmark and search open a single column. Show one 16:10 picture and the lead headline, then every other story by date: picture on the left, headline, and one quiet line with the kind of story and the date. A small logo of whoever the story is about sits before the headline. Omit reading times. Every story appears once, and the whole row is tappable. Sponsored and unconfirmed items stay out of the lead. A breaking story takes priority for 24 hours, then loses its flag.
+A centered wordmark and search open a single column. Show one 16:10 picture and the lead headline, then every other story by date: picture on the left, headline, and one quiet line with the kind of story and the date. Every company or tool a headline names has its logo right before the name, up to three (`HeadlineMarks.kt`). Omit reading times. Every story appears once, and the whole row is tappable. Sponsored and unconfirmed items stay out of the lead. A breaking story takes priority for 24 hours, then loses its flag.
 
 All story formats share a reader. One row contains Back, the story type and Listen. It scrolls away with the headline and the writer. After the text come the sources, what the story is about, comments and one Up next story. The active player floats above the bottom edge across articles and tabs. Preserve rating, sponsorship, opinion and uncertainty disclosures.
 
@@ -14,9 +14,13 @@ All story formats share a reader. One row contains Back, the story type and List
 
 Latest, Directory and Forum, with icon and word. Every page opened on top of a tab goes on one stack, so Back always returns one step, with the scroll position kept (`Routes.kt`).
 
-The directory has one strip of kinds. Models add two choices, kind of output and order, and an information button that explains the number. Never show two numbers in one row. An entry's page is always in the same order: name, two sentences, facts, models, related, stories, discussions. People get the initials or the logo of their company, never a photo.
+The owner's example screens are in `docs/design/references`. Compare with them before changing a list.
 
-The forum has one strip and one button. A row is a face, a title and one quiet line. Faces are pixel creatures drawn from the member's id. The name is asked for once, when somebody posts for the first time.
+The chosen tab and a screen's one main button are the house red (`brandInk`, `brand`). Nothing else is.
+
+The directory has one strip of kinds, then an open search field that searches the chosen kind, then the number of entries. A tool or a person has the company's small logo in the line under the name, and an idea has a line icon (`ConceptIcons.kt`). In a ranking a row is place, logo, name, bar and figure, and equal figures share a place. Models add two choices, kind of output and order, and an information button that explains the number. Never show two numbers in one row. An entry's page is always in the same order: name, two sentences, facts, models, related, stories, discussions. People get their initials on a colour, never a photo: we hold no licensed portraits.
+
+The forum has one strip, one search field and one button. A row is a face, a title and one quiet line. Faces are pixel creatures drawn from the member's id. The name is asked for once, when somebody posts for the first time.
 
 Never use boxes or cards with a coloured left edge.
 

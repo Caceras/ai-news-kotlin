@@ -74,4 +74,15 @@ class DirectoryIndexTest {
         assertTrue(models.isNotEmpty())
         assertTrue(index.search("zzzz").first.isEmpty())
     }
+
+    @Test fun equalFiguresShareAPlace() = assertEquals(listOf(1, 2, 3, 4, 4, 6), sharedPlaces(listOf("65", "62", "61", "59", "59", "55")))
+
+    @Test fun everyLogoInTheDirectoryIsBundled() = index.entities.mapNotNull { it.logo }.distinct().forEach {
+        assertTrue("No logo file for $it", File("../content/media/logos/$it.png").exists() || File("../content/media/logos/$it.jpg").exists())
+    }
+
+    @Test fun toolsAndPeopleKnowTheirCompany() {
+        assertEquals("openai", index.companyOf(index.entity("chatgpt")!!)?.id)
+        assertEquals("anthropic", index.companyOf(index.entity("dario-amodei")!!)?.id)
+    }
 }

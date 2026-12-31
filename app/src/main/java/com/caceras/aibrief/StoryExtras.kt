@@ -32,7 +32,7 @@ internal fun LazyListScope.storySubjects(article: NewsArticle, index: DirectoryI
     if (known.isEmpty()) return
     item("subjects") { PartHeading("In this story") }
     items(known, key = { "subject-$it" }) { id ->
-        index.entity(id)?.let { EntityEntry(it, open) } ?: index.model(id)?.let { ModelEntry(it, null, null, null, open) }
+        index.entity(id)?.let { EntityEntry(it, index, open) } ?: index.model(id)?.let { ModelEntry(it, null, null, null, open) }
     }
 }
 

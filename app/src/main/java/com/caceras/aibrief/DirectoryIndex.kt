@@ -145,6 +145,9 @@ internal class DirectoryIndex(extras: EditionExtras) {
     fun nameOf(id: String): String? = byId[id]?.name ?: modelById[id]?.name
     fun logoOf(id: String): String? = byId[id]?.logo ?: modelById[id]?.mark
     fun makerOf(model: ModelCard): Entity? = makers[plain(model.maker)]
+    /** The company behind a tool or a person, for the small logo under the name. */
+    fun companyOf(entity: Entity): Entity? =
+        if (entity.kind == EntityKind.COMPANY) null else entity.related.firstNotNullOfOrNull { id -> byId[id]?.takeIf { it.kind == EntityKind.COMPANY } }
     fun related(id: String): List<Entity> = links[id].orEmpty().mapNotNull(byId::get)
 
     /** A company's models, measured ones first and then the newest. */

@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -15,6 +16,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import com.caceras.aibrief.data.PixelArt
@@ -42,6 +44,23 @@ internal fun LogoMark(logo: String?, name: String, side: Dp = Measure.mark, roun
     } else Box(Modifier.size(side).clip(shape).background(Brief.colors.onImage)
         .padding(if (side < Measure.mark) Space.hairline else Space.xs), contentAlignment = Alignment.Center) {
         AsyncArticleImage(logoUrl(logo), null, Modifier.fillMaxSize(), aspectRatio = null, fit = true, fixedSide = side)
+    }
+}
+
+/** A person: initials on a colour of their own. We hold no licensed portraits and never draw a real face. */
+@Composable
+internal fun PersonMark(name: String, side: Dp = Measure.mark) {
+    Box(Modifier.size(side).background(Faces.backgrounds[Math.floorMod(name.hashCode(), Faces.backgrounds.size)], BriefShapes.round)
+        .clearAndSetSemantics { }, contentAlignment = Alignment.Center) {
+        Text(initials(name), style = if (side > Measure.mark) Brief.type.headline else Brief.type.button, color = Faces.initials)
+    }
+}
+
+/** An idea has no logo, so it gets a plain line icon. */
+@Composable
+internal fun IconMark(icon: ImageVector, side: Dp = Measure.mark) {
+    Box(Modifier.size(side).background(Brief.colors.field, BriefShapes.button), contentAlignment = Alignment.Center) {
+        Icon(icon, null, Modifier.size(side * 0.6f), tint = Brief.colors.inkMuted)
     }
 }
 
