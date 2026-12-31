@@ -157,10 +157,18 @@ try:
         # The radio must not push the byline or story as its state changes.
         def reader_bounds():
             root = hierarchy()
-            # Where each text starts. The player may cover the end of the last paragraph.
-            return {node.get('text'): node.get('bounds').split('][')[0] for node in root.iter('node')
-                    if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
-                    and plain(node.get('text')) != lead}
+            boxes = {}
+            # Text under the floating player is partly hidden, which is not the same as moved.
+            player = [int(re.findall(r'\d+', n.get('bounds'))[1]) for n in visible('Close player', root)]
+            floor = min(player) - 40 if player else 10 ** 6
+            for node in root.iter('node'):
+                text = plain(node.get('text', ''))
+                if not text or text in ('Listen', 'Retry', 'Pause', 'Play') or text == lead:
+                    continue
+                x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
+                if y2 < floor:
+                    boxes[text] = (x1, y1)
+            return boxes
 
         before_audio = reader_bounds()
         tap('Listen')
