@@ -126,7 +126,8 @@ try:
         raise AssertionError('Reading estimates must stay hidden')
     with zipfile.ZipFile(candidate) as apk:
         titles = {p['title'] for p in json.loads(apk.read('assets/posts.json'))['posts']}
-    lead = next(t for t in texts if t in titles)
+    # A logo before the headline reads as a space.
+    lead = next(t.strip() for t in texts if t.strip() in titles)
     require_text('AI Brief')
     scroll_until('Offline edition')
     scroll_until(lead, reverse=True)
@@ -151,7 +152,7 @@ try:
             root = hierarchy()
             return {node.get('text'): node.get('bounds') for node in root.iter('node')
                     if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
-                    and node.get('text') != lead}
+                    and node.get('text').strip() != lead}
 
         before_audio = reader_bounds()
         tap('Listen')
@@ -315,6 +316,9 @@ try:
         'android_sdk':adb('shell','getprop','ro.build.version.sdk').strip(),
         'page_size':adb('shell','getconf','PAGESIZE').strip(),
         'dark_mode_verified': dark_mode_verified},indent=2)+'\n')
+except Exception:
+    capture('failure')
+    raise
 finally:
     OUT.joinpath('android-runtime.log').write_text(adb('logcat','-d','-s','AndroidRuntime:E'))
     if not OUT.joinpath('result.json').exists():
