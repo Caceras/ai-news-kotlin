@@ -1,7 +1,9 @@
 package com.caceras.aibrief.ui.components
 
 import android.text.format.DateFormat
+import com.caceras.aibrief.data.Author
 import com.caceras.aibrief.data.PostBlock
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -65,11 +67,11 @@ internal fun Instant.readerTime(use24Hour: Boolean, zone: ZoneId = ZoneId.system
 private fun use24HourClock(): Boolean = DateFormat.is24HourFormat(LocalContext.current)
 
 /**
- * "By Name · March 4, 2026 · Updated Mar 5, 14:05". An update
- * stamp that is not later than publication says nothing and is left out.
+ * "March 4, 2026 · Updated Mar 5, 14:05", with the name first when the writer has no page. An
+ * update stamp that is not later than publication says nothing and is left out.
  */
-fun NewsArticle.bylineText(use24Hour: Boolean = true, zone: ZoneId = ZoneId.systemDefault()): String = listOfNotNull(
-    author?.let { if (it == "AI Brief · Automated") "Automated brief" else "By $it" } ?: source,
+fun NewsArticle.bylineText(use24Hour: Boolean = true, zone: ZoneId = ZoneId.systemDefault(), named: Boolean = true): String = listOfNotNull(
+    (author?.let { "By $it" } ?: source).takeIf { named },
     publishedAt.readerDate(zone),
     updatedAt?.takeIf { it.isAfter(publishedAt) }?.let { "Updated ${it.readerTime(use24Hour, zone)}" },
 ).joinToString(" · ")
@@ -87,6 +89,13 @@ fun ArticleReader(
     /** The story offered after this one, opened through [onOpenArticle]; hidden when null. */
     upNext: NewsArticle? = null,
     listState: LazyListState = rememberLazyListState(),
+    /** The writer's own page data, when they have one. */
+    writer: Author? = null,
+    onOpenWriter: (String) -> Unit = {},
+    /** Directory entries this story is about, drawn by the caller. */
+    subjects: LazyListScope.() -> Unit = {},
+    /** The first comments and the way in to the discussion, drawn by the caller. */
+    discussion: LazyListScope.() -> Unit = {},
 ) {
     val c = Brief.colors
     val blocks = remember(article) { article.readerBlocks() }
@@ -111,13 +120,21 @@ fun ArticleReader(
                 Column(Modifier.fillMaxWidth().padding(horizontal = Space.l)) {
                     Spacer(Modifier.height(Space.m))
                     Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
-                    Spacer(Modifier.height(Space.s))
-                    Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
+                    Spacer(Modifier.height(Space.m))
+                    if (writer == null) Text(article.bylineText(use24HourClock()), style = Brief.type.meta, color = c.inkMuted)
+                    else Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClickLabel = "About ${writer.name}") { onOpenWriter(writer.id) }
+                        .padding(vertical = Space.xs), verticalAlignment = Alignment.CenterVertically) {
+                        PixelPortrait(writer.portrait)
+                        Column(Modifier.padding(start = Space.m)) {
+                            Text(writer.name, style = Brief.type.button, color = c.ink)
+                            Text("AI writer · " + article.bylineText(use24HourClock(), named = false), style = Brief.type.meta, color = c.inkMuted)
+                        }
+                    }
                     if (article.format == StoryFormat.OPINION)
                         Text("The views in this column are the author’s own.", style = Brief.type.meta, color = c.inkMuted)
                     Spacer(Modifier.height(Space.gutter))
                     Collage(article, Modifier.clip(BriefShapes.button))
-                    (article.imageCredit?.takeUnless { it == "Illustration by AI Brief" }
+                    (article.imageCredit?.takeUnless { it == "Illustration by AI Brief" || it.startsWith("Illustration: AI Brief") }
                         ?: "AI-generated editorial illustration".takeIf { article.imageUrl == null })?.let {
                         Text(it, style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(top = Space.xs))
                     }
@@ -150,11 +167,12 @@ fun ArticleReader(
         if (article.series != null && seriesParts.size > 1) item("series") {
             SeriesContents(article, seriesParts, onOpenArticle)
         }
+        subjects()
+        discussion()
         if (upNext != null) item("upNext") {
-            Column(Modifier.readingMeasure().padding(top = Space.l)) {
-                Text("Up next", style = Brief.type.headlineSmall, color = c.ink,
-                    modifier = Modifier.padding(horizontal = Space.l).semantics { heading() })
-                RowCard(upNext, thumbnail = false, divider = false) { onOpenArticle(upNext) }
+            Column(Modifier.readingMeasure()) {
+                PartHeading("Up next")
+                RowCard(upNext, thumbnail = true, divider = false) { onOpenArticle(upNext) }
             }
         }
     }

@@ -48,18 +48,19 @@ def verify_track(post, rendered):
 
 def changed_posts(previous, current):
     prior = {p['id']:p for p in previous['posts']}
-    return [p for p in current['posts'] if p['id'].startswith('desk-') and p != prior.get(p['id'])]
+    return [p for p in current['posts'] if p != prior.get(p['id'])]
 
 
 def cover(post):
+    """The cover as committed, or None for a story whose picture is hosted elsewhere."""
     from PIL import Image
-    path = Path('content/media') / (post['id']+'.webp')
-    if post.get('imageUrl') != PUBLIC+'media/'+path.name:
-        raise ValueError('Unexpected illustration URL')
+    if not post.get('imageUrl','').startswith(PUBLIC+'media/'):
+        return None
+    path = Path('content/media') / post['imageUrl'].rsplit('/',1)[1]
     with Image.open(path) as im:
         im.load()
-        if im.format != 'WEBP' or im.size != (1120,700):
-            raise ValueError('Invalid generated cover')
+        if im.format != 'WEBP' or im.width < 1000:
+            raise ValueError('Invalid cover '+path.name)
     return path.read_bytes()
 
 
@@ -75,7 +76,7 @@ def verify_public(posts, expected=None):
         if live.get(post['id']) != post:
             raise ValueError('Waiting for current edition')
         local = cover(post)
-        if read_public(post['imageUrl'], len(local)) != local:
+        if local and read_public(post['imageUrl'], len(local)) != local:
             raise ValueError('Public cover differs from generated file')
 
 
@@ -91,11 +92,10 @@ def main():
             cover(post)
             if not post.get('audioUrl','').endswith('/'+digest(post)+'.mp3'):
                 raise ValueError('Missing or outdated narration')
-        print('New or revised reports ready for delivery',len(changed))
+        print('New or revised stories ready for delivery',len(changed))
         return
     # A retry following a failed post-push check may have no further changes.
-    recent = sorted((p for p in edition['posts'] if p['id'].startswith('desk-')),
-                    key=lambda p:p.get('updatedAt') or p['publishedAt'], reverse=True)[:2]
+    recent = sorted(edition['posts'], key=lambda p:p.get('updatedAt') or p['publishedAt'], reverse=True)[:2]
     targets = changed or recent
     for attempt in range(24):
         try:
@@ -107,9 +107,9 @@ def main():
             print('Checking feed propagation',attempt+1,type(err).__name__,flush=True)
             time.sleep(20)
     print('Public edition matches',len(edition['posts']),'posts',flush=True)
-    lines = [f'### {len(changed)} new or revised automated stories']
+    lines = [f'### {len(changed)} new or revised stories']
     if not changed:
-        lines.append('No new automated reports in this cycle.')
+        lines.append('Nothing new.')
     for post in changed:
         lines.append(f"- `{post['id']}` · [Cover]({post['imageUrl']}) · [Kokoro]({post['audioUrl']})")
     print('\n'.join(lines))

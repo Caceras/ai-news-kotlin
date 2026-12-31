@@ -36,12 +36,12 @@ def script(post):
         elif block['type'] == 'bullets':
             paragraphs.extend(block['items'])
     for line in paragraphs:
-        line = re.sub(r'https?://\S+', '', line).replace('→', ' to ').replace('\u0336', '')
+        line = re.sub(r'https?://\S+', '', line).replace('**', '').replace('→', ' to ').replace('\u0336', '')
         # eSpeak weakens a standalone A to a schwa. Keep AI as one initialism.
         line = re.sub(r'\bOpenAI\b', 'Open AI', line)
         line = re.sub(r'\bOpenRouter\b', 'Open Router', line)
         line = re.sub(r'\bDenis Villeneuve\b', 'Dennee Veel-nuv', line)
-        if post.get('id','').startswith('desk-'):
+        if post.get('id','') >= '2026-12-29':  # Older recordings keep the script they were made from.
             line = MONTH_DAY.sub(lambda m: m[1]+' '+DAYS[int(m[2])], line)
         line = re.sub(r'\bTimothée Chalamet\b', 'Timothy Shal-uh-may', line)
         line = re.sub(r'\bChalamet\b', 'Shal-uh-may', line)

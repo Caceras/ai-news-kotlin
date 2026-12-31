@@ -1,0 +1,2147 @@
+[
+ {
+  "id": "openai",
+  "kind": "company",
+  "name": "OpenAI",
+  "type": "AI lab",
+  "about": "Makes ChatGPT and the GPT family of models. It began as a non-profit research lab and is now a public benefit corporation.",
+  "logo": "openai",
+  "facts": [
+   [
+    "Founded",
+    "2015"
+   ],
+   [
+    "Based in",
+    "San Francisco"
+   ]
+  ],
+  "related": [
+   "chatgpt",
+   "sam-altman",
+   "jakub-pachocki",
+   "microsoft"
+  ]
+ },
+ {
+  "id": "anthropic",
+  "kind": "company",
+  "name": "Anthropic",
+  "type": "AI lab",
+  "about": "Makes the Claude models. It was started by former OpenAI employees with a focus on safety, and went public in November 2026.",
+  "logo": "anthropic",
+  "facts": [
+   [
+    "Founded",
+    "2021"
+   ],
+   [
+    "Based in",
+    "San Francisco"
+   ]
+  ],
+  "related": [
+   "claude",
+   "claude-code",
+   "dario-amodei",
+   "andrej-karpathy"
+  ]
+ },
+ {
+  "id": "google",
+  "kind": "company",
+  "name": "Google",
+  "type": "Search and AI",
+  "about": "Runs the largest search engine and puts its Gemini models into search, Android, Docs and more. Owned by Alphabet.",
+  "logo": "google",
+  "facts": [
+   [
+    "Founded",
+    "1998"
+   ],
+   [
+    "Based in",
+    "Mountain View"
+   ],
+   [
+    "Owner",
+    "Alphabet"
+   ]
+  ],
+  "related": [
+   "gemini",
+   "google-deepmind",
+   "google-docs",
+   "notebooklm",
+   "sundar-pichai",
+   "nano-banana"
+  ]
+ },
+ {
+  "id": "google-deepmind",
+  "kind": "company",
+  "name": "Google DeepMind",
+  "type": "AI research lab",
+  "about": "The lab behind AlphaGo, AlphaFold and Gemini. Google bought DeepMind in 2014 and merged it with its Brain team in 2023.",
+  "logo": "deepmind",
+  "facts": [
+   [
+    "Founded",
+    "2010"
+   ],
+   [
+    "Based in",
+    "London"
+   ],
+   [
+    "Owner",
+    "Alphabet"
+   ]
+  ],
+  "related": [
+   "google",
+   "gemini",
+   "demis-hassabis",
+   "john-jumper",
+   "world-model"
+  ]
+ },
+ {
+  "id": "meta",
+  "kind": "company",
+  "name": "Meta",
+  "type": "Social media and AI",
+  "about": "Owns Facebook, Instagram and WhatsApp. Its AI work is led by Meta Superintelligence Labs, which makes the Muse models.",
+  "logo": "meta",
+  "facts": [
+   [
+    "Founded",
+    "2004"
+   ],
+   [
+    "Based in",
+    "Menlo Park"
+   ]
+  ],
+  "related": [
+   "muse",
+   "mark-zuckerberg",
+   "alexandr-wang"
+  ],
+  "aliases": [
+   "Meta AI",
+   "Meta Platforms"
+  ]
+ },
+ {
+  "id": "microsoft",
+  "kind": "company",
+  "name": "Microsoft",
+  "type": "Software and cloud",
+  "about": "Builds AI into Windows, Office and its Azure cloud, and makes its own MAI models. A long-time investor in OpenAI.",
+  "logo": "microsoft",
+  "facts": [
+   [
+    "Founded",
+    "1975"
+   ],
+   [
+    "Based in",
+    "Redmond"
+   ]
+  ],
+  "related": [
+   "microsoft-copilot",
+   "github-copilot",
+   "satya-nadella",
+   "mustafa-suleyman",
+   "openai"
+  ],
+  "aliases": [
+   "Microsoft AI"
+  ]
+ },
+ {
+  "id": "nvidia",
+  "kind": "company",
+  "name": "Nvidia",
+  "type": "AI chips",
+  "about": "Makes the chips most AI models are trained on. It also releases open models under the Nemotron name.",
+  "logo": "nvidia",
+  "facts": [
+   [
+    "Founded",
+    "1993"
+   ],
+   [
+    "Based in",
+    "Santa Clara"
+   ]
+  ],
+  "related": [
+   "jensen-huang",
+   "amd",
+   "neocloud",
+   "coreweave",
+   "hugging-face"
+  ]
+ },
+ {
+  "id": "amd",
+  "kind": "company",
+  "name": "AMD",
+  "type": "Processors and AI chips",
+  "about": "Nvidia's main rival in data centre graphics chips, and a large maker of processors for computers. Bought World Labs in November 2026.",
+  "facts": [
+   [
+    "Founded",
+    "1969"
+   ],
+   [
+    "Based in",
+    "Santa Clara"
+   ]
+  ],
+  "related": [
+   "lisa-su",
+   "world-labs",
+   "nvidia"
+  ]
+ },
+ {
+  "id": "spacexsi",
+  "kind": "company",
+  "name": "SpaceXSI",
+  "type": "AI lab",
+  "about": "Makes Grok. The company started as xAI in 2023, became part of SpaceX in February 2026 and took its current name in October 2026.",
+  "logo": "xai",
+  "facts": [
+   [
+    "Founded",
+    "2023"
+   ],
+   [
+    "Based in",
+    "Austin"
+   ],
+   [
+    "Owner",
+    "SpaceX"
+   ]
+  ],
+  "related": [
+   "grok",
+   "grok-build",
+   "elon-musk"
+  ],
+  "aliases": [
+   "xAI",
+   "SpaceXAI",
+   "SpaceX"
+  ]
+ },
+ {
+  "id": "mistral-ai",
+  "kind": "company",
+  "name": "Mistral AI",
+  "type": "AI lab",
+  "about": "Europe's best-known maker of language models. Many of its models are released with open weights.",
+  "logo": "mistral",
+  "facts": [
+   [
+    "Founded",
+    "2023"
+   ],
+   [
+    "Based in",
+    "Paris"
+   ]
+  ],
+  "related": [
+   "arthur-mensch",
+   "open-weights"
+  ],
+  "aliases": [
+   "Mistral"
+  ]
+ },
+ {
+  "id": "deepseek",
+  "kind": "company",
+  "name": "DeepSeek",
+  "type": "AI lab",
+  "about": "Known for open models that cost little to run. It grew out of the Chinese hedge fund High-Flyer.",
+  "logo": "deepseek",
+  "facts": [
+   [
+    "Founded",
+    "2023"
+   ],
+   [
+    "Based in",
+    "Hangzhou"
+   ],
+   [
+    "Owner",
+    "High-Flyer"
+   ]
+  ],
+  "related": [
+   "liang-wenfeng",
+   "open-weights",
+   "mixture-of-experts"
+  ]
+ },
+ {
+  "id": "alibaba",
+  "kind": "company",
+  "name": "Alibaba",
+  "type": "E-commerce and cloud",
+  "about": "Develops the Qwen models for text, images and speech, and Wan for video.",
+  "logo": "alibaba",
+  "facts": [
+   [
+    "Founded",
+    "1999"
+   ],
+   [
+    "Based in",
+    "Hangzhou"
+   ]
+  ],
+  "related": [
+   "open-weights"
+  ],
+  "aliases": [
+   "Qwen",
+   "Alibaba Cloud"
+  ]
+ },
+ {
+  "id": "tencent",
+  "kind": "company",
+  "name": "Tencent",
+  "type": "Internet and games",
+  "about": "Runs WeChat and one of the world's largest games businesses. Its AI models carry the name Hy.",
+  "logo": "tencent",
+  "facts": [
+   [
+    "Founded",
+    "1998"
+   ],
+   [
+    "Based in",
+    "Shenzhen"
+   ]
+  ],
+  "related": [
+   "world-model"
+  ]
+ },
+ {
+  "id": "bytedance",
+  "kind": "company",
+  "name": "ByteDance",
+  "type": "Social media and AI",
+  "about": "Owns TikTok. Its research group Seed makes models for text, video, speech and simulated worlds.",
+  "logo": "bytedance",
+  "facts": [
+   [
+    "Founded",
+    "2012"
+   ],
+   [
+    "Based in",
+    "Beijing"
+   ]
+  ],
+  "related": [
+   "seedworld",
+   "world-model"
+  ],
+  "aliases": [
+   "ByteDance Seed"
+  ]
+ },
+ {
+  "id": "moonshot-ai",
+  "kind": "company",
+  "name": "Moonshot AI",
+  "type": "AI lab",
+  "about": "Makes the Kimi assistant and models, known for handling long texts.",
+  "logo": "kimi",
+  "facts": [
+   [
+    "Founded",
+    "2023"
+   ],
+   [
+    "Based in",
+    "Beijing"
+   ]
+  ],
+  "related": [
+   "kimi",
+   "open-weights"
+  ],
+  "aliases": [
+   "MoonshotAI",
+   "Kimi"
+  ]
+ },
+ {
+  "id": "z-ai",
+  "kind": "company",
+  "name": "Z.ai",
+  "type": "AI lab",
+  "about": "Makes the GLM models, most of them with open weights. Earlier known as Zhipu AI.",
+  "logo": "zai",
+  "facts": [
+   [
+    "Founded",
+    "2019"
+   ],
+   [
+    "Based in",
+    "Beijing"
+   ]
+  ],
+  "related": [
+   "open-weights"
+  ],
+  "aliases": [
+   "Zhipu",
+   "Zhipu AI"
+  ]
+ },
+ {
+  "id": "minimax",
+  "kind": "company",
+  "name": "MiniMax",
+  "type": "AI lab",
+  "about": "Makes models for text, video, speech and music.",
+  "logo": "minimax",
+  "facts": [
+   [
+    "Founded",
+    "2021"
+   ],
+   [
+    "Based in",
+    "Shanghai"
+   ]
+  ]
+ },
+ {
+  "id": "hugging-face",
+  "kind": "company",
+  "name": "Hugging Face",
+  "type": "Home of open models",
+  "about": "The place where most open AI models and datasets are shared. It agreed to be bought by Nvidia in August 2026.",
+  "logo": "huggingface",
+  "facts": [
+   [
+    "Founded",
+    "2016"
+   ],
+   [
+    "Based in",
+    "New York"
+   ]
+  ],
+  "related": [
+   "open-weights",
+   "nvidia",
+   "transformer"
+  ]
+ },
+ {
+  "id": "perplexity-ai",
+  "kind": "company",
+  "name": "Perplexity",
+  "type": "AI search",
+  "about": "Runs an answer engine that searches the web and shows its sources.",
+  "logo": "perplexity",
+  "facts": [
+   [
+    "Founded",
+    "2022"
+   ],
+   [
+    "Based in",
+    "San Francisco"
+   ]
+  ],
+  "related": [
+   "perplexity",
+   "rag"
+  ],
+  "aliases": [
+   "Perplexity AI"
+  ]
+ },
+ {
+  "id": "elevenlabs",
+  "kind": "company",
+  "name": "ElevenLabs",
+  "type": "AI voices",
+  "about": "Makes some of the most lifelike synthetic voices, used for audiobooks, dubbing and voice agents.",
+  "logo": "elevenlabs",
+  "facts": [
+   [
+    "Founded",
+    "2022"
+   ],
+   [
+    "Based in",
+    "London and New York"
+   ]
+  ],
+  "related": [
+   "deepfake"
+  ]
+ },
+ {
+  "id": "black-forest-labs",
+  "kind": "company",
+  "name": "Black Forest Labs",
+  "type": "Image models",
+  "about": "Makes the FLUX image models. Started by researchers who worked on Stable Diffusion.",
+  "logo": "bfl",
+  "facts": [
+   [
+    "Founded",
+    "2024"
+   ],
+   [
+    "Based in",
+    "Freiburg"
+   ]
+  ],
+  "related": [
+   "open-weights"
+  ],
+  "aliases": [
+   "BFL",
+   "FLUX"
+  ]
+ },
+ {
+  "id": "cohere",
+  "kind": "company",
+  "name": "Cohere",
+  "type": "AI for companies",
+  "about": "Builds language models for banks, health care and the public sector. Bought the German AI company Aleph Alpha in 2026.",
+  "logo": "cohere",
+  "facts": [
+   [
+    "Founded",
+    "2019"
+   ],
+   [
+    "Based in",
+    "Toronto"
+   ]
+  ],
+  "related": [
+   "rag",
+   "embeddings"
+  ]
+ },
+ {
+  "id": "world-labs",
+  "kind": "company",
+  "name": "World Labs",
+  "type": "World models",
+  "about": "Builds AI that creates and understands 3D spaces. Bought by AMD in November 2026.",
+  "facts": [
+   [
+    "Founded",
+    "2024"
+   ],
+   [
+    "Based in",
+    "San Francisco"
+   ],
+   [
+    "Owner",
+    "AMD"
+   ]
+  ],
+  "related": [
+   "fei-fei-li",
+   "world-model",
+   "amd"
+  ]
+ },
+ {
+  "id": "thinking-machines",
+  "kind": "company",
+  "name": "Thinking Machines Lab",
+  "type": "AI lab",
+  "about": "Makes the open Inkling models. Started by OpenAI's former technology chief.",
+  "logo": "thinkingmachines",
+  "facts": [
+   [
+    "Founded",
+    "2025"
+   ],
+   [
+    "Based in",
+    "San Francisco"
+   ]
+  ],
+  "related": [
+   "mira-murati",
+   "open-weights"
+  ],
+  "aliases": [
+   "Thinking Machines"
+  ]
+ },
+ {
+  "id": "apple",
+  "kind": "company",
+  "name": "Apple",
+  "type": "Phones and computers",
+  "about": "Runs smaller AI models directly on its phones and computers and connects Siri to larger ones.",
+  "logo": "apple",
+  "facts": [
+   [
+    "Founded",
+    "1976"
+   ],
+   [
+    "Based in",
+    "Cupertino"
+   ]
+  ]
+ },
+ {
+  "id": "amazon",
+  "kind": "company",
+  "name": "Amazon",
+  "type": "Cloud and e-commerce",
+  "about": "Rents out AI computing through AWS, designs its own AI chips and is a major investor in Anthropic.",
+  "logo": "aws",
+  "facts": [
+   [
+    "Founded",
+    "1994"
+   ],
+   [
+    "Based in",
+    "Seattle"
+   ]
+  ],
+  "related": [
+   "anthropic"
+  ],
+  "aliases": [
+   "AWS"
+  ]
+ },
+ {
+  "id": "runway",
+  "kind": "company",
+  "name": "Runway",
+  "type": "AI video",
+  "about": "Makes tools for generating and editing video, used in film and advertising.",
+  "logo": "runway",
+  "facts": [
+   [
+    "Founded",
+    "2018"
+   ],
+   [
+    "Based in",
+    "New York"
+   ]
+  ],
+  "related": [
+   "world-model"
+  ]
+ },
+ {
+  "id": "lovable",
+  "kind": "company",
+  "name": "Lovable",
+  "type": "Build apps by chatting",
+  "about": "A Swedish company whose service turns a description into a working app.",
+  "facts": [
+   [
+    "Founded",
+    "2023"
+   ],
+   [
+    "Based in",
+    "Stockholm"
+   ]
+  ],
+  "related": [
+   "vibe-coding"
+  ]
+ },
+ {
+  "id": "sony",
+  "kind": "company",
+  "name": "Sony",
+  "type": "Electronics and games",
+  "about": "Makes PlayStation. Its privacy policy allows players' personal information to be used for training AI.",
+  "facts": [
+   [
+    "Founded",
+    "1946"
+   ],
+   [
+    "Based in",
+    "Tokyo"
+   ]
+  ],
+  "related": [
+   "training-data",
+   "gdpr"
+  ],
+  "aliases": [
+   "PlayStation",
+   "Sony Interactive Entertainment"
+  ]
+ },
+ {
+  "id": "coreweave",
+  "kind": "company",
+  "name": "CoreWeave",
+  "type": "AI computing for rent",
+  "about": "The best-known neocloud. Buys Nvidia chips in bulk and rents them to AI companies.",
+  "facts": [
+   [
+    "Founded",
+    "2017"
+   ],
+   [
+    "Based in",
+    "Livingston, New Jersey"
+   ]
+  ],
+  "related": [
+   "neocloud",
+   "nvidia"
+  ]
+ },
+ {
+  "id": "chatgpt",
+  "kind": "tool",
+  "name": "ChatGPT",
+  "type": "Assistant",
+  "about": "The assistant that made AI mainstream when it launched in November 2022. Handles text, images, voice and longer tasks on its own.",
+  "logo": "openai",
+  "facts": [
+   [
+    "Launched",
+    "2022"
+   ],
+   [
+    "Works on",
+    "Web, phone, computer"
+   ]
+  ],
+  "related": [
+   "openai",
+   "ai-agent"
+  ]
+ },
+ {
+  "id": "claude",
+  "kind": "tool",
+  "name": "Claude",
+  "type": "Assistant",
+  "about": "An assistant known for writing, coding and long documents. AI Brief's own articles are written with it.",
+  "logo": "claude",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Web, phone, computer"
+   ]
+  ],
+  "related": [
+   "anthropic",
+   "claude-code"
+  ]
+ },
+ {
+  "id": "gemini",
+  "kind": "tool",
+  "name": "Gemini",
+  "type": "Assistant",
+  "about": "Google's assistant and the family of models behind it. Built into Android, Search and Google's office apps.",
+  "logo": "gemini",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Web, phone"
+   ]
+  ],
+  "related": [
+   "google",
+   "google-deepmind"
+  ]
+ },
+ {
+  "id": "grok",
+  "kind": "tool",
+  "name": "Grok",
+  "type": "Assistant",
+  "about": "The assistant built into X, with live access to what is posted there.",
+  "logo": "grok",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Web, phone, X"
+   ]
+  ],
+  "related": [
+   "spacexsi",
+   "elon-musk"
+  ]
+ },
+ {
+  "id": "muse",
+  "kind": "tool",
+  "name": "Muse",
+  "type": "Assistant",
+  "about": "Meta's assistant and family of models, available in its own app and in WhatsApp, Instagram and Facebook.",
+  "logo": "meta",
+  "facts": [
+   [
+    "Works on",
+    "Web, phone"
+   ]
+  ],
+  "related": [
+   "meta"
+  ]
+ },
+ {
+  "id": "perplexity",
+  "kind": "tool",
+  "name": "Perplexity",
+  "type": "Search with sources",
+  "about": "Answers questions by searching the web and lists where each claim comes from.",
+  "logo": "perplexity",
+  "facts": [
+   [
+    "Launched",
+    "2022"
+   ],
+   [
+    "Works on",
+    "Web, phone, computer"
+   ]
+  ],
+  "related": [
+   "perplexity-ai",
+   "rag"
+  ]
+ },
+ {
+  "id": "microsoft-copilot",
+  "kind": "tool",
+  "name": "Microsoft Copilot",
+  "type": "Assistant",
+  "about": "Microsoft's assistant for Windows, Edge and Office.",
+  "logo": "microsoft",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Web, phone, Windows"
+   ]
+  ],
+  "related": [
+   "microsoft"
+  ],
+  "aliases": [
+   "Copilot"
+  ]
+ },
+ {
+  "id": "kimi",
+  "kind": "tool",
+  "name": "Kimi",
+  "type": "Assistant",
+  "about": "A free assistant with a very long memory for documents.",
+  "logo": "kimi",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Web, phone"
+   ]
+  ],
+  "related": [
+   "moonshot-ai",
+   "context-window"
+  ]
+ },
+ {
+  "id": "claude-code",
+  "kind": "tool",
+  "name": "Claude Code",
+  "type": "Coding agent",
+  "about": "Reads, writes and runs code in your project, from the terminal, the web or an editor.",
+  "logo": "claude",
+  "facts": [
+   [
+    "Launched",
+    "2025"
+   ],
+   [
+    "Works on",
+    "Terminal, web, editors"
+   ]
+  ],
+  "related": [
+   "anthropic",
+   "claude",
+   "ai-agent",
+   "vibe-coding"
+  ]
+ },
+ {
+  "id": "github-copilot",
+  "kind": "tool",
+  "name": "GitHub Copilot",
+  "type": "Coding assistant",
+  "about": "Suggests code while you type and can take on whole tasks.",
+  "logo": "github",
+  "facts": [
+   [
+    "Launched",
+    "2021"
+   ],
+   [
+    "Works on",
+    "Editors, web"
+   ]
+  ],
+  "related": [
+   "microsoft",
+   "vibe-coding"
+  ]
+ },
+ {
+  "id": "grok-build",
+  "kind": "tool",
+  "name": "Grok Build",
+  "type": "Code editor",
+  "about": "The AI code editor formerly called Cursor. SpaceX bought it in 2026 and gave it a new name on November 30.",
+  "logo": "grok",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Computer"
+   ]
+  ],
+  "related": [
+   "spacexsi",
+   "vibe-coding"
+  ],
+  "aliases": [
+   "Cursor"
+  ]
+ },
+ {
+  "id": "google-docs",
+  "kind": "tool",
+  "name": "Google Docs",
+  "type": "Writing",
+  "about": "Google's word processor, with Gemini built in. The AI prompts can be turned off.",
+  "logo": "google",
+  "facts": [
+   [
+    "Launched",
+    "2006"
+   ],
+   [
+    "Works on",
+    "Web, phone"
+   ]
+  ],
+  "related": [
+   "google",
+   "gemini"
+  ]
+ },
+ {
+  "id": "notebooklm",
+  "kind": "tool",
+  "name": "NotebookLM",
+  "type": "Research helper",
+  "about": "Answers only from the sources you give it, and can turn them into a spoken conversation.",
+  "logo": "google",
+  "facts": [
+   [
+    "Launched",
+    "2023"
+   ],
+   [
+    "Works on",
+    "Web, phone"
+   ]
+  ],
+  "related": [
+   "google",
+   "rag"
+  ]
+ },
+ {
+  "id": "nano-banana",
+  "kind": "tool",
+  "name": "Nano Banana",
+  "type": "Image maker",
+  "about": "Google's image model, popular for changing one thing in a photo and leaving the rest alone.",
+  "logo": "nanobanana",
+  "facts": [
+   [
+    "Launched",
+    "2025"
+   ],
+   [
+    "Works on",
+    "Gemini"
+   ]
+  ],
+  "related": [
+   "google",
+   "gemini"
+  ]
+ },
+ {
+  "id": "midjourney",
+  "kind": "tool",
+  "name": "Midjourney",
+  "type": "Image maker",
+  "about": "Creates images with a strong artistic style from a text description.",
+  "facts": [
+   [
+    "Launched",
+    "2022"
+   ],
+   [
+    "Works on",
+    "Web"
+   ]
+  ]
+ },
+ {
+  "id": "suno",
+  "kind": "tool",
+  "name": "Suno",
+  "type": "Music maker",
+  "about": "Writes and performs a complete song from a short description.",
+  "facts": [
+   [
+    "Works on",
+    "Web, phone"
+   ]
+  ]
+ },
+ {
+  "id": "openrouter",
+  "kind": "tool",
+  "name": "OpenRouter",
+  "type": "One door to many models",
+  "about": "Gives developers access to hundreds of models through one account. Its usage figures show which ones people really choose.",
+  "logo": "openrouter",
+  "facts": [
+   [
+    "Works on",
+    "Web, API"
+   ]
+  ],
+  "related": [
+   "inference",
+   "token"
+  ]
+ },
+ {
+  "id": "ollama",
+  "kind": "tool",
+  "name": "Ollama",
+  "type": "Run models at home",
+  "about": "The simplest way to run open models on your own computer, without sending anything to the cloud.",
+  "facts": [
+   [
+    "Works on",
+    "Mac, Windows, Linux"
+   ],
+   [
+    "Price",
+    "Free"
+   ]
+  ],
+  "related": [
+   "open-weights",
+   "quantisation"
+  ]
+ },
+ {
+  "id": "hermes-agent",
+  "kind": "tool",
+  "name": "Hermes Agent",
+  "type": "Personal agent",
+  "about": "An open-source agent that lives on your own machine and works through chat apps.",
+  "logo": "nousresearch",
+  "facts": [
+   [
+    "Launched",
+    "2026"
+   ],
+   [
+    "Price",
+    "Free"
+   ]
+  ],
+  "related": [
+   "ai-agent"
+  ]
+ },
+ {
+  "id": "seedworld",
+  "kind": "tool",
+  "name": "SeedWorld",
+  "type": "World model",
+  "about": "ByteDance's model for building places you can move around in and control. Open to invited companies.",
+  "logo": "bytedance",
+  "facts": [
+   [
+    "Launched",
+    "December 2026"
+   ],
+   [
+    "Access",
+    "Invited companies"
+   ]
+  ],
+  "related": [
+   "bytedance",
+   "world-model"
+  ]
+ },
+ {
+  "id": "sam-altman",
+  "kind": "person",
+  "name": "Sam Altman",
+  "type": "Chief executive, OpenAI",
+  "about": "Has led OpenAI since 2019, apart from a few days in 2023 when the board removed him and then took him back.",
+  "logo": "openai",
+  "facts": [
+   [
+    "Born",
+    "1985"
+   ]
+  ],
+  "related": [
+   "openai",
+   "chatgpt"
+  ]
+ },
+ {
+  "id": "dario-amodei",
+  "kind": "person",
+  "name": "Dario Amodei",
+  "type": "Chief executive, Anthropic",
+  "about": "Physicist turned AI researcher. Left OpenAI to start Anthropic with his sister Daniela and several colleagues.",
+  "logo": "anthropic",
+  "related": [
+   "anthropic",
+   "claude"
+  ]
+ },
+ {
+  "id": "demis-hassabis",
+  "kind": "person",
+  "name": "Demis Hassabis",
+  "type": "Co-founder, Google DeepMind",
+  "about": "Chess prodigy, game designer and neuroscientist. Shared the 2024 Nobel Prize in Chemistry for predicting the shapes of proteins.",
+  "logo": "deepmind",
+  "facts": [
+   [
+    "Born",
+    "1976"
+   ],
+   [
+    "Award",
+    "Nobel Prize 2024"
+   ]
+  ],
+  "related": [
+   "google-deepmind",
+   "john-jumper"
+  ]
+ },
+ {
+  "id": "sundar-pichai",
+  "kind": "person",
+  "name": "Sundar Pichai",
+  "type": "Chief executive, Google and Alphabet",
+  "about": "Has led Google since 2015 and its parent company since 2019.",
+  "logo": "google",
+  "facts": [
+   [
+    "Born",
+    "1972"
+   ]
+  ],
+  "related": [
+   "google",
+   "gemini"
+  ]
+ },
+ {
+  "id": "jensen-huang",
+  "kind": "person",
+  "name": "Jensen Huang",
+  "type": "Chief executive, Nvidia",
+  "about": "Co-founded Nvidia in 1993. Resigned in November 2026 and was reinstated by the board less than two weeks later.",
+  "logo": "nvidia",
+  "facts": [
+   [
+    "Born",
+    "1963"
+   ]
+  ],
+  "related": [
+   "nvidia"
+  ]
+ },
+ {
+  "id": "lisa-su",
+  "kind": "person",
+  "name": "Lisa Su",
+  "type": "Chief executive, AMD",
+  "about": "Engineer who turned AMD around after taking over in 2014.",
+  "facts": [
+   [
+    "Born",
+    "1969"
+   ]
+  ],
+  "related": [
+   "amd"
+  ]
+ },
+ {
+  "id": "satya-nadella",
+  "kind": "person",
+  "name": "Satya Nadella",
+  "type": "Chief executive, Microsoft",
+  "about": "Has led Microsoft since 2014 and made the early bet on OpenAI.",
+  "logo": "microsoft",
+  "facts": [
+   [
+    "Born",
+    "1967"
+   ]
+  ],
+  "related": [
+   "microsoft",
+   "openai"
+  ]
+ },
+ {
+  "id": "mustafa-suleyman",
+  "kind": "person",
+  "name": "Mustafa Suleyman",
+  "type": "Chief executive, Microsoft AI",
+  "about": "Co-founded DeepMind and now runs Microsoft's own AI models and Copilot.",
+  "logo": "microsoft",
+  "facts": [
+   [
+    "Born",
+    "1984"
+   ]
+  ],
+  "related": [
+   "microsoft",
+   "microsoft-copilot",
+   "google-deepmind"
+  ]
+ },
+ {
+  "id": "mark-zuckerberg",
+  "kind": "person",
+  "name": "Mark Zuckerberg",
+  "type": "Chief executive, Meta",
+  "about": "Started Facebook in 2004 and is now betting the company on AI.",
+  "logo": "meta",
+  "facts": [
+   [
+    "Born",
+    "1984"
+   ]
+  ],
+  "related": [
+   "meta",
+   "muse"
+  ]
+ },
+ {
+  "id": "alexandr-wang",
+  "kind": "person",
+  "name": "Alexandr Wang",
+  "type": "Chief AI officer, Meta",
+  "about": "Built the data company Scale AI, then joined Meta in 2025 to lead its Superintelligence Labs.",
+  "logo": "meta",
+  "facts": [
+   [
+    "Born",
+    "1997"
+   ]
+  ],
+  "related": [
+   "meta",
+   "muse",
+   "ai-and-jobs"
+  ]
+ },
+ {
+  "id": "elon-musk",
+  "kind": "person",
+  "name": "Elon Musk",
+  "type": "Chief executive, SpaceX and Tesla",
+  "about": "Helped start OpenAI, left, and later founded the company that makes Grok.",
+  "logo": "xai",
+  "facts": [
+   [
+    "Born",
+    "1971"
+   ]
+  ],
+  "related": [
+   "spacexsi",
+   "grok",
+   "openai"
+  ]
+ },
+ {
+  "id": "fei-fei-li",
+  "kind": "person",
+  "name": "Fei-Fei Li",
+  "type": "Founder, World Labs",
+  "about": "Stanford professor whose ImageNet dataset helped start the deep learning boom.",
+  "facts": [
+   [
+    "Born",
+    "1976"
+   ]
+  ],
+  "related": [
+   "world-labs",
+   "world-model"
+  ]
+ },
+ {
+  "id": "yann-lecun",
+  "kind": "person",
+  "name": "Yann LeCun",
+  "type": "Researcher, NYU and AMI Labs",
+  "about": "A pioneer of image recognition. Left Meta to start a company built on world models, which he believes will outdo today's chatbots.",
+  "facts": [
+   [
+    "Born",
+    "1960"
+   ],
+   [
+    "Award",
+    "Turing Award 2018"
+   ]
+  ],
+  "related": [
+   "world-model",
+   "meta",
+   "geoffrey-hinton",
+   "yoshua-bengio"
+  ]
+ },
+ {
+  "id": "geoffrey-hinton",
+  "kind": "person",
+  "name": "Geoffrey Hinton",
+  "type": "Researcher",
+  "about": "Often called the godfather of AI. Left Google in 2023 so that he could warn freely about the risks.",
+  "facts": [
+   [
+    "Born",
+    "1947"
+   ],
+   [
+    "Award",
+    "Turing Award 2018, Nobel Prize 2024"
+   ]
+  ],
+  "related": [
+   "yoshua-bengio",
+   "yann-lecun"
+  ]
+ },
+ {
+  "id": "yoshua-bengio",
+  "kind": "person",
+  "name": "Yoshua Bengio",
+  "type": "Researcher, Mila",
+  "about": "The most cited living scientist, and a leading voice for making AI safe.",
+  "facts": [
+   [
+    "Born",
+    "1964"
+   ],
+   [
+    "Award",
+    "Turing Award 2018"
+   ]
+  ],
+  "related": [
+   "mila",
+   "geoffrey-hinton",
+   "yann-lecun"
+  ]
+ },
+ {
+  "id": "ilya-sutskever",
+  "kind": "person",
+  "name": "Ilya Sutskever",
+  "type": "Researcher",
+  "about": "Co-founded OpenAI and led its research for years before starting Safe Superintelligence.",
+  "facts": [
+   [
+    "Born",
+    "1986"
+   ]
+  ],
+  "related": [
+   "openai"
+  ]
+ },
+ {
+  "id": "mira-murati",
+  "kind": "person",
+  "name": "Mira Murati",
+  "type": "Chief executive, Thinking Machines Lab",
+  "about": "OpenAI's former technology chief, who left in 2024 and started her own lab.",
+  "logo": "thinkingmachines",
+  "facts": [
+   [
+    "Born",
+    "1988"
+   ]
+  ],
+  "related": [
+   "thinking-machines",
+   "openai"
+  ]
+ },
+ {
+  "id": "andrej-karpathy",
+  "kind": "person",
+  "name": "Andrej Karpathy",
+  "type": "Researcher, Anthropic",
+  "about": "Co-founded OpenAI, led AI at Tesla and gave vibe coding its name. A loved teacher of how language models work.",
+  "logo": "anthropic",
+  "facts": [
+   [
+    "Born",
+    "1986"
+   ]
+  ],
+  "related": [
+   "anthropic",
+   "vibe-coding",
+   "openai"
+  ]
+ },
+ {
+  "id": "arthur-mensch",
+  "kind": "person",
+  "name": "Arthur Mensch",
+  "type": "Chief executive, Mistral AI",
+  "about": "Former DeepMind researcher and Europe's most prominent advocate for open models.",
+  "logo": "mistral",
+  "facts": [
+   [
+    "Born",
+    "1992"
+   ]
+  ],
+  "related": [
+   "mistral-ai",
+   "open-weights"
+  ]
+ },
+ {
+  "id": "liang-wenfeng",
+  "kind": "person",
+  "name": "Liang Wenfeng",
+  "type": "Chief executive, DeepSeek",
+  "about": "Made his money in algorithmic trading and used it to start DeepSeek.",
+  "logo": "deepseek",
+  "facts": [
+   [
+    "Born",
+    "1985"
+   ]
+  ],
+  "related": [
+   "deepseek"
+  ]
+ },
+ {
+  "id": "john-jumper",
+  "kind": "person",
+  "name": "John Jumper",
+  "type": "Researcher, Google DeepMind",
+  "about": "Led the work on AlphaFold and shared the 2024 Nobel Prize in Chemistry for it.",
+  "logo": "deepmind",
+  "facts": [
+   [
+    "Award",
+    "Nobel Prize 2024"
+   ]
+  ],
+  "related": [
+   "google-deepmind",
+   "demis-hassabis"
+  ]
+ },
+ {
+  "id": "jakub-pachocki",
+  "kind": "person",
+  "name": "Jakub Pachocki",
+  "type": "Chief scientist, OpenAI",
+  "about": "Leads research at OpenAI. Has proposed that labs agree on a shared speed limit for AI development.",
+  "logo": "openai",
+  "related": [
+   "openai"
+  ]
+ },
+ {
+  "id": "helen-toner",
+  "kind": "person",
+  "name": "Helen Toner",
+  "type": "Security researcher, Georgetown",
+  "about": "Was on OpenAI's board when it removed Sam Altman in 2023. Now works on AI and national security.",
+  "facts": [
+   [
+    "Born",
+    "1992"
+   ]
+  ],
+  "related": [
+   "openai",
+   "model-weights"
+  ]
+ },
+ {
+  "id": "levent-alpoge",
+  "kind": "person",
+  "name": "Levent Alpöge",
+  "type": "Mathematician, Anthropic",
+  "about": "Published a computer proof of the Riemann hypothesis in November 2026, made together with Claude.",
+  "logo": "anthropic",
+  "related": [
+   "anthropic",
+   "lean",
+   "langlands-program",
+   "claude"
+  ]
+ },
+ {
+  "id": "simon-willison",
+  "kind": "person",
+  "name": "Simon Willison",
+  "type": "Programmer and writer",
+  "about": "Co-created the Django web framework. His blog is one of the best places to follow what language models can really do.",
+  "facts": [
+   [
+    "Born",
+    "1981"
+   ]
+  ],
+  "related": [
+   "prompt-injection"
+  ]
+ },
+ {
+  "id": "metr",
+  "kind": "organisation",
+  "name": "METR",
+  "type": "Tests what AI can do alone",
+  "about": "A non-profit that measures how long a task AI models can handle without help, often before they are released.",
+  "facts": [
+   [
+    "Based in",
+    "Berkeley"
+   ]
+  ],
+  "related": [
+   "benchmark",
+   "ai-agent"
+  ]
+ },
+ {
+  "id": "artificial-analysis",
+  "kind": "organisation",
+  "name": "Artificial Analysis",
+  "type": "Independent measurements",
+  "about": "Measures the quality, price and speed of models. AI Brief's rankings are built on its figures.",
+  "related": [
+   "intelligence-index",
+   "benchmark"
+  ]
+ },
+ {
+  "id": "ai-sweden",
+  "kind": "organisation",
+  "name": "AI Sweden",
+  "type": "Swedish centre for applied AI",
+  "about": "Helps Swedish companies and authorities put AI to use, and takes part in building Nordic language models.",
+  "facts": [
+   [
+    "Country",
+    "Sweden"
+   ]
+  ],
+  "related": [
+   "rise",
+   "national-library-of-sweden"
+  ]
+ },
+ {
+  "id": "national-library-of-sweden",
+  "kind": "organisation",
+  "name": "National Library of Sweden",
+  "type": "Library and language data",
+  "about": "Keeps a copy of nearly everything published in Sweden. Its lab, KBLab, trains Swedish models on it.",
+  "facts": [
+   [
+    "Country",
+    "Sweden"
+   ]
+  ],
+  "related": [
+   "ai-sweden",
+   "training-data"
+  ],
+  "aliases": [
+   "Kungliga biblioteket",
+   "KBLab"
+  ]
+ },
+ {
+  "id": "rise",
+  "kind": "organisation",
+  "name": "RISE",
+  "type": "Swedish research institute",
+  "about": "State-owned research institute that works with industry and the public sector, AI included.",
+  "facts": [
+   [
+    "Country",
+    "Sweden"
+   ]
+  ],
+  "related": [
+   "ai-sweden"
+  ]
+ },
+ {
+  "id": "imy",
+  "kind": "organisation",
+  "name": "IMY",
+  "type": "Swedish data protection authority",
+  "about": "Makes sure that companies follow GDPR in Sweden. This is where you complain about how your data is used.",
+  "facts": [
+   [
+    "Country",
+    "Sweden"
+   ]
+  ],
+  "related": [
+   "gdpr",
+   "eu-ai-act"
+  ],
+  "aliases": [
+   "Integritetsskyddsmyndigheten"
+  ]
+ },
+ {
+  "id": "eu-ai-office",
+  "kind": "organisation",
+  "name": "European AI Office",
+  "type": "EU regulator",
+  "about": "Part of the European Commission. Oversees the rules for general-purpose AI models under the AI Act.",
+  "facts": [
+   [
+    "Based in",
+    "Brussels"
+   ]
+  ],
+  "related": [
+   "eu-ai-act"
+  ]
+ },
+ {
+  "id": "nist",
+  "kind": "organisation",
+  "name": "NIST",
+  "type": "US standards agency",
+  "about": "Writes standards and guidance for measuring and managing AI risk in the United States.",
+  "facts": [
+   [
+    "Founded",
+    "1901"
+   ]
+  ],
+  "related": [
+   "benchmark"
+  ]
+ },
+ {
+  "id": "uk-aisi",
+  "kind": "organisation",
+  "name": "AI Security Institute",
+  "type": "UK government tester",
+  "about": "Tests powerful AI models for dangerous abilities on behalf of the British government.",
+  "facts": [
+   [
+    "Founded",
+    "2023"
+   ],
+   [
+    "Country",
+    "United Kingdom"
+   ]
+  ],
+  "related": [
+   "benchmark",
+   "jailbreak"
+  ]
+ },
+ {
+  "id": "epoch-ai",
+  "kind": "organisation",
+  "name": "Epoch AI",
+  "type": "AI trends in numbers",
+  "about": "Tracks how fast AI grows: computing power, data, cost and results.",
+  "related": [
+   "benchmark"
+  ]
+ },
+ {
+  "id": "mila",
+  "kind": "organisation",
+  "name": "Mila",
+  "type": "AI research institute",
+  "about": "A leading academic centre for deep learning, founded by Yoshua Bengio.",
+  "facts": [
+   [
+    "Based in",
+    "Montreal"
+   ]
+  ],
+  "related": [
+   "yoshua-bengio"
+  ]
+ },
+ {
+  "id": "ai-now",
+  "kind": "organisation",
+  "name": "AI Now Institute",
+  "type": "Research on AI and power",
+  "about": "Studies how AI affects work, rights and the balance of power.",
+  "facts": [
+   [
+    "Based in",
+    "New York"
+   ]
+  ],
+  "related": [
+   "ai-and-jobs"
+  ]
+ },
+ {
+  "id": "model-weights",
+  "kind": "concept",
+  "name": "Model weights",
+  "type": "What a model has learned",
+  "about": "The billions of numbers a model settles on during training. Whoever has the weights can run the model.",
+  "related": [
+   "open-weights",
+   "training-data"
+  ]
+ },
+ {
+  "id": "open-weights",
+  "kind": "concept",
+  "name": "Open weights",
+  "type": "Models anyone can download",
+  "about": "A model whose weights are published, so you can run and adapt it yourself. It is not the same as open source, since the training data is often kept secret.",
+  "related": [
+   "model-weights",
+   "quantisation"
+  ]
+ },
+ {
+  "id": "distillation",
+  "kind": "concept",
+  "name": "Distillation",
+  "type": "Learning from another model",
+  "about": "Training a smaller or cheaper model on the answers of a stronger one. Normal inside a company, forbidden by most labs when done to them.",
+  "related": [
+   "training-data",
+   "model-weights"
+  ]
+ },
+ {
+  "id": "world-model",
+  "kind": "concept",
+  "name": "World model",
+  "type": "AI that simulates a place",
+  "about": "A model that keeps track of a place and what happens in it, so that you or a robot can move around and act there.",
+  "related": [
+   "multimodal"
+  ]
+ },
+ {
+  "id": "token",
+  "kind": "concept",
+  "name": "Token",
+  "type": "The unit AI reads and bills in",
+  "about": "A piece of text, often part of a word. A hundred tokens are roughly 75 English words. Prices are set per million.",
+  "related": [
+   "context-window",
+   "inference"
+  ]
+ },
+ {
+  "id": "context-window",
+  "kind": "concept",
+  "name": "Context window",
+  "type": "How much a model can hold in mind",
+  "about": "The amount of text, counted in tokens, a model can consider at once. When it is full, something has to go.",
+  "related": [
+   "token"
+  ]
+ },
+ {
+  "id": "rag",
+  "kind": "concept",
+  "name": "RAG",
+  "type": "Answers from your own sources",
+  "about": "Retrieval-augmented generation. The system looks up relevant documents first and lets the model answer from them.",
+  "related": [
+   "embeddings",
+   "hallucination"
+  ]
+ },
+ {
+  "id": "mcp",
+  "kind": "concept",
+  "name": "MCP",
+  "type": "A plug for AI tools",
+  "about": "Model Context Protocol, a shared standard for connecting assistants to apps and data. Introduced by Anthropic in 2024.",
+  "related": [
+   "ai-agent",
+   "anthropic"
+  ]
+ },
+ {
+  "id": "ai-agent",
+  "kind": "concept",
+  "name": "AI agent",
+  "type": "AI that acts",
+  "about": "A model that is given a goal and tools, and works through the steps by itself instead of only answering.",
+  "related": [
+   "mcp",
+   "prompt-injection"
+  ]
+ },
+ {
+  "id": "fine-tuning",
+  "kind": "concept",
+  "name": "Fine-tuning",
+  "type": "Extra training for a purpose",
+  "about": "Continuing to train a finished model on your own examples so that it learns a style or a task.",
+  "related": [
+   "model-weights",
+   "training-data"
+  ]
+ },
+ {
+  "id": "inference",
+  "kind": "concept",
+  "name": "Inference",
+  "type": "Using a trained model",
+  "about": "What happens every time a model answers. Training is done once. Inference is paid for on every question.",
+  "related": [
+   "token",
+   "quantisation"
+  ]
+ },
+ {
+  "id": "transformer",
+  "kind": "concept",
+  "name": "Transformer",
+  "type": "The design behind modern AI",
+  "about": "The architecture from 2017 that almost all language models build on. It lets a model weigh every word against every other word.",
+  "related": [
+   "mixture-of-experts"
+  ]
+ },
+ {
+  "id": "quantisation",
+  "kind": "concept",
+  "name": "Quantisation",
+  "type": "Shrinking a model",
+  "about": "Storing a model's numbers with less precision so that it fits on smaller computers, usually with a small loss in quality.",
+  "related": [
+   "inference",
+   "open-weights"
+  ]
+ },
+ {
+  "id": "mixture-of-experts",
+  "kind": "concept",
+  "name": "Mixture of experts",
+  "type": "Only part of the model works at a time",
+  "about": "A design where each question wakes up only some parts of a large model, which makes it cheaper to run.",
+  "related": [
+   "transformer",
+   "inference"
+  ]
+ },
+ {
+  "id": "multimodal",
+  "kind": "concept",
+  "name": "Multimodal AI",
+  "type": "More than text",
+  "about": "Models that handle several kinds of input or output, such as text, images, sound and video."
+ },
+ {
+  "id": "hallucination",
+  "kind": "concept",
+  "name": "Hallucination",
+  "type": "Confident and wrong",
+  "about": "When a model states something false as if it were a fact. It happens because the model predicts what sounds right.",
+  "related": [
+   "rag"
+  ]
+ },
+ {
+  "id": "prompt-injection",
+  "kind": "concept",
+  "name": "Prompt injection",
+  "type": "Hidden orders in a text",
+  "about": "An attack where a web page or email contains instructions aimed at the AI that reads it. A serious risk for agents.",
+  "related": [
+   "ai-agent",
+   "jailbreak"
+  ]
+ },
+ {
+  "id": "jailbreak",
+  "kind": "concept",
+  "name": "Jailbreak",
+  "type": "Talking a model past its rules",
+  "about": "A way of phrasing requests that gets a model to do what it has been trained to refuse.",
+  "related": [
+   "prompt-injection"
+  ]
+ },
+ {
+  "id": "benchmark",
+  "kind": "concept",
+  "name": "Benchmark",
+  "type": "A test for models",
+  "about": "A fixed set of tasks used for comparing models. Useful, but models can be tuned to do well on a test without being better to use.",
+  "related": [
+   "intelligence-index"
+  ]
+ },
+ {
+  "id": "intelligence-index",
+  "kind": "concept",
+  "name": "Intelligence Index",
+  "type": "One score from many tests",
+  "about": "Artificial Analysis combines a range of demanding tests into one number. It covers language models and says nothing about tone or taste.",
+  "related": [
+   "artificial-analysis",
+   "benchmark"
+  ]
+ },
+ {
+  "id": "embeddings",
+  "kind": "concept",
+  "name": "Embeddings",
+  "type": "Meaning as numbers",
+  "about": "Turning text into a list of numbers so that similar meanings end up close together. It is what makes search by meaning possible.",
+  "related": [
+   "rag"
+  ]
+ },
+ {
+  "id": "vibe-coding",
+  "kind": "concept",
+  "name": "Vibe coding",
+  "type": "Programming by describing",
+  "about": "Building software by telling an AI what you want and barely looking at the code.",
+  "related": [
+   "claude-code"
+  ]
+ },
+ {
+  "id": "training-data",
+  "kind": "concept",
+  "name": "Training data",
+  "type": "What a model learns from",
+  "about": "The text, images and sound a model is trained on. Where it comes from is one of the most disputed questions in AI.",
+  "related": [
+   "gdpr"
+  ]
+ },
+ {
+  "id": "gdpr",
+  "kind": "concept",
+  "name": "GDPR",
+  "type": "Europe's data protection law",
+  "about": "Gives people in the EU the right to know, correct, delete and object to how their personal data is used.",
+  "facts": [
+   [
+    "In force",
+    "2018"
+   ]
+  ],
+  "related": [
+   "imy",
+   "eu-ai-act"
+  ]
+ },
+ {
+  "id": "eu-ai-act",
+  "kind": "concept",
+  "name": "EU AI Act",
+  "type": "Europe's AI law",
+  "about": "Sorts uses of AI by risk, bans a few and sets requirements for others. It takes effect in stages.",
+  "facts": [
+   [
+    "Adopted",
+    "2024"
+   ]
+  ],
+  "related": [
+   "eu-ai-office",
+   "gdpr"
+  ]
+ },
+ {
+  "id": "device-fingerprinting",
+  "kind": "concept",
+  "name": "Device fingerprinting",
+  "type": "Recognising a computer by its details",
+  "about": "Combining small facts about a device so that it can be recognised again without a login. Used against fraud, and easy to misuse.",
+  "related": [
+   "gdpr"
+  ]
+ },
+ {
+  "id": "lean",
+  "kind": "concept",
+  "name": "Lean",
+  "type": "Proofs a computer can check",
+  "about": "A programming language for mathematics. Every step of a proof is spelled out so that a small program can verify it.",
+  "facts": [
+   [
+    "First version",
+    "2013"
+   ]
+  ],
+  "related": [
+   "langlands-program"
+  ]
+ },
+ {
+  "id": "langlands-program",
+  "kind": "concept",
+  "name": "Langlands program",
+  "type": "A bridge inside mathematics",
+  "about": "A set of ideas from 1967 connecting questions about numbers with questions about symmetry.",
+  "facts": [
+   [
+    "Proposed",
+    "1967"
+   ]
+  ],
+  "related": [
+   "lean"
+  ]
+ },
+ {
+  "id": "neocloud",
+  "kind": "concept",
+  "name": "Neocloud",
+  "type": "AI chips for rent",
+  "about": "Companies that buy AI chips, often with borrowed money, and rent them to others.",
+  "related": [
+   "coreweave",
+   "nvidia"
+  ]
+ },
+ {
+  "id": "ai-and-jobs",
+  "kind": "concept",
+  "name": "AI and jobs",
+  "type": "Who does the work",
+  "about": "Which tasks AI takes over, which it changes, and who gets the money that is saved."
+ },
+ {
+  "id": "deepfake",
+  "kind": "concept",
+  "name": "Deepfake",
+  "type": "Convincing fake media",
+  "about": "Pictures, sound or video made with AI to look like a real person said or did something.",
+  "related": [
+   "content-credentials"
+  ]
+ },
+ {
+  "id": "content-credentials",
+  "kind": "concept",
+  "name": "Content credentials",
+  "type": "A label for where an image comes from",
+  "about": "A signed record attached to a picture that shows how it was made and edited.",
+  "related": [
+   "deepfake"
+  ]
+ }
+]

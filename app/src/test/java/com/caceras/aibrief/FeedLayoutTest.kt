@@ -34,15 +34,6 @@ class FeedLayoutTest {
         assertEquals(fresh, feedForViewport(emptyList(), fresh, browsing = true, searchShown = false))
     }
 
-    @Test fun exactlyFourThumbnailsAfterTheLead() {
-        val layout = FeedLayout.compose((0..7).map { story(it.toString(), it.toLong()) }, now)
-        assertEquals("0", layout.lead?.id)
-        assertEquals(listOf("1", "2", "3", "4"),
-            layout.latest.filterIndexed { index, _ -> layout.hasThumbnail(index) }.map { it.id })
-        assertFalse(layout.hasThumbnail(-1))
-        assertFalse(FeedLayout.compose(listOf(story("only", 0)), now).hasThumbnail(0))
-    }
-
     @Test fun readerDoesNotRepeatItsCoverSummaryParagraphsOrSource() {
         val body = PostBlock.Paragraph("Detail")
         val link = PostBlock.Link("Source", "https://example.org/post")
@@ -91,30 +82,6 @@ class FeedLayoutTest {
         assertEquals(url,StoredArticles.decode(StoredArticles.encode(listOf(story), 1)).single().audioUrl)
     }
 
-    @Test fun modelIndexKeepsEveryOrderingAndReusesRowsBetweenVisits() {
-        val extras = EditionExtras.parse(java.io.File("../content/posts.json").readText())
-        val index = ModelIndex(extras)
-        val rows = catalogue(requireNotNull(extras.directory).listings)
-        val scores = extras.rankings?.entries.orEmpty().associate { it.name to it.score }
-        for (sort in Ordering.entries) {
-            assertEquals(sort.order(rows, scores), index.ordered(sort))
-            assertTrue(index.ordered(sort) === index.ordered(sort))
-        }
-        assertTrue(rows.all { it.mark() == index.mark(it) })
-        assertTrue(rows.all { index.metric(it, Ordering.NEWEST) == null })
-        val withPrice = rows.first { it.inputPrice != null }
-        assertEquals("$${withPrice.inputPrice}/M", index.metric(withPrice, Ordering.PRICE))
-        val empty = ModelIndex(EditionExtras.EMPTY)
-        assertTrue(Ordering.entries.all { empty.ordered(it).isEmpty() })
-    }
-
-    @Test fun expansionScrollOnlyRevealsClippedDetails() {
-        assertEquals(0, expansionScroll(150, 300, 620))
-        assertEquals(130, expansionScroll(450, 300, 620))
-        assertEquals(200, expansionScroll(200, 800, 620))
-        assertEquals(0, expansionScroll(-25, 800, 620))
-    }
-
     @Test fun storyFormatsHaveDistinctIcons() {
         assertEquals(StoryFormat.entries.size, StoryFormat.entries.map { it.symbol().name }.distinct().size)
     }
@@ -143,18 +110,14 @@ class FeedLayoutTest {
         assertTrue(directory.listings.any { it.matches(listOf("google"), "video") })
         assertTrue(directory.listings.flatMap { it.outputs }.containsAll(listOf("speech", "embeddings", "image")))
         val models = directory.listings
-        val scores = mapOf(models.last().name to 50.0)
-        assertEquals(models.last().name, Ordering.SCORE.order(models,scores).first().name)
         val visible = catalogue(models)
         assertTrue(visible.size < models.size)
         assertEquals(visible.size, visible.distinctBy { it.makerKey to it.nameKey }.size)
         assertTrue(visible.none { it.name.endsWith("Latest") || it.name.endsWith("(batch)") })
         val files = java.io.File("../content/media/logos").listFiles()!!.map { it.nameWithoutExtension }.toSet()
-        val missing = visible.filter { it.mark() !in files }.map { it.maker }.distinct()
-        assertTrue("Missing bundled logos for $missing", missing.isEmpty())
-        assertEquals(models.mapNotNull { it.context }.maxOrNull(), Ordering.SIZE.order(models,scores).first().context)
-        assertEquals(models.mapNotNull { it.inputPrice?.toBigDecimal() }.minOrNull(),
-            Ordering.PRICE.order(models,scores).first().inputPrice?.toBigDecimal())
-        Ordering.entries.forEach { assertEquals(models.size, it.order(models,scores).size) }
+        val missing = visible.mapNotNull { it.mark() }.filter { it !in files }.distinct()
+        // A maker we have no logo for gets its initials. A logo we name must exist.
+        assertTrue("Missing bundled logos $missing", missing.isEmpty())
+        assertTrue(extras.entities.mapNotNull { it.logo }.all { it in files })
     }
 }

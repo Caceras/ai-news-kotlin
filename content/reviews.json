@@ -1,0 +1,157 @@
+{
+ "Claude Opus 5.6": {
+  "verdict": "The strongest model you can buy right now, and it costs less per task than the model just below it.",
+  "best": "Hard problems, long projects, code",
+  "weak": "Slow at full strength"
+ },
+ "Claude Fable 5.2": {
+  "verdict": "Close to the top on quality, but nearly three times the price of Opus 5.6 per task and twice the wait.",
+  "best": "Work where a second strong opinion is worth paying for",
+  "weak": "The most expensive model here"
+ },
+ "GPT-6.3 Astra": {
+  "verdict": "A shade behind the leader, clearly faster, and cheaper per task. A very safe choice.",
+  "best": "Demanding work with less waiting",
+  "weak": "High price per word"
+ },
+ "Gemini 4 Neon": {
+  "verdict": "Top-tier quality with a very long memory. Costs about as much per task as Opus 5.6 without quite matching it.",
+  "best": "Large documents, images and video",
+  "weak": "Price at full strength"
+ },
+ "Claude Sonnet 5.6": {
+  "verdict": "Does most of what Opus does for two thirds of the cost.",
+  "best": "Daily coding and writing",
+  "weak": "Still not cheap at full strength"
+ },
+ "Gemini 4 Carbon": {
+  "verdict": "Strong on security and technical work. For most other things newer Gemini models give you more for less.",
+  "best": "Technical and security work",
+  "weak": "Slow, and beaten by cheaper siblings"
+ },
+ "Gemini Helium": {
+  "verdict": "As good as Gemini 4 Carbon in less than half the time and at less than half the cost. The pick of Google's range.",
+  "best": "Quick answers and agents",
+  "weak": "Behind the top five on the hardest tasks"
+ },
+ "GPT-6.2 Sol": {
+  "verdict": "The best deal among the strong models. About one dollar per task, where the leaders take eight to twelve.",
+  "best": "Almost everything, if money matters",
+  "weak": "A clear step below the leaders"
+ },
+ "Gemini 4 Hydrogen": {
+  "verdict": "A solid workhorse, now overshadowed by Helium.",
+  "best": "Everyday tasks",
+  "weak": "Helium costs the same and scores higher"
+ },
+ "GPT-6.1 Terra": {
+  "verdict": "Good quality for about a dollar per task. Sol is better for the same money.",
+  "best": "Existing setups that already use it",
+  "weak": "Outclassed by Sol"
+ },
+ "Kimi K3.2 Flash": {
+  "verdict": "Surprisingly clever for its price. You pay with patience.",
+  "best": "Long documents on a budget",
+  "weak": "More than half an hour per hard task"
+ },
+ "MiniMax-M4": {
+  "verdict": "A capable all-rounder at a friendly price that takes its time.",
+  "best": "Background jobs",
+  "weak": "Slow"
+ },
+ "Kimi K3.1 Pro": {
+  "verdict": "The strongest model whose weights you can download.",
+  "best": "Running a strong model on your own servers",
+  "weak": "Slow and heavy"
+ },
+ "DeepSeek V4.1 Flash 1214": {
+  "verdict": "The world's most used model on OpenRouter, for good reason: open, quick to respond and very cheap.",
+  "best": "Large volumes of ordinary work",
+  "weak": "Well below the leaders on hard problems"
+ },
+ "Qwen4 Max": {
+  "verdict": "Balanced and fairly priced, without standing out anywhere.",
+  "best": "General use",
+  "weak": "Others are cheaper or better"
+ },
+ "Muse Ember 1.1": {
+  "verdict": "Nine cents per task. Nothing else this capable comes close on price.",
+  "best": "Simple tasks in enormous numbers",
+  "weak": "Not for difficult reasoning"
+ },
+ "Muse Wonder": {
+  "verdict": "Very fast answers, at a price that is hard to justify next to the competition.",
+  "best": "When speed is everything",
+  "weak": "Expensive for its level"
+ },
+ "GLM-5.4": {
+  "verdict": "A good open model, but costly to run at full strength.",
+  "best": "Teams that want open weights",
+  "weak": "Price per task"
+ },
+ "Mistral 5 Flash": {
+  "verdict": "Europe's best small model: open, quick and under a dollar per task.",
+  "best": "European companies that want control",
+  "weak": "Not for the hardest tasks"
+ },
+ "Mistral 5 Nano": {
+  "verdict": "Small, open and fast. A good engine for simple automation.",
+  "best": "Sorting, summarising, simple agents",
+  "weak": "Limited depth"
+ },
+ "Grok 4.7": {
+  "verdict": "The highest price per task after Claude Fable 5.2, with results in the lower half. Hard to recommend.",
+  "best": "Questions about what is happening on X",
+  "weak": "Price and quality both lag"
+ },
+ "Claude Haiku 5.5": {
+  "verdict": "Low price per word, but it thinks for so long that the task ends up costing more than you expect.",
+  "best": "Short, simple requests",
+  "weak": "Use it at a lower setting"
+ },
+ "GPT-6 Luna": {
+  "verdict": "Tiny, cheap and popular. Does small jobs well.",
+  "best": "Classification and short answers",
+  "weak": "Do not ask it to reason"
+ },
+ "GPT Image 2.6 Sunburst": {
+  "verdict": "The best images of any model in blind tests, at twenty-one cents each.",
+  "best": "Images that have to be right",
+  "weak": "Six times the price of the runner-up from Google"
+ },
+ "Nano Banana 3": {
+  "verdict": "Nearly the same quality as OpenAI's best for a sixth of the price.",
+  "best": "Editing photos and making many images",
+  "weak": "Slightly behind on complex scenes"
+ },
+ "FLUX 3.1 Image": {
+  "verdict": "Good quality and low price from a European company.",
+  "best": "Large volumes of images",
+  "weak": "Not at the very top"
+ },
+ "Muse Image 2": {
+  "verdict": "One cent per image, and still in the top ten.",
+  "best": "Drafts and ideas",
+  "weak": "Less detail"
+ },
+ "Kling 4.5 Preview": {
+  "verdict": "Currently the video model people prefer in blind tests.",
+  "best": "Short clips that need to look real",
+  "weak": "Still a preview"
+ },
+ "Muse Video 2": {
+  "verdict": "Almost as good as the leader for a third of the price.",
+  "best": "Video on a budget",
+  "weak": "Works best for short clips"
+ },
+ "Qwen-Audio-4-TTS": {
+  "verdict": "The most natural voice in blind tests, released only days ago.",
+  "best": "Narration",
+  "weak": "Not yet for sale everywhere"
+ },
+ "Eleven v4": {
+  "verdict": "Excellent voices with many languages and fine control. You pay for it.",
+  "best": "Audiobooks and dubbing",
+  "weak": "The highest price among the leaders"
+ }
+}

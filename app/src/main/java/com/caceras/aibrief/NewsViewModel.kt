@@ -81,7 +81,7 @@ class NewsViewModel(
     /** Only the first composition in this view model starts background work. */
     fun onEditionDrawn(): Boolean = editionDrawn.complete(Unit)
 
-    private val _models = MutableStateFlow<ModelIndex?>(null)
+    private val _models = MutableStateFlow<DirectoryIndex?>(null)
     internal val models = _models.asStateFlow()
     private var directorySource: Lazy<EditionExtras>? = null
     private var indexing: Job? = null
@@ -94,12 +94,12 @@ class NewsViewModel(
         indexing?.cancel()
         indexing = viewModelScope.launch {
             try {
-                _models.value = withContext(Dispatchers.Default) { ModelIndex(source.value) }
+                _models.value = withContext(Dispatchers.Default) { DirectoryIndex(source.value) }
             } catch (error: Exception) {
                 if (error is CancellationException) throw error
                 // An unreadable optional module must not take down News.
                 directorySource = null
-                if (_models.value == null) _models.value = ModelIndex(EditionExtras.EMPTY)
+                if (_models.value == null) _models.value = DirectoryIndex(EditionExtras.EMPTY)
             }
         }
     }

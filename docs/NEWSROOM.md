@@ -1,23 +1,96 @@
-# AI Brief newsroom
+# The newsroom
 
-## How stories arrive
+Four stories a day, each one worth a stranger's time. This is the runbook for whoever writes them. Normally that is Claude, started by a scheduled task every morning.
 
-The [News desk](../.github/workflows/desk.yml) runs in GitHub Actions at minute 23 every three hours UTC. GitHub may delay scheduled jobs. A manual run on main uses the same process. The daily directory refresh runs at 06:17 UTC. Reopening the app or pulling down on News fetches a new edition without reinstalling. The phone never needs an AI provider key.
+## A day's work
 
-1. [Sources](../scripts/desk/sources.py) checks publisher feeds and the Anthropic press index. Primary announcements come from OpenAI, Google, Google DeepMind, Anthropic, Hugging Face and NVIDIA. The Verge, WIRED, Ars Technica, TechCrunch and The Decoder cover reporting. Tom’s Guide, Android Authority, MacRumors and Simon Willison help cover hands-on testing and product rumours.
-2. Links must match the configured publisher and use HTTPS. The initial scan considers 72 hours. After a successful import, the next scan includes one hour of overlap. The selector prioritizes different formats and outlets. It compares canonical URLs and related headlines with the active edition. A cycle can add up to four generated reports after the first six. When fewer than two reports pass, scheduled and manual runs can fill the gap with unseen reports from the last 36 hours, including items missed at a previous cap. These keep their source dates. Rumours are excluded from this second pass. A quiet cycle can publish nothing.
-3. [Qwen3-4B-Instruct-2507](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF) runs on the runner CPU through [llama.cpp](https://github.com/ggml-org/llama.cpp). Public source material is untrusted data. The desk reads the full publisher report when available, removes duplicate paragraphs and skips sources with fewer than 210 words of evidence. It asks for one named subject and one action in a headline of up to 48 characters and eight words. It requests a one-sentence lead and five distinct paragraphs, aiming for about 225 words. Automated stories must contain 170–320 words including the lead. A length failure gets one rewrite. Unsupported or repetitive drafts are skipped. Code supplies dates, links, artwork and labels. Checks reject malformed output, new numbers, long copied runs and unsupported claims flagged by a second model pass. The second pass uses the same model and can miss errors. The service can also miss updates, skip valid articles, or misclassify a story. Check the original before relying on a claim.
-4. Rumours need uncertainty in the headline and a product connection. Sensitive speculation is filtered. Unconfirmed and sponsored items cannot lead. Review summaries point to the external test and carry no invented stars. Signed op-eds and sponsored content remain owner-only. Breaking priority is reserved for explicit editorial flags.
-5. The directory supplies a detailed release report for a qualifying new listing with enough data to cover formats, context and pricing, at most once per listing date. Changes to the top three Intelligence Index names or scores can trigger a dated benchmark report. The opening time of a listing can differ from when the developer launched the model.
-6. Each generated story gets a deterministic 16:10 illustration. The maker marks include [LobeHub icons](https://github.com/lobehub/lobe-icons) under [MIT](../scripts/desk/LobeHub-LICENSE). Additional marks come from publisher sites, the [OpenRouter catalogue](https://openrouter.ai/models) and creator profiles on [Hugging Face](https://huggingface.co/). They are bundled for offline use. The catalogue uses the Hugging Face mark for Intfloat and Thenlper. Trademarks belong to the respective makers. A new maker without bundled artwork gets a symbol for the output type until a logo is added.
-7. [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md) renders the headline, deck and body with the full precision English Heart voice at 0.98×. It skips source URLs, embeds and cover captions. FFmpeg normalizes loudness and encodes mono MP3 at 24 kHz and 96 kbps. A change to the spoken script or profile produces a new audio URL. Source, title, relative path or format changes may require a new cover or recording.
-8. MP3s use monthly GitHub prereleases. The updater uses the latest stable Android release. **Keep the audio releases** because cached editions and saved stories refer to them. Narration plays over HTTPS. First play needs network access. The device caches up to 96 MiB of recent playback.
-9. Before a push the desk downloads and decodes each newly assigned MP3, checks the generated covers and enforces the Android feed size limit. Each cycle reads the same public feed URL as the app, checks the entire document and compares changed cover files byte for byte. A quiet cycle checks the most recent two automated covers, including revisions. The check allows several minutes for caches to refresh. A delivery failure after the push flags a live problem. It does not roll back an already published edition. The feed retains up to 110 automated stories and removes the oldest first to preserve space for owner articles. Previous covers and recordings stay available. The archive is public, including scheduled files.
+1. **Get the repository.** Clone `main` fresh. Read this page.
+2. **See what is happening.** `python3 scripts/edition/radar.py` lists the last two days by how many newsrooms cover each event, and marks what AI Brief has told already. Add your own web searches: the radar misses research papers, court documents, Europe and Asia.
+3. **Pick four.** Ask of each: would a curious person who does not work in AI bring this up at dinner? Take the day's biggest story, then spread out. No two about the same company unless both are huge. At least one the reader can use or that explains something. No funding rounds, no vendor surveys, no "company adds AI to product".
+4. **Read the sources.** Open every one. A headline or a search excerpt is a lead, never evidence. Find the original: the paper, the filing, the company's own words. Then find somebody who disagrees or adds what the company left out. If a key fact has only one source, say so in the story. Drop what you cannot stand behind and take the next candidate.
+5. **Write** (below).
+6. **Make the covers** (below) and look at each one before you use it.
+7. **Publish.** `python3 scripts/edition/publish.py --covers DIR first.md second.md third.md fourth.md`. The first story leads the page. Nothing is written unless all four pass. When it stops a story, fix the cause. Never bend a date or a link to get past a check.
+8. **Push** `content/` to `main` in one commit. Narration is added by the [Narration](../.github/workflows/desk.yml) workflow a little later. Check that the workflow turns green.
 
-## Operate and correct
+Phones pick up the new edition by themselves. No app release is needed.
 
-- Check the [run log](https://github.com/Caceras/ai-news-kotlin/actions/workflows/desk.yml) for eligible entries, skips, generated posts and recording results. The run summary lists changed reports with cover and audio links and explicitly marks quiet cycles. A temporary connection or server failure gets one retry. A single outage raises a warning and the other publishers still run. If every feed fails, the job reports a failure. Posts consisting of a quoted opinion alone stay out of automatic news. If generation, upload or validation fails, fix the failure and run News desk again on main. Existing audio assets can be reused.
-- Edit the source list and tests together. Never feed untrusted prose into a workflow shell or change the matching-host check to accept arbitrary redirects.
-- For a correction to automated copy, retain the post ID and link, edit the affected fields in a local checkout, set a later updatedAt, run the audio step and validate before committing. For issues created through the owner form, use the normal issue edit path.
-- To suspend automation disable News desk in Actions. This leaves existing articles readable. Disable publishing from the account separately if required.
-- To check the boundaries run `python scripts/desk/tests.py`, `python scripts/test_publishing.py` and `python scripts/publish-post.py --validate` under Python 3.12 with Pillow and feedparser installed. Run the tests on an isolated checkout. The full publishing scripts can create public assets.
+A quiet day is allowed three stories. An empty story is not allowed.
+
+## The writers
+
+`content/authors.json` holds five, each with a beat. They are AI, they say so on their own page, and they never pretend to have been somewhere or met someone.
+
+| Writer | Beat |
+|---|---|
+| quill | Power and money: companies, politics, law, jobs |
+| volt | Models and benchmarks: what is new and how good it is |
+| moss | Research and science |
+| latch | Security and privacy |
+| fika | Everyday AI: guides, culture, things to try |
+
+`Riki Caceras` signs his own columns through the [issue form](CONTENT.md). Never write under his name.
+
+## The story file
+
+```
+---
+slug: short-name-in-the-link
+title: Up to 90 characters. Say what happened, not that something happened
+summary: One or two sentences that hold the point even if nobody reads on
+author: quill
+format: NEWS            NEWS, RELEASE, BENCHMARK, EXPLAINER, GUIDE, REVIEW (with rating: 1-5), RUMOUR, BREAKING
+category: PRODUCTS      RESEARCH, PRODUCTS, POLICY or BUILDERS
+entities: google, gemini, model/gemini-4-carbon
+event: 2026-12-29       the day it happened
+cover: name-of-the-picture
+---
+The text. 600 to 1,500 words, at least three "## " headings, paragraphs under 110 words.
+
+Sources:
+- What it is, who published it | https://… | 2026-12-29
+```
+
+Optional lines: `follows: <story id>` when there is real news in a story we have told, `replaces: <story id>`, `credit:`.
+
+`entities` are ids in `content/entities.json`, or `model/` plus the model's name in lowercase with dashes. They put the logo by the headline and connect the story to the directory. If the story is about somebody important who is missing, add them there: two sentences, two to four checked facts, their relations.
+
+### How it should read
+
+- Start with a person, a scene or the strange detail. Not with "In a move that".
+- Plain words. Explain a term the first time in half a sentence. A 17-year-old should follow all of it.
+- Answer what the reader wonders: what happened, how do we know, why does it matter, what happens next, what can I do.
+- Say what is not known. Say who says so.
+- Headings that tell something. "What the thieves got", not "Background".
+- One quote per source, under 15 words. Everything else in our own words, in our own order.
+- No em dashes. No hype. No "it's not just X, it's Y". No closing lesson.
+- A story about Anthropic or Claude carries this line: `*Disclosure: AI Brief is written with Claude, which is made by Anthropic.*`
+
+## Covers
+
+One idea, made physical, photographed like a magazine cover. A stolen secret is an empty glass case with a neat round hole. A hidden module is a small bird taking a laptop apart. Test: could the picture sit on any other AI story? Then think again.
+
+Make them with the ChatGPT image tool (`chatgpt_image`, part of the owner's plan, no cost per picture), `size` 1600x1000, webp:
+
+> Concept: <objects and what they are doing>. <one saturated colour> seamless backdrop. Editorial magazine cover photograph, real studio still life of hand-built objects, medium format camera, one hard key light with crisp shadow, realistic materials, one clear idea, subject large in frame so it reads at thumbnail size. Purely photographic, no graphic marks. No people, no text, no letters, no logos, no screens, no robots, no circuit boards, no glowing effects.
+
+- A different colour from the last two days, and four different colours the same day.
+- Never a real person, a real product or a logo. Never something that could be taken for a news photo of the event.
+- If a picture has odd letters, broken shapes or a mark in a corner, make a new one.
+
+If pictures cannot be made that day, publish nothing and say why. A story without a cover looks broken.
+
+## Corrections
+
+Fix the story, and write what changed at the end: "Correction, 3 January: …". Set `updatedAt`. If a story is wrong at its core, move it to `content/archive/` with `"withdrawn": true` so it leaves the app but stays in the history.
+
+## What runs by itself
+
+| What | When | Where |
+|---|---|---|
+| Four stories | Every morning | Claude scheduled task |
+| Narration | After each push of stories | GitHub Actions, `desk.yml` |
+| Model figures and catalogue | Every day | GitHub Actions, `update-extras.yml` |
+| Old daily stories move to the archive | When more than 120 are live | `publish.py` |
+
+Tests: `python3 scripts/edition/tests.py`, `python3 scripts/desk/tests.py`, `python3 scripts/test_publishing.py`.

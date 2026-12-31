@@ -18,16 +18,21 @@ from PIL import Image
 src, out = map(pathlib.Path, sys.argv[1:])
 for f in src.glob("*.webp"):
     Image.open(f).convert("RGB").resize((800, 500)).save(out / (f.stem + ".png"))
+for f in (src / "logos").iterdir():
+    Image.open(f).convert("RGBA").save(out / ("logo-" + f.stem + ".png"))
 PY
 sed -i 's/    id("org.jetbrains.kotlin.plugin.compose") version "2.1.21" apply false/&\n    id("app.cash.paparazzi") version "2.0.0-alpha02" apply false/' build.gradle.kts
 sed -i '0,/id("org.jetbrains.kotlin.plugin.compose")$/s//id("org.jetbrains.kotlin.plugin.compose")\n    id("app.cash.paparazzi")/' app/build.gradle.kts
 # The screens are private to MainActivity.kt; the copy opens them to the snapshot test.
-sed -i 's/^private fun \(Masthead\|BottomNavigation\|FeedScreen\|ExploreScreen\|AboutScreen\)/internal fun \1/; s/^private enum class NavTab/internal enum class NavTab/' \
+sed -i 's/^private fun \(Masthead\|BottomNavigation\|FeedScreen\)/internal fun \1/; s/^private enum class NavTab/internal enum class NavTab/' \
   app/src/main/java/com/caceras/aibrief/MainActivity.kt
 # Pictures load from the network in the app; here each published cover is read
 # from content/media on the first frame, so snapshots show the real artwork.
-sed -i 's/^    val bitmap = image?.bitmap$/    val bitmap = image?.bitmap ?: snapshotBitmap(imageUrl)/' \
+sed -i 's/^    val bitmap = image?.bitmap$/    val bitmap = image?.bitmap ?: snapshotBitmap(imageUrl)/; s/^        image?.bitmap?.let {$/        (image?.bitmap ?: snapshotBitmap(imageUrl))?.let {/' \
   app/src/main/java/com/caceras/aibrief/ui/components/ArticleImage.kt
+# The directory opens on All in the app; a snapshot can name the part it wants to see.
+sed -i 's/mutableStateOf(Section.ALL)/mutableStateOf(com.caceras.aibrief.ui.components.snapshotSection?.let(Section::valueOf) ?: Section.ALL)/; s/mutableStateOf(Modality.TEXT)/mutableStateOf(com.caceras.aibrief.ui.components.snapshotModality?.let(Modality::valueOf) ?: Modality.TEXT)/' \
+  app/src/main/java/com/caceras/aibrief/DirectoryScreen.kt
 cat > app/src/main/java/com/caceras/aibrief/ui/components/SnapshotImages.kt <<KT
 package com.caceras.aibrief.ui.components
 
@@ -36,9 +41,13 @@ import java.io.File
 
 private val decoded = HashMap<String, Bitmap?>()
 
+internal var snapshotSection: String? = null
+internal var snapshotModality: String? = null
+
 /** Reads the PNG with ImageIO (by reflection: unit tests compile against android.jar). */
 internal fun snapshotBitmap(url: String): Bitmap? = decoded.getOrPut(url) {
-    val file = File("$work/build/snapshot-media", url.substringAfterLast('/').substringBeforeLast('.') + ".png")
+    val name = (if ("/logos/" in url) "logo-" else "") + url.substringAfterLast('/').substringBeforeLast('.')
+    val file = File("$work/build/snapshot-media", "\$name.png")
     if (!file.exists()) return@getOrPut null
     val image = Class.forName("javax.imageio.ImageIO").getMethod("read", File::class.java).invoke(null, file)
     val cls = image.javaClass

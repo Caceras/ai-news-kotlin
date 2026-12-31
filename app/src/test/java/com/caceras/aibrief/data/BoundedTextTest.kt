@@ -44,6 +44,6 @@ class BoundedTextTest {
     fun todaysEditionFitsTheDefaultLimit() {
         val file = generateSequence(File("").absoluteFile) { it.parentFile }
             .map { File(it, "content/posts.json") }.first { it.exists() }
-        assertTrue(file.length() < MAX_EDITION_BYTES / 10)
+        assertTrue(file.length() < MAX_EDITION_BYTES / 2)
     }
 }

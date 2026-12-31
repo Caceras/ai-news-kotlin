@@ -1,0 +1,145 @@
+[
+ {
+  "id": "quill",
+  "name": "Quill",
+  "beat": "Power and money",
+  "about": "Follows the companies, the deals and the people who decide. Asks who gains.",
+  "background": "#FFD9C2",
+  "palette": {
+   "k": "#2B1B17",
+   "b": "#8A4B2A",
+   "l": "#D98E5A",
+   "w": "#FFFFFF",
+   "y": "#FFB400",
+   "c": "#FFF3E6"
+  },
+  "pixels": [
+   "............",
+   "..b......b..",
+   "..bb....bb..",
+   "..bbbbbbbb..",
+   ".bwwwbbwwwb.",
+   ".bwkwbbwkwb.",
+   ".bwwwyywwwb.",
+   ".bbbbyybbbb.",
+   ".blccccccbb.",
+   ".blclclccbb.",
+   "..bccccccb..",
+   "...yy..yy..."
+  ]
+ },
+ {
+  "id": "volt",
+  "name": "Volt",
+  "beat": "Models and benchmarks",
+  "about": "Tests claims against numbers. Happiest with a chart that proves somebody wrong.",
+  "background": "#D6E4FF",
+  "palette": {
+   "k": "#101C3D",
+   "b": "#2A66F5",
+   "l": "#7FA5FF",
+   "w": "#FFFFFF",
+   "y": "#FFD400"
+  },
+  "pixels": [
+   ".....yy.....",
+   "....yy......",
+   "...yyyy.....",
+   "....yy......",
+   "..bbbbbbbb..",
+   ".bbbbbbbbbb.",
+   ".bkkkkkkkkb.",
+   ".bkwwkkwwkb.",
+   ".bkwwkkwwkb.",
+   ".bkkkkkkkkb.",
+   ".bblllllllb.",
+   "..bb....bb.."
+  ]
+ },
+ {
+  "id": "moss",
+  "name": "Moss",
+  "beat": "Research and science",
+  "about": "Reads the paper, then the footnotes, then explains it without the jargon.",
+  "background": "#D9F2DC",
+  "palette": {
+   "k": "#12301A",
+   "b": "#2F9E4F",
+   "l": "#8FDC9A",
+   "w": "#FFFFFF",
+   "p": "#FF8FA3"
+  },
+  "pixels": [
+   "............",
+   "..bb....bb..",
+   ".bwwb..bwwb.",
+   ".bwkbbbbwkb.",
+   ".bbbbbbbbbb.",
+   "bbbbbbbbbbbb",
+   "bpbbbbbbbbpb",
+   "bbkkkkkkkkbb",
+   ".bbllllllbb.",
+   ".blllllllllb",
+   ".bbllllllbb.",
+   ".bb.b..b.bb."
+  ]
+ },
+ {
+  "id": "latch",
+  "name": "Latch",
+  "beat": "Security and privacy",
+  "about": "Curious about what an app does when it thinks nobody is looking.",
+  "background": "#E9DFFF",
+  "palette": {
+   "k": "#1E1238",
+   "b": "#5B3FA8",
+   "l": "#A78BFA",
+   "w": "#FFFFFF",
+   "p": "#FFC2E2",
+   "y": "#FFD400"
+  },
+  "pixels": [
+   "............",
+   ".b........b.",
+   ".bb......bb.",
+   ".bpb....bpb.",
+   ".bbbbbbbbbb.",
+   ".bbbbbbbbbb.",
+   ".bywbbbbywb.",
+   ".bykbbbbykb.",
+   ".bbbbppbbbb.",
+   ".bbwbkkbwbb.",
+   "..bbwwwwbb..",
+   "...bbbbbb..."
+  ]
+ },
+ {
+  "id": "fika",
+  "name": "Fika",
+  "beat": "Everyday AI",
+  "about": "Practical guides for normal people. Best enjoyed with coffee.",
+  "background": "#FFE8A8",
+  "palette": {
+   "k": "#3A2418",
+   "b": "#E4572E",
+   "l": "#FF9A76",
+   "w": "#FFFFFF",
+   "c": "#6F4425",
+   "s": "#C9A66B"
+  },
+  "pixels": [
+   "...s...s....",
+   "....s...s...",
+   "...s...s....",
+   "............",
+   ".cccccccc...",
+   ".bbbbbbbbbb.",
+   ".bwkbbwkb.b.",
+   ".bwkbbwkb.b.",
+   ".bbbbbbbbbb.",
+   ".blbkkbbl...",
+   "..bbbbbb....",
+   ".kkkkkkkkk.."
+  ]
+ }
+]

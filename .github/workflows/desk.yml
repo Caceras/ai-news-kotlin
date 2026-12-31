@@ -1,8 +1,7 @@
-name: News desk
+name: Narration
+# Writes nothing itself: it adds audio to stories that lack it, then checks the public files.
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '23 */3 * * *'
   push:
     branches: [main]
     paths: ['scripts/desk/**', '.github/workflows/desk.yml', 'content/posts.json']
@@ -12,7 +11,7 @@ concurrency:
   group: editorial-publishing
   cancel-in-progress: false
 jobs:
-  publish:
+  narrate:
     runs-on: ubuntu-latest
     if: github.ref == 'refs/heads/main'
     timeout-minutes: 75
@@ -25,11 +24,8 @@ jobs:
           python-version: '3.12'
       - uses: actions/cache@v4
         with:
-          path: |
-            ${{ runner.temp }}/desk/news.gguf
-            ${{ runner.temp }}/desk/server.tar.gz
-            ${{ runner.temp }}/heart
-          key: ai-brief-cpu-v1-${{ hashFiles('scripts/desk/ingest.sh', 'scripts/desk/weights.sha256') }}
+          path: ${{ runner.temp }}/heart
+          key: ai-brief-voice-v1-${{ hashFiles('scripts/desk/weights.sha256') }}
       - run: bash scripts/desk/run.sh
         env:
           GH_TOKEN: ${{ github.token }}

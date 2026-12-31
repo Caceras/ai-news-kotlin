@@ -59,6 +59,29 @@ def tap(needle):
     time.sleep(1)
 
 
+def tab(name):
+    """The bottom bar is the lowest place a tab's name appears."""
+    node = max(visible(name), key=lambda n: int(re.findall(r'\d+', n.get('bounds'))[1]))
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
+    adb('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
+    time.sleep(1.5)
+
+
+def back():
+    adb('shell', 'input', 'keyevent', '4')
+    time.sleep(1)
+
+
+def write(index, words):
+    """Types into the nth text field on screen and puts the keyboard away."""
+    node = [n for n in hierarchy().iter('node') if n.get('class') == 'android.widget.EditText'][index]
+    x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
+    adb('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
+    time.sleep(1)
+    adb('shell', 'input', 'text', words.replace(' ', '%s'))
+    time.sleep(.5)
+
+
 def capture(name):
     OUT.joinpath(name + '.png').write_bytes(adb('exec-out', 'screencap', '-p', binary=True))
 
@@ -119,27 +142,30 @@ try:
                 raise AssertionError('Unexpected reader control: ' + unwanted)
     assert_clean_reader()
     checks.append('Only navigation and listening controls in the header')
-    require_text('Listen')
     capture('02-reader')
-    # The radio must not push the byline or story as its state changes.
-    # This run starts with cleared storage and no network, so expect retry.
-    def reader_bounds():
-        root = hierarchy()
-        return {node.get('text'): node.get('bounds') for node in root.iter('node')
-                if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
-                and node.get('text') != lead}
+    # A story gets its recording a little after it is published.
+    if visible('Listen'):
+        # The radio must not push the byline or story as its state changes.
+        # This run starts with cleared storage and no network, so expect retry.
+        def reader_bounds():
+            root = hierarchy()
+            return {node.get('text'): node.get('bounds') for node in root.iter('node')
+                    if node.get('text') and node.get('text') not in ('Listen', 'Retry', 'Pause', 'Play')
+                    and node.get('text') != lead}
 
-    before_audio = reader_bounds()
-    tap('Listen')
-    require_text('Retry audio')
-    after_audio = reader_bounds()
-    common = before_audio.keys() & after_audio.keys()
-    if not common or any(before_audio[k] != after_audio[k] for k in common):
-        raise AssertionError('Visible reader text moved during offline audio startup')
-    checks.append('Reader text stays in place on offline audio startup')
-    capture('02-offline-audio')
-    tap('Close player')
-    scroll_until('Up next')
+        before_audio = reader_bounds()
+        tap('Listen')
+        require_text('Retry audio')
+        after_audio = reader_bounds()
+        common = before_audio.keys() & after_audio.keys()
+        if not common or any(before_audio[k] != after_audio[k] for k in common):
+            raise AssertionError('Visible reader text moved during offline audio startup')
+        checks.append('Reader text stays in place on offline audio startup')
+        capture('02-offline-audio')
+        tap('Close player')
+    require_text('AI writer')
+    for part in ('In this story', 'Comments', 'Up next'):
+        scroll_until(part)
     adb('shell', 'input', 'swipe', '540', '1500', '540', '400', '300')
     time.sleep(.8)
     assert_clean_reader()
@@ -156,15 +182,85 @@ try:
     require_text('Privacy')
     adb('shell','input','keyevent','4')
     time.sleep(1)
+    tab('Directory')
+    capture('05-directory')
     tap('Models')
-    require_text('Newest')
-    require_text('Search models')
+    require_text('Smartest')
     capture('05-models')
+    for order in ('Our score', 'Most for the money', 'Cheapest', 'Fastest', 'Most used', 'Newest'):
+        shown = next(o for o in ('Smartest', 'Our score', 'Most for the money', 'Cheapest', 'Fastest', 'Most used')
+                     if visible(o))
+        tap(shown)
+        tap(order)
+        require_text(order)
+    checks.append('Models can be ordered in every way')
     tap('Newest')
-    tap('Intelligence')
-    require_text('Artificial Analysis')
-    capture('05-benchmarks')
-    tap('News')
+    tap('Smartest')
+    tap('Text')
+    tap('Images')
+    capture('05-images')
+    tap('Companies')
+    scroll_until('Anthropic')
+    tap('Anthropic')
+    require_text('Founded')
+    capture('05-company')
+    scroll_until('Related')
+    scroll_until('Dario Amodei')
+    tap('Dario Amodei')
+    require_text('Chief executive')
+    back()
+    require_text('Related')
+    checks.append('Back returns to the company at the same place')
+    back()
+    require_text('Companies')
+
+    # The forum needs the network. Whatever is written here is deleted again below.
+    tab('Forum')
+    require_text("Couldn't reach the forum")
+    checks.append('The forum explains itself offline')
+    adb('shell', 'svc', 'wifi', 'enable')
+    adb('shell', 'svc', 'data', 'enable')
+    time.sleep(12)
+    tap('Try again')
+    time.sleep(4)
+    if visible("Couldn't reach the forum"):
+        raise AssertionError('No answer from the forum')
+    capture('06-forum')
+    tap('Start a discussion')
+    write(0, 'Automatic check')
+    write(1, 'Deleted in a moment')
+    capture('06-compose')
+    tap('Send')
+    require_text('What should we call you?')
+    name = 'Check ' + str(int(time.time()))[-6:]
+    write(-1, name)
+    capture('06-name')
+    tap('Agree and post')
+    time.sleep(4)
+    require_text(name)
+    write(-1, 'And a reply')
+    tap('Send')
+    time.sleep(4)
+    require_text('And a reply')
+    capture('06-discussion')
+    for _ in range(3):
+        if visible('Start a discussion'):
+            break
+        back()
+    require_text('Automatic check')
+    capture('06-forum-list')
+    tab('Latest')
+    tap('Settings')
+    capture('06-settings')
+    tap('Delete my forum posts')
+    tap('Delete')
+    time.sleep(4)
+    tab('Forum')
+    time.sleep(3)
+    if visible('Automatic check'):
+        raise AssertionError('Deleted posts are still in the forum')
+    checks.append('Posting, replying and deleting in the forum work')
+    tab('Latest')
     # Back from a non-home tab returns to the edition.
     require_text('AI Brief')
     tap('Search articles')

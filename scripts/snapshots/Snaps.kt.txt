@@ -1,126 +1,114 @@
 package com.caceras.aibrief.snap
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.android.resources.NightMode
-import com.caceras.aibrief.BottomNavigation
-import com.caceras.aibrief.FeedScreen
-import com.caceras.aibrief.Masthead
-import com.caceras.aibrief.ExploreScreen
-import com.caceras.aibrief.data.EditionExtras
-import com.caceras.aibrief.AboutScreen
-import com.caceras.aibrief.NavTab
-import com.caceras.aibrief.NewsUiState
-import com.caceras.aibrief.data.CardTheme
-import com.caceras.aibrief.data.FeedFreshness
-import com.caceras.aibrief.data.NewsArticle
-import com.caceras.aibrief.data.NewsCategory
-import com.caceras.aibrief.data.PostBlock
-import com.caceras.aibrief.data.StoryFormat
+import com.caceras.aibrief.*
+import com.caceras.aibrief.data.*
 import com.caceras.aibrief.ui.components.ArticleReader
-import com.caceras.aibrief.ui.components.RowCard
+import com.caceras.aibrief.ui.components.Radio
+import com.caceras.aibrief.ui.components.snapshotModality
+import com.caceras.aibrief.ui.components.snapshotSection
 import com.caceras.aibrief.ui.theme.AiBriefTheme
-import com.caceras.aibrief.update.UpdateState
+import com.caceras.aibrief.ui.theme.Brief
+import java.io.File
 import java.time.Duration
 import java.time.Instant
 import org.junit.Rule
 import org.junit.Test
 
-class Snaps {
-    @get:Rule
-    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_6.copy(screenHeight = 2400, softButtons = false),
-        maxPercentDifference = 100.0)
+internal val snapRaw = listOf(File("../content/posts.json"), File("content/posts.json")).first { it.exists() }.readText()
+internal val snapExtras = EditionExtras.parse(snapRaw)
+internal val snapIndex = DirectoryIndex(snapExtras)
+internal val snapEdition = OwnerPosts.parse(snapRaw).map { it.toArticle() }.sortedByDescending { it.publishedAt }
+internal val snapDoors = Doors({}, {}, {}, {}, {}, {}, {})
 
-    private val now = Instant.now()
-    private val body = listOf(PostBlock.Paragraph("Body text that explains what happened in plain language and why it matters to a reader today."),
-        PostBlock.Heading("What changes next"), PostBlock.Quote("A pulled quote that carries the point.", "Someone, somewhere"),
-        PostBlock.Bullets(listOf("First point", "Second point")), PostBlock.Link("Primary source", "https://example.com"))
-    private fun a(id: String, h: Long, f: StoryFormat, title: String, cat: NewsCategory = NewsCategory.RESEARCH,
-                  kicker: String? = null, author: String = "AI Brief editorial", role: String? = null,
-                  theme: CardTheme? = null, sponsor: String? = null) = NewsArticle(
-        id = id, title = title, source = "AI Brief", author = author, url = "", publishedAt = now.minus(Duration.ofHours(h)),
-        summary = "One line that says what this means for you, set under the headline.", category = cat,
-        blocks = body, format = f, kicker = kicker, authorRole = role, theme = theme, sponsor = sponsor,
-        gallery = if (f == StoryFormat.BREAKING) listOf("https://x.invalid/1.jpg", "https://x.invalid/2.jpg") else emptyList(),
-        imageUrl = if (f == StoryFormat.BREAKING) "https://x.invalid/0.jpg" else null)
-
-    private val extras: EditionExtras = EditionExtras.parse(
-        listOf(java.io.File("../content/posts.json"), java.io.File("content/posts.json")).first { it.exists() }.readText())
-
-    private val edition = listOf(
-        a("b", 1, StoryFormat.BREAKING, "EU regulators open formal probe into frontier model training data", NewsCategory.POLICY, kicker = "Revealed"),
-        a("n1", 2, StoryFormat.NEWS, "Open-weights model matches closed rivals on coding tests", NewsCategory.BUILDERS),
-        a("n2", 3, StoryFormat.NEWS, "Chip shortage eases as new fabs come online", NewsCategory.PRODUCTS),
-        a("n3", 4, StoryFormat.EXPLAINER, "What an image's content credentials can tell you", NewsCategory.POLICY),
-        a("n4", 5, StoryFormat.NEWS, "Small models get good enough for the phone in your pocket"),
-        a("n5", 6, StoryFormat.NEWS, "Before an AI agent acts, decide what it may do", NewsCategory.BUILDERS),
-        a("o1", 7, StoryFormat.OPINION, "We are grading AI on the wrong tests", author = "Riki Caceras", role = "Columnist"),
-        a("o2", 8, StoryFormat.OPINION, "Agents need seatbelts, not speed limits", author = "Ada Lind", role = "Contributor"),
-        a("g1", 9, StoryFormat.GUIDE, "AI for Business", NewsCategory.PRODUCTS, theme = CardTheme.SKY),
-        a("n6", 10, StoryFormat.NEWS, "Labs publish new evaluation suite"),
-        a("n7", 11, StoryFormat.NEWS, "Why grounding matters for answers from your files"),
-        a("s1", 12, StoryFormat.SPONSORED, "Build with AI", NewsCategory.BUILDERS, theme = CardTheme.MINT, sponsor = "Acme Cloud"),
-    )
-
-    private fun feed(at: Int = 0, name: String? = null) = paparazzi.snapshot(name) {
-        AiBriefTheme {
-            Column(Modifier.fillMaxSize()) {
-                Masthead({}, {})
-                androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-                    FeedScreen(NewsUiState(edition, emptyList(), freshness = FeedFreshness.LIVE, extras = extras), UpdateState.Idle,
-                        rememberLazyListState(at), false, "", {}, {}, {}, {}, {}, {}, {}, {})
-                }
-                BottomNavigation(NavTab.HOME) {}
+@Composable
+internal fun Tab(tab: NavTab, forum: ForumState = ForumState(), scrolledTo: Int = 0, masthead: Boolean = false) = AiBriefTheme {
+    Column(Modifier.fillMaxSize().background(Brief.colors.paper)) {
+        if (tab == NavTab.HOME) Masthead({}, false, {}, {})
+        Box(Modifier.weight(1f)) {
+            val list = rememberLazyListState(scrolledTo)
+            when (tab) {
+                NavTab.HOME -> FeedScreen(NewsUiState(snapEdition, emptyList(), freshness = FeedFreshness.LIVE), list, false, "", {}, {}, {}, 0.dp, {})
+                NavTab.DIRECTORY -> DirectoryScreen(snapIndex, snapEdition, list, 0.dp, true, {}, {})
+                NavTab.FORUM -> ForumScreen(forum, list, 0.dp, true, {}, snapDoors)
             }
         }
+        BottomNavigation(tab) {}
     }
+}
 
-    @Test fun feedLight() { feed(0, "a"); feed(3, "b"); feed(6, "c"); feed(10, "d"); feed(14, "e") }
+@Composable
+internal fun Reader(article: NewsArticle, comments: List<ForumPost> = emptyList(), scrolledTo: Int = 0) = AiBriefTheme {
+    ArticleReader(article, Radio(), {}, {}, upNext = snapEdition.first { it.id != article.id }, listState = rememberLazyListState(scrolledTo),
+        writer = snapIndex.author(article.authorId), subjects = { storySubjects(article, snapIndex) {} },
+        discussion = { storyDiscussion(comments) {} })
+}
 
-    @Test fun feedDark() {
-        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_6.copy(screenHeight = 2400, softButtons = false, nightMode = NightMode.NIGHT))
-        feed()
+class Snaps {
+    private val tall = DeviceConfig.PIXEL_6.copy(screenHeight = 2400, softButtons = false)
+    @get:Rule val paparazzi = Paparazzi(deviceConfig = tall, maxPercentDifference = 100.0)
+
+    // Invented people and words, in pictures only. They never reach the live forum.
+    private val now = Instant.now()
+    private fun ago(minutes: Long) = now.minus(Duration.ofMinutes(minutes))
+    private val threads = listOf(
+        ForumThread("1", "Which model do you use for long documents?", null, null, ago(4), "Sample", "a1", 7),
+        ForumThread("2", "Google lost Gemini code over Christmas. The key question is still open", "article:x", "x", ago(55), "Example", "b2", 3),
+        ForumThread("3", "Is the free plan enough?", "entity:chatgpt", "ChatGPT", ago(600), "Test", "c3", 0))
+    private val talk = ForumTalk(threads[0], listOf(
+        ForumPost("p1", "a1", "Sample", "I read contracts most of the day. Which one keeps track of page 80 when you are on page 200?", ago(90), false),
+        ForumPost("p2", "b2", "Example", "Try the same contract in two of them and ask for the page number each time. You notice quickly.", ago(30), false),
+        ForumPost("p3", "c3", "Test", "Page numbers is a good trick.", ago(4), true)))
+    private val forum = ForumState(name = "Test", lists = mapOf(ForumSort.LATEST to Loaded(threads)), talks = mapOf("1" to Loaded(talk)),
+        about = mapOf("entity:openai" to Loaded(emptyList())))
+
+    private fun dark() = paparazzi.unsafeUpdateConfig(tall.copy(nightMode = NightMode.NIGHT))
+    private fun story(part: String) = snapEdition.first { part in it.id }
+
+    @Test fun feed() { paparazzi.snapshot("1") { Tab(NavTab.HOME) }; paparazzi.snapshot("2") { Tab(NavTab.HOME, scrolledTo = 5) } }
+    @Test fun feedDark() { dark(); paparazzi.snapshot { Tab(NavTab.HOME) } }
+    @Test fun directory() {
+        paparazzi.snapshot("all") { Tab(NavTab.DIRECTORY) }
+        snapshotSection = "MODELS"
+        paparazzi.snapshot("models") { Tab(NavTab.DIRECTORY) }
+        snapshotModality = "IMAGE"
+        paparazzi.snapshot("images") { Tab(NavTab.DIRECTORY) }
+        snapshotSection = null; snapshotModality = null
     }
-
-    private fun reader(article: NewsArticle) = paparazzi.snapshot {
-        AiBriefTheme { ArticleReader(article, false, {}, {}, {}, {}, onReportError = {}, onCycleTextSize = {}) }
+    @Test fun directoryDark() { dark(); snapshotSection = "MODELS"; paparazzi.snapshot { Tab(NavTab.DIRECTORY) }; snapshotSection = null }
+    private fun entry(id: String) = paparazzi.snapshot(id.replace('/', '-')) {
+        AiBriefTheme { EntryPage(id, snapIndex, snapEdition, Loaded(emptyList()), { it }, {}, snapDoors) } }
+    @Test fun entries() { entry("openai"); entry("sam-altman"); entry("distillation"); entry(snapIndex.ranked(Modality.TEXT, RankBy.SCORE).first().id) }
+    @Test fun writer() = paparazzi.snapshot { AiBriefTheme { WriterPage(snapIndex.author("latch"), snapEdition, snapDoors) } }
+    @Test fun forum() {
+        paparazzi.snapshot("list") { Tab(NavTab.FORUM, forum) }
+        paparazzi.snapshot("empty") { Tab(NavTab.FORUM, forum.copy(lists = mapOf(ForumSort.LATEST to Loaded(emptyList())))) }
+        paparazzi.snapshot("talk") { AiBriefTheme { TalkPage("1", null, forum, object : ForumActions {}, snapDoors) {} } }
+        paparazzi.snapshot("compose") { AiBriefTheme { ComposePage(null, null, forum, object : ForumActions {}, snapDoors) {} } }
     }
-
-    @Test fun saved() = paparazzi.snapshot {
-        AiBriefTheme { Column(Modifier.fillMaxSize()) {
-            Masthead({}, null)
-            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) {
-                ExploreScreen(NewsUiState(edition, edition.take(2), extras = extras), rememberLazyListState(), {}, {}, {}) }
-            BottomNavigation(NavTab.EXPLORE) {} } }
+    @Test fun reader() {
+        paparazzi.snapshot("top") { Reader(story("gemini-code")) }
+        paparazzi.snapshot("end") { Reader(story("gemini-code"), talk.posts, scrolledTo = 14) }
     }
-    @Test fun about() = paparazzi.snapshot {
-        AiBriefTheme { Column(Modifier.fillMaxSize()) {
-            Masthead({}, null)
-            androidx.compose.foundation.layout.Box(Modifier.weight(1f)) { AboutScreen(rememberLazyListState(), 0, {}) }
-            BottomNavigation(NavTab.ABOUT) {} } }
-    }
-    @Test fun readerBreaking() = reader(edition[0])
-    @Test fun readerOpinion() = reader(edition[6])
-    @Test fun readerSponsored() = reader(edition[11])
+    @Test fun readerDark() { dark(); paparazzi.snapshot { Reader(story("umber-finch")) } }
 
-    /** Story rows at the largest system font size, where fixed shapes clip text. */
+    /** The largest system font size, where fixed shapes clip text. */
     @Test fun largeText() {
-        paparazzi.unsafeUpdateConfig(DeviceConfig.PIXEL_6.copy(screenHeight = 2400, softButtons = false, fontScale = 2f))
-        paparazzi.snapshot {
-            // Scrolls like the feed, so the second card is measured at its full height
-            // instead of being squeezed into what is left of the screen.
-            AiBriefTheme { Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState())) {
-                RowCard(edition[8].copy(title = "A practical guide to choosing an AI model for a small business")) {}
-                RowCard(edition[11].copy(title = "Build and ship your first AI agent in one afternoon")) {}
-            } }
-        }
+        paparazzi.unsafeUpdateConfig(tall.copy(fontScale = 2f))
+        paparazzi.snapshot("feed") { Tab(NavTab.HOME) }
+        snapshotSection = "MODELS"
+        paparazzi.snapshot("models") { Tab(NavTab.DIRECTORY) }
+        snapshotSection = null
+        paparazzi.snapshot("forum") { Tab(NavTab.FORUM, forum) }
     }
 }

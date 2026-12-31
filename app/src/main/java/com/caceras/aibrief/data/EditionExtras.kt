@@ -56,8 +56,19 @@ data class EditionExtras(
     val rankings: ModelRankings? = null,
     val radar: ModelRadar? = null,
     val directory: ModelDirectory? = null,
+    val boards: Map<String, Board> = emptyMap(),
+    val entities: List<Entity> = emptyList(),
+    val authors: List<Author> = emptyList(),
+    val reviews: Map<String, ModelReview> = emptyMap(),
 ) {
     fun withNewerDataFrom(other: EditionExtras): EditionExtras = copy(
+        boards = (boards.keys + other.boards.keys).associateWith { key ->
+            listOfNotNull(boards[key], other.boards[key]).maxBy { it.checkedAt ?: Instant.MIN }
+        },
+        // An edition from before the directory existed still gets the one inside the app.
+        entities = entities.ifEmpty { other.entities },
+        authors = authors.ifEmpty { other.authors },
+        reviews = reviews.ifEmpty { other.reviews },
         directory = listOfNotNull(directory, other.directory).maxByOrNull { it.checked },
         rankings = listOfNotNull(rankings, other.rankings).maxByOrNull { it.checkedAt ?: Instant.MIN },
     )
@@ -74,6 +85,10 @@ data class EditionExtras(
                 directory = runCatching { extras.optJSONObject("directory")?.let(ModelDirectory::parse) }.getOrNull(),
                 rankings = runCatching { rankings(extras.optJSONObject("rankings")) }.getOrNull(),
                 radar = runCatching { radar(extras.optJSONObject("radar")) }.getOrNull(),
+                boards = Board.parseAll(extras.optJSONObject("boards")),
+                entities = Entity.parseAll(extras.optJSONArray("entities")),
+                authors = Author.parseAll(extras.optJSONArray("authors")),
+                reviews = ModelReview.parseAll(extras.optJSONObject("reviews")),
             )
         }
 

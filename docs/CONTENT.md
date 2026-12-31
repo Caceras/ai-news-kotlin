@@ -1,6 +1,6 @@
 # Publishing original posts
 
-AI Brief publishes original writing with credited images and sources. The [automated desk](NEWSROOM.md) adds news, model and benchmark coverage on the server. Devices fetch only the published edition.
+AI Brief publishes original writing with credited images and sources. The [newsroom](NEWSROOM.md) adds four stories a day. Devices fetch only the published edition.
 
 ## Publish from your phone: the issue form
 

@@ -185,7 +185,7 @@ val bundleEditorialContent by tasks.registering(Sync::class) {
     from(rootProject.file("content/media")) {
         include("*.webp", "logos/*.png", "logos/*.jpg")
         // Old covers stay available to saved stories without growing every APK forever.
-        exclude { it.name.startsWith("desk-") && it.name !in edition }
+        exclude { it.name.endsWith(".webp") && it.name !in edition }
         into("covers")
     }
     into(layout.buildDirectory.dir("generated/editorialAssets"))

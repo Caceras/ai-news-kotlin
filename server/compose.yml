@@ -1,0 +1,19 @@
+# AI Brief forum on witty-hawk, deployed with Dokploy. Public address: https://caceras.com/aibrief
+# Data lives in the aibrief-forum volume and is covered by the nightly riki-backup job.
+services:
+  forum:
+    build: .
+    restart: unless-stopped
+    environment:
+      FORUM_ADMIN_TOKEN: ${FORUM_ADMIN_TOKEN}
+    volumes:
+      - aibrief-forum:/data
+    mem_limit: 192m
+    cpus: 0.5
+    pids_limit: 64
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+volumes:
+  aibrief-forum:

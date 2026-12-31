@@ -57,7 +57,8 @@ A cold build of the gates takes about 3 minutes.
 
 ## Owner-only blockers (already reported, do not re-notify)
 
-- `AA_API_KEY` secret for daily model rankings; polls / most read / comments need a server and a privacy-policy + Data safety change (owner decision pending).
+- `AA_API_KEY` secret (optional: the public leaderboard is read without it).
+- Data safety form: must be updated for the forum before a store release, see the end of `docs/STORE_LISTING.md`.
 
 - Play Console account verification, upload key, and the four `PLAY_*` repository secrets for **Build signed Play bundle**. See `PLAY_RELEASE_CHECKLIST.md`.
 - GitHub Pages is not enabled, so the privacy and contact links point to `PRIVACY.md` and `CONTACT.md` on GitHub.
@@ -66,13 +67,17 @@ A cold build of the gates takes about 3 minutes.
 
 - The look is a strict design system: `docs/DESIGN_SYSTEM.md`. Colours, fonts, type, shapes and spacing live only in `ui/theme/Theme.kt`; `DesignRulesTest` fails the build on raw values elsewhere. Add a token instead of an exception.
 - Text colours must reach 4.5:1 on their surface (`ContrastTest`). Accent colours that fail as text get a separate text token (`breakingInk`, `opinionInk`); when a screen sets a role as text on a new surface, add the pair to the test.
-- Story types (`StoryFormat`: NEWS, BREAKING, EXPLAINER, OPINION, GUIDE, SPONSORED, REVIEW) each have one card and one reader header. Reviews carry `rating` 1–5. Front-page order is `FeedLayout.compose`, covered by `FeedLayoutTest`: bleed lead (headline on the picture), pair, "Latest" four, designed card, rankings, series rails, radar, reviews, opinion, more stories, guides.
+- Story types (`StoryFormat`) each have one reader header. Reviews carry `rating` 1–5. Front-page order is `FeedLayout.compose`: one lead, then everything by date with a picture.
 - Posts can carry `series` ({id, title, part, of}), `imageCredit`, and `video` blocks (still + play button; opens outside the app).
-- Data modules live under `extras` in `content/posts.json` (`rankings`, `radar`), refreshed by `scripts/update-extras.py` and `.github/workflows/update-extras.yml` (daily). Rankings need the `AA_API_KEY` secret (owner); `--from-page` reads the public leaderboard once. Every module must name its source.
-- Story covers: `scripts/editorial-art/covers.py` (flat house style, venv Pillow). Series get their own artwork, never the house style. Only use photos we can license; the owner rejected cut-out photo collages.
+- Data modules live under `extras` in `content/posts.json` (`rankings`, `directory`, `boards`, `entities`, `authors`, `reviews`), refreshed by `scripts/update-extras.py` and `.github/workflows/update-extras.yml` (daily). `--local` only copies `content/entities.json`, `authors.json` and `reviews.json` into the edition: run it after editing them. Every module must name its source. `radar` is kept for older app versions.
+- Story covers follow `docs/NEWSROOM.md` (one physical idea, studio photograph, made with the owner's ChatGPT plan). Series keep their own artwork. A replaced picture always gets a new file name. The owner rejected cut-out photo collages and the flat house style.
 - A film's or video's thumbnail, poster or still is not licensed just because the video is free to watch (The Thinking Game's YouTube thumbnail, with festival logos, had to be replaced). Reviews get a house illustration. `imageCredit` must name who really made the picture.
 - `scripts/snapshots/Snaps.kt.txt` and `StoreSnaps.kt.txt` call screen functions directly; when a screen gains a parameter, update both or the snapshot script stops compiling.
-- Bottom tabs are Latest, Explore (saved stories, series, rankings, radar), About. Saved is a section of Explore.
+- Bottom tabs are Latest, Directory, Forum (`docs/DESIGN_SYSTEM.md`). Pages stack in `RouteStack` (`Routes.kt`), each with its own saved state; a new page is a new `Route` and a branch in `AiBriefApp`.
+- The owner wants minimum clutter above everything else.
+- Writers are AI and labelled as AI. Never give them human photos or invent a life for them. Never seed the forum with invented people.
+- The forum server is `server/` (Node, SQLite, no dependencies), deployed by Dokploy from this repository to `https://caceras.com/aibrief`. See `docs/FORUM.md`. App and server limits (title 120, text 4000, name 24) must match.
+- Real use is checked on an emulator: run **Verify Android device** from `main` with `source_sha` set to the commit, a branch commit too, before merging navigation changes.
 - The owner publishes from the **Publish a story** issue form (`.github/ISSUE_TEMPLATE/publish-story.yml` → `publish-from-issue.yml` → `scripts/issue_post.py` → `scripts/publish-post.py`). Editing the issue revises the story; Action = Unpublish removes it. Owner-only. Issue pictures are saved as `issue-<n>-<slot>-<hash>.webp`, so a replaced picture gets a new address (phones cache pictures by address forever), and pictures the story no longer uses are deleted.
 - See screens without a device: `SNAPSHOT_PYTHON=<venv>/bin/python scripts/render-snapshots.sh <out>` (Paparazzi in a throwaway copy, about 3 minutes; covers load from `content/media`). Read PNGs with a venv Pillow; the system Pillow is broken.
 - Play screenshots come from `StoreSnaps` in the same script (`store-*.png`, 1080 × 1920 RGB, real edition only, never invented headlines). Copy them to `docs/play/screenshots` after a visible design change. Paparazzi shrinks to 1000 px unless `useDeviceResolution = true`.

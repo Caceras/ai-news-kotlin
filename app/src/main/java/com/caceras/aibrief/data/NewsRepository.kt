@@ -60,6 +60,9 @@ data class NewsArticle(
     val series: SeriesInfo? = null,
     val rating: Int? = null,
     val audioUrl: String? = null,
+    val authorId: String? = null,
+    val entities: List<String> = emptyList(),
+    val mark: String? = null,
 ) {
     /** True for an original post, which has no external article to link out to. */
     val isOriginalPost: Boolean get() = blocks.isNotEmpty()
@@ -87,7 +90,8 @@ data class NewsArticle(
     /** [searchableText] plus sponsor and kicker, folded by [StorySearch] once per article. */
     internal val foldedText: String by lazy(LazyThreadSafetyMode.PUBLICATION) {
         StorySearch.fold(listOfNotNull(searchableText, sponsor, kicker, format.label, category.label, authorRole, series?.title,
-            "op ed columnist".takeIf { format == StoryFormat.OPINION }).joinToString(" "))
+            "op ed columnist".takeIf { format == StoryFormat.OPINION },
+            entities.joinToString(" ")).joinToString(" "))
     }
 
     internal val foldedTitle: String by lazy(LazyThreadSafetyMode.PUBLICATION) { StorySearch.fold(title) }
@@ -304,31 +308,6 @@ class NewsRepository(context: Context) {
     }
 
     private class FetchedDocument(val body: String, val etag: String?, val unchanged: Boolean = false)
-
-    private fun OwnerPost.toArticle(): NewsArticle = NewsArticle(
-        id = "post-$id",
-        title = title,
-        source = OWNER_SOURCE,
-        author = author,
-        url = "",
-        imageUrl = imageUrl,
-        publishedAt = publishedAt,
-        summary = summary,
-        category = category,
-        blocks = blocks,
-        format = format,
-        kicker = kicker,
-        gallery = gallery,
-        authorImageUrl = authorImageUrl,
-        authorRole = authorRole,
-        theme = theme,
-        sponsor = sponsor,
-        updatedAt = updatedAt,
-        imageCredit = imageCredit,
-        series = series,
-        rating = rating,
-        audioUrl = audioUrl,
-    )
 
     fun savedArticles(): List<NewsArticle> = restoredArticles(SAVED_ARTICLES_KEY)
 
@@ -660,3 +639,32 @@ object SeedArticles {
         isOfflineBrief = true,
     )
 }
+
+/** An original post in the shape every screen draws. */
+internal fun OwnerPost.toArticle(): NewsArticle = NewsArticle(
+    id = "post-$id",
+    title = title,
+    source = "AI Brief",
+    author = author,
+    url = "",
+    imageUrl = imageUrl,
+    publishedAt = publishedAt,
+    summary = summary,
+    category = category,
+    blocks = blocks,
+    format = format,
+    kicker = kicker,
+    gallery = gallery,
+    authorImageUrl = authorImageUrl,
+    authorRole = authorRole,
+    theme = theme,
+    sponsor = sponsor,
+    updatedAt = updatedAt,
+    imageCredit = imageCredit,
+    series = series,
+    rating = rating,
+    audioUrl = audioUrl,
+    authorId = authorId,
+    entities = entities,
+    mark = mark,
+)

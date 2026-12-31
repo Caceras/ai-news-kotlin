@@ -40,7 +40,12 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
+import com.caceras.aibrief.ui.theme.Measure
 import com.caceras.aibrief.R
 import com.caceras.aibrief.data.NewsArticle
 import com.caceras.aibrief.data.NewsCategory
@@ -70,7 +75,7 @@ object Ratio {
     /** The lead is taller than a headline photo, so the page opens on a picture. */
     const val LEAD = 4f / 3f
     const val PAIR = 4f / 3f
-    const val THUMB = 4f / 3f
+    const val THUMB = 16f / 10f
     const val VIDEO = 16f / 9f
 }
 
@@ -142,13 +147,23 @@ val LocalReadStories = compositionLocalOf<Set<String>> { emptySet() }
 fun Headline(article: NewsArticle, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = 4,
              color: Color? = null) {
     val read = article.id in LocalReadStories.current
-    Text(kickerHeadline(article), style = style,
+    val mark = article.mark
+    val words = kickerHeadline(article)
+    Text(if (mark == null) words else remember(words) { buildAnnotatedString { appendInlineContent(MARK, " "); append(" "); append(words) } },
+        style = style, inlineContent = if (mark == null) emptyMap() else remember(mark, style) {
+            // The logo of whoever the story is about, as tall as the capitals beside it.
+            mapOf(MARK to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
+                LogoMark(mark, "", with(LocalDensity.current) { style.fontSize.toDp() })
+            })
+        },
         color = color ?: if (read) Brief.colors.inkMuted else Brief.colors.ink, maxLines = scaledLines(maxLines),
         overflow = TextOverflow.Ellipsis, modifier = modifier.semantics {
             heading()
             if (read) stateDescription = "Read"
         })
 }
+
+private const val MARK = "mark"
 
 /**
  * How many lines a capped headline or deck may use at the reader's font scale.
@@ -248,9 +263,9 @@ fun LeadStory(article: NewsArticle, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().story(onClick).padding(horizontal = Space.l)) {
         ArticleArtwork(article, Modifier.clip(BriefShapes.button))
         Spacer(Modifier.height(Space.gutter))
-        StoryLabel(article.format, article.sectionLabel() + "  ·  " + article.metaText())
-        Spacer(Modifier.height(Space.s))
         Headline(article, Brief.type.display, maxLines = Int.MAX_VALUE)
+        Spacer(Modifier.height(Space.s))
+        Text(article.sectionLabel() + " · " + article.metaText(), style = Brief.type.meta, color = Brief.colors.inkMuted)
     }
 }
 
@@ -262,15 +277,15 @@ fun RowCard(article: NewsArticle, thumbnail: Boolean, coverSwipe: Boolean = fals
     val c = Brief.colors
     // Cover the swipe-to-remove layer until the reader actually swipes.
     Column(Modifier.fillMaxWidth().then(if (coverSwipe) Modifier.background(c.card) else Modifier).story(onClick).padding(horizontal = Space.l)) {
-        Row(Modifier.fillMaxWidth().padding(vertical = Space.gutter), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().padding(vertical = Space.m), verticalAlignment = Alignment.CenterVertically) {
+            if (thumbnail) {
+                ArticleArtwork(article, Modifier.width(Measure.thumb).clip(BriefShapes.button), ratio = Ratio.THUMB)
+                Spacer(Modifier.width(Space.m))
+            }
             Column(Modifier.weight(1f)) {
                 Headline(article, Brief.type.rowTitle, maxLines = Int.MAX_VALUE)
                 Spacer(Modifier.height(Space.xs))
-                StoryLabel(article.format, article.sectionLabel() + "  ·  " + article.metaText())
-            }
-            if (thumbnail) {
-                Spacer(Modifier.width(Space.m))
-                ArticleArtwork(article, Modifier.width(104.dp).clip(BriefShapes.button), ratio = Ratio.THUMB)
+                Text(article.sectionLabel() + " · " + article.metaText(), style = Brief.type.meta, color = c.inkMuted)
             }
         }
         if (divider) Rule()

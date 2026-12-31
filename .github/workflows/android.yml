@@ -19,6 +19,8 @@ on:
     paths-ignore:
       - 'content/**'
       - 'scripts/desk/**'
+      - 'scripts/edition/**'
+      - 'server/**'
       - '.github/workflows/desk.yml'
       - '.github/workflows/publish-from-issue.yml'
       - '.github/workflows/android.yml'

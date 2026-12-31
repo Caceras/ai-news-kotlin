@@ -141,6 +141,12 @@ data class OwnerPost(
     /** Stars out of five, for reviews only. */
     val rating: Int? = null,
     val audioUrl: String? = null,
+    /** The author's page in `content/authors.json`. */
+    val authorId: String? = null,
+    /** Directory entries this story is about, most important first. */
+    val entities: List<String> = emptyList(),
+    /** Bundled logo set before the headline in lists. */
+    val mark: String? = null,
 )
 
 /** Reads `content/posts.json`, the document that carries every original post. */
@@ -212,6 +218,9 @@ object OwnerPosts {
             series = parseSeries(json.optJSONObject("series")),
             audioUrl = recordingUrl(json.optString("audioUrl")),
             rating = json.optInt("rating", 0).takeIf { format == StoryFormat.REVIEW && it in 1..5 },
+            authorId = json.cleanText("authorId", MAX_NAME),
+            entities = idList(json.optJSONArray("entities")),
+            mark = json.cleanText("mark", MAX_NAME)?.takeIf { MARK.matches(it) },
         )
     }
 
@@ -241,6 +250,12 @@ object OwnerPosts {
             .distinct()
     }
 
+    /** Directory ids such as `openai` or `model/gpt-6-luna`; anything else is dropped. */
+    fun idList(array: JSONArray?): List<String> {
+        if (array == null) return emptyList()
+        return (0 until array.length()).map { array.optString(it).trim() }.filter { ENTITY_ID.matches(it) }.distinct()
+    }
+
     /** Breaking news shows the cover plus at most two more pictures. */
     const val MAX_GALLERY = 2
     private const val MAX_KICKER = 24
@@ -248,6 +263,8 @@ object OwnerPosts {
     private const val MAX_CREDIT = 240
     private const val MAX_SERIES_TITLE = 60
     private const val MAX_SERIES_PARTS = 12
+    private val ENTITY_ID = Regex("[a-z0-9][a-z0-9./-]{0,99}")
+    internal val MARK = Regex("[a-z0-9]{1,40}")
     private val SERIES_ID = Regex("[a-z0-9][a-z0-9-]{0,59}")
 
     private fun parseBlocks(array: JSONArray?): List<PostBlock> {

@@ -218,8 +218,8 @@ private val BriefTypeScale = BriefType(
         lineHeight = 28.sp, letterSpacing = (-0.6).sp, lineHeightStyle = Tight),
     headlineSmall = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 19.sp,
         lineHeight = 22.sp, letterSpacing = (-0.4).sp, lineHeightStyle = Tight),
-    rowTitle = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Medium, fontSize = 17.sp,
-        lineHeight = 21.sp, letterSpacing = (-0.2).sp),
+    rowTitle = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Bold, fontSize = 17.sp,
+        lineHeight = 21.sp, letterSpacing = (-0.3).sp),
     deck = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 20.sp),
     label = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp,
         lineHeight = 16.sp, letterSpacing = 1.2.sp),
@@ -227,7 +227,7 @@ private val BriefTypeScale = BriefType(
         lineHeight = 14.sp, letterSpacing = 1.0.sp),
     meta = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 13.sp, lineHeight = 18.sp),
     body = TextStyle(fontFamily = Sans, fontWeight = FontWeight.Normal, fontSize = 17.sp,
-        lineHeight = 30.sp, letterSpacing = 0.1.sp),
+        lineHeight = 27.sp, letterSpacing = 0.sp),
     bodyHeading = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 21.sp,
         lineHeight = 26.sp, letterSpacing = (-0.3).sp),
     wordmark = TextStyle(fontFamily = Sans, fontWeight = FontWeight.ExtraBold, fontSize = 23.sp,
@@ -266,7 +266,12 @@ object Space {
 /** Widest content on large screens: tablets, foldables and landscape phones. */
 object Measure {
     val aboveTabs = 66.dp
-    val modelMark = 38.dp
+    /** A logo or face at the start of a directory or forum row. */
+    val mark = 40.dp
+    /** The same at the top of an entry's own page. */
+    val markLarge = 64.dp
+    /** The picture at the start of a story row. */
+    val thumb = 116.dp
     /** The column every screen is centred in. */
     val page = 840.dp
     /** The widest a column of reading text gets, about 70 characters of body type. */
@@ -281,6 +286,18 @@ object ReaderScale {
     const val standard = 1f
     const val large = 1.15f
     const val largest = 1.3f
+}
+
+/**
+ * Backgrounds and figures for the small pixel faces of forum members, picked by the member's id.
+ * They never carry text.
+ */
+object Faces {
+    val backgrounds = listOf(Color(0xFFFFD9C2), Color(0xFFD6E4FF), Color(0xFFD9F2DC), Color(0xFFE9DFFF),
+        Color(0xFFFFE8A8), Color(0xFFFFD3E4), Color(0xFFCFF1F2), Color(0xFFE6E3DA))
+    val figures = listOf(Color(0xFF2A66F5), Color(0xFFE4572E), Color(0xFF2F9E4F), Color(0xFF5B3FA8),
+        Color(0xFFB4232F), Color(0xFF0F7C86), Color(0xFF8A4B2A), Color(0xFF1E2A4A))
+    val eye = Color(0xFFFFFFFF)
 }
 
 /** Motion values shared by every screen. */

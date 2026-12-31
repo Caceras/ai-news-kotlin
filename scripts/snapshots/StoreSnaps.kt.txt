@@ -1,31 +1,15 @@
 package com.caceras.aibrief.snap
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.ui.Modifier
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import app.cash.paparazzi.Snapshot
 import app.cash.paparazzi.SnapshotHandler
 import com.android.resources.Density
 import com.android.resources.NightMode
-import com.caceras.aibrief.BottomNavigation
-import com.caceras.aibrief.FeedScreen
-import com.caceras.aibrief.Masthead
+import com.caceras.aibrief.EntryPage
 import com.caceras.aibrief.NavTab
-import com.caceras.aibrief.NewsUiState
-import com.caceras.aibrief.ExploreScreen
-import com.caceras.aibrief.data.EditionExtras
-import com.caceras.aibrief.data.FeedFreshness
-import com.caceras.aibrief.data.NewsArticle
-import com.caceras.aibrief.data.NewsCategory
-import com.caceras.aibrief.data.OwnerPosts
-import com.caceras.aibrief.data.StoryFormat
-import com.caceras.aibrief.ui.components.ArticleReader
+import com.caceras.aibrief.ui.components.snapshotSection
 import com.caceras.aibrief.ui.theme.AiBriefTheme
-import com.caceras.aibrief.update.UpdateState
 import java.io.File
 import java.lang.reflect.Method
 import java.lang.reflect.Proxy
@@ -78,54 +62,18 @@ class StoreSnaps {
     val paparazzi = Paparazzi(deviceConfig = phone, maxPercentDifference = 100.0,
         useDeviceResolution = true, snapshotHandler = fullSize)
 
-    private val extras: EditionExtras = EditionExtras.parse(
-        listOf(java.io.File("../content/posts.json"), java.io.File("content/posts.json")).first { it.exists() }.readText())
-
-    private val edition: List<NewsArticle> = run {
-        val file = listOf(File("../content/posts.json"), File("content/posts.json")).first { it.exists() }
-        OwnerPosts.parse(file.readText()).sortedByDescending { it.publishedAt }.map { p ->
-            NewsArticle(
-                id = "post-${p.id}", title = p.title, source = "AI Brief", author = p.author, url = "",
-                imageUrl = p.imageUrl, publishedAt = p.publishedAt, summary = p.summary, category = p.category,
-                blocks = p.blocks, format = p.format, kicker = p.kicker, gallery = p.gallery,
-                authorImageUrl = p.authorImageUrl, authorRole = p.authorRole, theme = p.theme,
-                sponsor = p.sponsor, updatedAt = p.updatedAt, imageCredit = p.imageCredit, series = p.series, rating = p.rating,
-            )
-        }
+    @Test fun store01Feed() = paparazzi.snapshot("01-latest") { Tab(NavTab.HOME) }
+    @Test fun store02Reader() = paparazzi.snapshot("02-reader") { Reader(snapEdition.first { it.authorId != null }) }
+    @Test fun store03Models() {
+        snapshotSection = "MODELS"
+        paparazzi.snapshot("03-models") { Tab(NavTab.DIRECTORY) }
+        snapshotSection = null
     }
-
-    private fun feed(name: String, scrolledTo: Int = 0) = paparazzi.snapshot(name) {
-        AiBriefTheme {
-            Column(Modifier.fillMaxSize()) {
-                Masthead({}, {})
-                Box(Modifier.weight(1f)) {
-                    FeedScreen(NewsUiState(listOfNotNull(extras.directory?.briefing()) + edition, emptyList(), freshness = FeedFreshness.LIVE, extras = extras),
-                        UpdateState.Idle, rememberLazyListState(scrolledTo), false, "", {}, {}, {}, {}, {}, {}, {}, {})
-                }
-                BottomNavigation(NavTab.HOME) {}
-            }
-        }
+    @Test fun store04Entry() = paparazzi.snapshot("04-company") {
+        AiBriefTheme { EntryPage("openai", snapIndex, snapEdition, null, { it }, {}, snapDoors) }
     }
-
-    @Test fun store01Feed() = feed("01-feed")
-
-    @Test fun store02Reader() = paparazzi.snapshot("02-reader") {
-        AiBriefTheme { ArticleReader(edition.first { it.imageCredit == "Illustration: AI Brief" && it.format == StoryFormat.EXPLAINER }, true, {}, {}, {}, {}, onReportError = {}, onCycleTextSize = {}) }
-    }
-
-    @Test fun store03MoreStories() = feed("03-more-stories", scrolledTo = 3)
-
-    @Test fun store04Explore() = paparazzi.snapshot("04-explore") {
-        AiBriefTheme { Column(Modifier.fillMaxSize()) {
-            Masthead({}, null)
-            Box(Modifier.weight(1f)) { ExploreScreen(NewsUiState(edition, edition.take(2), extras = extras), rememberLazyListState(), {}, {}, {}) }
-            BottomNavigation(NavTab.EXPLORE) {} } }
-    }
-
     @Test fun store05Dark() {
         paparazzi.unsafeUpdateConfig(phone.copy(nightMode = NightMode.NIGHT))
-        paparazzi.snapshot("05-guide-dark") {
-            AiBriefTheme { ArticleReader(edition.first { it.format == StoryFormat.GUIDE }, false, {}, {}, {}, {}, onReportError = {}, onCycleTextSize = {}) }
-        }
+        paparazzi.snapshot("05-dark") { Tab(NavTab.HOME) }
     }
 }

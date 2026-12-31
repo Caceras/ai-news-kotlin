@@ -44,18 +44,21 @@ private val brandAlias = mapOf("moonshotai" to "kimi", "moonshot" to "kimi", "bl
     "amazon" to "aws", "microsoftai" to "microsoft", "bytedanceseed" to "bytedance",
     "liquidai" to "liquid", "voyageaibymongodb" to "voyage", "xiaomi" to "xiaomimimo",
     "rekaai" to "reka", "typesafe" to "typesafeai", "googledeepmind" to "deepmind", "metaai" to "meta",
-    "nous" to "nousresearch", "spacexsi" to "xai", "inclusionai" to "ling",
+    "nous" to "nousresearch", "spacexsi" to "xai", "spacexai" to "xai", "klingai" to "kling", "inclusionai" to "ling",
     "thenlper" to "huggingface", "intfloat" to "huggingface")
 
 private val familyMarks = setOf("gemini", "gemma", "claude", "kimi", "grok", "qwen", "sora", "flux")
 
-internal fun ModelListing.mark(): String? {
-    val brand = makerKey.filter { it.isLetterOrDigit() }
-    if (brand == "google" && nameKey.startsWith("nano banana")) return "nanobanana"
-    val family = nameKey.substringBefore(" ").substringBefore("-")
-    return family.takeIf { it in familyMarks }
-        ?: brandAlias[brand] ?: brand.takeIf { it in knownMarks }
+/** The bundled logo for a model: its family's own mark when there is one, otherwise its maker's. */
+internal fun markFor(name: String, maker: String): String? {
+    val brand = maker.lowercase().filter { it.isLetterOrDigit() }
+    val model = name.lowercase()
+    if (brand == "google" && model.startsWith("nano banana")) return "nanobanana"
+    val family = model.substringBefore(" ").substringBefore("-").trimEnd { it.isDigit() || it == '.' }
+    return family.takeIf { it in familyMarks } ?: brandAlias[brand] ?: brand.takeIf { it in knownMarks }
 }
+
+internal fun ModelListing.mark(): String? = markFor(name, maker)
 
 internal fun List<String>.modalities(): String =
     filter { it.isNotBlank() }.distinct().joinToString(", ").replaceFirstChar { it.uppercase() }
@@ -66,6 +69,3 @@ internal fun ModelListing.rates(): String? = when {
     else -> listOfNotNull(inputPrice?.let { "$$it in" }, outputPrice?.let { "$$it out" }).joinToString(" · ")
 }
 
-/** Reveal the bottom without pushing a tall row's name past the top. */
-internal fun expansionScroll(offset: Int, height: Int, bottom: Int): Int =
-    (offset + height - bottom).coerceIn(0, offset.coerceAtLeast(0))

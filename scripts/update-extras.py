@@ -4,6 +4,9 @@
 * ``rankings``: the top models by the Artificial Analysis Intelligence Index.
   Uses the official API when ``AA_API_KEY`` is set (free key, attribution
   required); with ``--from-page`` it reads the public leaderboard instead.
+* ``boards``: rankings for every kind of model (text, image, video, speech), with
+  price, speed and OpenRouter usage, so the app can sort by any of them.
+* ``entities``, ``authors``, ``reviews``: our own directory, from ``content/*.json``.
 * ``radar``: the newest models listed on OpenRouter's public models API,
   marking stealth (unannounced) models, which OpenRouter files under
   ``stealth/``.
@@ -19,6 +22,7 @@ import gzip
 import base64
 from datetime import datetime, timezone
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -107,6 +111,121 @@ def rankings(from_page):
         "checkedAt": now(),
         "entries": entries,
     }
+
+
+AA = "https://artificialanalysis.ai/"
+ARENAS = {"image": ("image/leaderboard/text-to-image", "pricePer1kImages", "per 1,000 images"),
+          "video": ("video/leaderboard/text-to-video", "pricePerMinute", "per minute"),
+          "speech": ("text-to-speech/leaderboard", "pricePer1mCharacters", "per 1M characters")}
+# A page in the "browser" shape; the bot name stays visible.
+BROWSER = {"User-Agent": "Mozilla/5.0 (compatible; " + UA + ")"}
+
+
+def flight(url):
+    """The data a Next.js page carries for its own tables."""
+    chunks = re.findall(r'self\.__next_f\.push\(\[1,"(.*?)"\]\)</script>', fetch(url, BROWSER), re.S)
+    return "".join(json.loads('"' + c + '"') for c in chunks)
+
+
+def decode(text, marker, after=True):
+    start = text.index(marker) + (len(marker) if after else 0)
+    return json.JSONDecoder().raw_decode(text[start:])[0]
+
+
+def tidy(**row):
+    return {k: v for k, v in row.items() if v not in (None, False)}
+
+
+def text_board():
+    """The best setting of every current language model, with what a task costs and takes at that setting."""
+    best = {}
+    for m in decode(flight(AA_PAGE), '"initialModels":'):
+        score = m.get("intelligenceIndex")
+        if score is None or m.get("deprecated"):
+            continue
+        name = (m.get("release") or {}).get("name") or base_name(m["name"])
+        if name not in best or score > best[name]["intelligenceIndex"]:
+            best[name] = m
+    if len(best) < 15:
+        raise ValueError("Too few text models")
+    rounded = lambda value, digits: None if value is None else round(value, digits)
+    rows = [tidy(name=name, maker=m.get("modelCreatorName", ""), score=round(m["intelligenceIndex"], 1),
+                 cost=rounded(m.get("intelligenceIndexCostPerTask"), 3),
+                 minutes=rounded((m.get("intelligenceIndexTimePerTask") or 0) / 60 or None, 1),
+                 speed=rounded(m.get("outputSpeed"), 0), priceIn=m.get("price1mInputTokens"),
+                 priceOut=m.get("price1mOutputTokens"), context=m.get("contextWindowTokens"),
+                 open=bool(m.get("isOpenWeights")), setting=(m.get("suffix") or "").split(",")[0].strip() or None)
+            for name, m in best.items()]
+    top = max(r["score"] for r in rows)
+    for r in rows:
+        if r.get("cost") and r.get("minutes"):
+            r["rating"] = brief_score(r["score"] / top, r["cost"], r["minutes"])
+    return sorted(rows, key=lambda r: -r["score"])[:60]
+
+
+def brief_score(quality, cost, minutes):
+    """Our own mark out of ten: 60 % quality, 20 % price per task, 20 % time per task.
+
+    Price and time count on a ratio scale (half the price is always the same step),
+    from 10 cents to 50 dollars and from 2 to 60 minutes. The app explains this in words.
+    """
+    step = lambda value, best, worst: 1 - min(1, max(0, math.log(value / best) / math.log(worst / best)))
+    return round(10 * (0.6 * quality + 0.2 * step(cost, 0.1, 50) + 0.2 * step(minutes, 2, 60)), 1)
+
+
+def arena_board(kind):
+    page, price, unit = ARENAS[kind]
+    best = {}
+    for row in decode(flight(AA + page), '[{"formatted":{"rank":1,', after=False):
+        m = row["values"]
+        if not m.get("isCurrent", True) or m.get("elo") is None:
+            continue
+        name = base_name(m["name"])
+        if name not in best or m["elo"] > best[name]["score"]:
+            best[name] = tidy(name=name, maker=(m.get("creator") or {}).get("name", ""), score=round(m["elo"]),
+                              cost=m.get(price), open=bool(m.get("openWeightsUrl") or m.get("openWeights")),
+                              released=m.get("releaseDate"))
+    if len(best) < 8:
+        raise ValueError(f"Too few {kind} models")
+    return sorted(best.values(), key=lambda r: -r["score"])[:40]
+
+
+def usage():
+    """Tokens routed through OpenRouter in the last seven days, for its twenty most used models."""
+    text = flight("https://openrouter.ai/rankings")
+    at = text.rindex('"data":[', 0, text.index('"model_permaslug"'))
+    rows = json.JSONDecoder().raw_decode(text[at + 7:])[0]
+    at = text.rindex('"data":[', 0, text.index('"request_count"'))
+    names = {r["id"]: r["name"] for r in json.JSONDecoder().raw_decode(text[at + 7:])[0]}
+    totals = {}
+    for r in rows:
+        slug = r["model_permaslug"]
+        maker, sep, name = names.get(slug, "").partition(": ")
+        if not sep:
+            continue
+        entry = totals.setdefault(name, dict(name=name, maker=maker, tokens=0))
+        entry["tokens"] += r["total_prompt_tokens"] + r["total_completion_tokens"]
+    if len(totals) < 8:
+        raise ValueError("Too few used models")
+    return sorted(totals.values(), key=lambda r: -r["tokens"])
+
+
+def boards(previous):
+    """Each board stands alone: one source being down keeps yesterday's version of that board only."""
+    result = dict(previous or {})
+    builders = {"text": text_board, "usage": usage, **{k: (lambda k=k: arena_board(k)) for k in ARENAS}}
+    for name, build in builders.items():
+        try:
+            result[name] = {"checkedAt": now(), "entries": build()}
+            if name in ARENAS:
+                result[name]["unit"] = ARENAS[name][2]
+        except Exception as error:
+            print(f"boards.{name}: kept previous ({type(error).__name__}: {error})", file=sys.stderr)
+    return result
+
+
+def own(name):
+    return json.loads((ROOT / f"content/{name}.json").read_text())
 
 
 def first_sentence(text, limit=150):
@@ -205,13 +324,18 @@ def now():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--from-page", action="store_true")
+    parser.add_argument("--local", action="store_true", help="only our own files, no network")
     parser.add_argument("--posts", default=str(ROOT / "content/posts.json"))
     args = parser.parse_args()
     path = Path(args.posts)
     document = json.loads(path.read_text())
     extras = document.setdefault("extras", {})
     changed = False
-    for name, build in (("rankings", lambda: rankings(args.from_page)), ("radar", radar), ("directory", directory)):
+    modules = [(name, lambda name=name: own(name)) for name in ("entities", "authors", "reviews")]
+    if not args.local:
+        modules += [("rankings", lambda: rankings(args.from_page)), ("radar", radar), ("directory", directory),
+                    ("boards", lambda: boards(extras.get("boards")))]
+    for name, build in modules:
         try:
             module = build()
         except Exception as error:  # A source being down keeps yesterday's module.
@@ -220,9 +344,8 @@ def main():
         if module is None:
             print(f"{name}: no source configured, kept previous", file=sys.stderr)
             continue
-        old = {k: v for k, v in extras.get(name, {}).items() if k != "checkedAt"}
-        new = {k: v for k, v in module.items() if k != "checkedAt"}
-        if old != new or name in ("directory", "rankings"):
+        plain = lambda value: {k: v for k, v in value.items() if k != "checkedAt"} if isinstance(value, dict) else value
+        if plain(extras.get(name)) != plain(module) or name in ("directory", "rankings"):
             extras[name] = module
             changed = True
             print(f"{name}: updated")

@@ -6,16 +6,17 @@ AI Brief is a native Kotlin and Jetpack Compose reader. The GitHub download is t
 
 ## Reading
 
-- **News** opens on one illustrated lead. The next four stories have thumbnails, then the list becomes text only. Search stories with the magnifier. Pull down to refresh.
-- **Listen** plays English [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) audio. Tap the floating title for seeking, 15-second jumps or another article. The player follows you across tabs and keeps playing with the phone locked. Tap × to close it. First playback needs a connection.
-- **Models** offers one row per model from the [OpenRouter catalogue](https://openrouter.ai/api/v1/models?output_modalities=all) and [editorial additions](scripts/collection.json). Tap a model for its capabilities and available prices. Search by company, name or modality. Tap Newest to sort by name, company, context size, input price or [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) Intelligence Index. Scores reflect the best reported setting per name in the dated top ten. Unscored entries remain below them.
-- Use the **…** button on News for privacy, contact and reading history. Older bookmarks remain available in that menu. These settings stay on the device.
+- **Latest** opens on the day's biggest story, then lists the rest by date. Search with the magnifier. Pull down to refresh. Every story has a writer with a page of their own. The writers are AI and say so.
+- **Listen** plays English [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) audio. Tap the floating title for seeking, 15-second jumps or another article. The player follows you across tabs and keeps playing with the phone locked.
+- **Directory** holds companies, tools, people, organisations, concepts and every model, each with its own page: facts, relations, stories and discussions. Rank models by intelligence, our own score, intelligence per dollar, cost per task, time per task, use on OpenRouter or age, separately for text, images, video and voice. Figures come from [Artificial Analysis](https://artificialanalysis.ai/) and [OpenRouter](https://openrouter.ai/rankings).
+- **Forum** lets anyone start a discussion about anything, or comment on a story. No account. See [the forum](docs/FORUM.md).
+- The **…** button on Latest holds privacy, contact, forum rules and reading history.
 
 ## Publishing
 
-The [news desk](.github/workflows/desk.yml) checks [publisher feeds](scripts/desk/sources.py) every three hours. It writes attributed, illustrated English briefs with a locally run language model and produces Kokoro audio before publishing. Automated summaries can contain mistakes. The [daily refresh](.github/workflows/update-extras.yml) feeds the directory, ranking and model reports. See [operations and safeguards](docs/NEWSROOM.md).
+Four stories a day are researched, written and illustrated by Claude from a scheduled task that follows [the newsroom runbook](docs/NEWSROOM.md). `scripts/edition/publish.py` refuses stories that are old, thinly sourced or already told. GitHub Actions adds [narration](.github/workflows/desk.yml) and [refreshes the model figures](.github/workflows/update-extras.yml) daily.
 
-The owner can still [publish original writing](https://github.com/Caceras/ai-news-kotlin/issues/new?template=publish-story.yml). Named opinions, deep reviews and sponsored articles remain editorial. See the [publishing guide](docs/CONTENT.md).
+The owner can still [publish original writing](https://github.com/Caceras/ai-news-kotlin/issues/new?template=publish-story.yml). See the [publishing guide](docs/CONTENT.md).
 
 ## Delivery identities
 

@@ -52,6 +52,9 @@ object StoredArticles {
         put("audioUrl", audioUrl)
         series?.let { put("series", OwnerPosts.encodeSeries(it)) }
         rating?.let { put("rating", it) }
+        put("authorId", authorId)
+        put("entities", JSONArray(entities))
+        put("mark", mark)
     }
 
     private fun decodeArticle(json: JSONObject): NewsArticle? = runCatching {
@@ -83,6 +86,9 @@ object StoredArticles {
             series = OwnerPosts.parseSeries(json.optJSONObject("series")),
             audioUrl = recordingUrl(json.optString("audioUrl")),
             rating = json.optInt("rating", 0).takeIf { it in 1..5 },
+            authorId = json.optString("authorId").takeIf { it.isNotBlank() },
+            entities = OwnerPosts.idList(json.optJSONArray("entities")),
+            mark = json.optString("mark").takeIf { OwnerPosts.MARK.matches(it) },
         )
     }.getOrNull()
 }
