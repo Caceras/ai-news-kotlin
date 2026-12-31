@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Turns a photograph into a story cover, with the real logo of whoever the story is about.
+"""Turns a photograph into a story cover. The photograph always fills the whole frame.
 
     python3 scripts/edition/cover.py photo.png cover.webp
-    python3 scripts/edition/cover.py photo.png cover.webp --panel google,gemini [--ground "#FFFFFF"] [--right]
-    python3 scripts/edition/cover.py photo.png cover.webp --tiles grok,claude
+    python3 scripts/edition/cover.py photo.png cover.webp --place google:1040,450,520 [--place claude:1220,700,230,-3]
 
---panel puts large logos on a plain ground beside the photograph.
---tiles lays them over the top of the photograph, for a story about two sides.
+--place puts a real logo on a blank surface that is already in the scene: a wall, a sign, a screen, the lid
+of a laptop. The numbers are the middle (x, y), the longest side, and if needed a turn in degrees and a blur
+for a surface out of focus. The logo takes the light, shadow and grain of the surface it sits on.
+
+Never split the picture into photograph and logo, and never lay a logo box over it: the owner turned both down.
 Logos come from content/media/logos. They are never drawn by an image model, which gets them wrong.
 """
 import argparse
@@ -14,8 +16,6 @@ from pathlib import Path
 
 LOGOS = Path(__file__).resolve().parents[2] / "content/media/logos"
 SIZE = (1600, 1000)
-PANEL = 600
-SEAM = 12
 
 
 def logo(name, side):
@@ -29,52 +29,42 @@ def logo(name, side):
     return image.resize((round(image.width * scale), round(image.height * scale)), Image.Resampling.LANCZOS)
 
 
-def tile(name, side, ground="#FFFFFF"):
-    """The logo on a rounded square, like an app icon."""
-    from PIL import Image, ImageDraw
-    mark = logo(name, round(side * 0.66))
-    big = Image.new("L", (side * 4, side * 4))
-    ImageDraw.Draw(big).rounded_rectangle((0, 0, side * 4 - 1, side * 4 - 1), side * 4 * 0.22, fill=255)
-    out = Image.new("RGBA", (side, side), ground)
-    # A logo that brings its own ground fills the tile with it.
-    corner = Image.open(LOGOS / f"{name}.png").convert("RGBA").getpixel((2, 2)) if (LOGOS / f"{name}.png").exists() else (0, 0, 0, 0)
-    if corner[3] == 255:
-        out.paste(corner, (0, 0, side, side))
-    out.alpha_composite(mark, ((side - mark.width) // 2, (side - mark.height) // 2))
-    out.putalpha(big.resize((side, side), Image.Resampling.LANCZOS))
-    return out
+def place(cover, name, x, y, side, turn=0, blur=0):
+    """Prints the logo on the surface at x, y: its colours are dimmed exactly as much as the surface is."""
+    from PIL import Image, ImageChops, ImageFilter
+    mark = logo(name, round(side)).rotate(turn, Image.Resampling.BICUBIC, expand=True)
+    sheet = Image.new("RGBA", cover.size, (255, 255, 255, 0))
+    sheet.paste(mark, (round(x - mark.width / 2), round(y - mark.height / 2)))
+    alpha = sheet.getchannel("A")
+    colour = Image.new("RGB", cover.size, "white")
+    colour.paste(sheet.convert("RGB"), mask=alpha)
+    # A sharp edge would look pasted on. Real ink and real lenses are a little softer.
+    soft = ImageFilter.GaussianBlur(max(blur, 0.8))
+    alpha, colour = alpha.filter(soft), colour.filter(soft)
+    grey = cover.convert("L")
+    box = (max(0, round(x - side / 2)), max(0, round(y - side / 2)), round(x + side / 2), round(y + side / 2))
+    levels = sorted(grey.crop(box).tobytes())
+    bright = max(1, levels[int(len(levels) * 0.95)])
+    # Halfway to full light, so a logo on a grey surface keeps its colour.
+    lift = 255 / (bright + (255 - bright) * 0.25)
+    light = grey.point(lambda v: min(255, round(v * lift))).convert("RGB")
+    return Image.composite(ImageChops.multiply(colour, light), cover, alpha)
 
 
-def compose(photo, panel=(), tiles=(), ground="#FFFFFF", right=False, focus=0.5):
-    from PIL import Image, ImageFilter, ImageOps
-    photo = ImageOps.exif_transpose(photo).convert("RGB")
-    if panel:
-        cover = Image.new("RGB", SIZE, "#FFFFFF")
-        picture = ImageOps.fit(photo, (SIZE[0] - PANEL - SEAM, SIZE[1]), Image.Resampling.LANCZOS, centering=(focus, 0.5))
-        cover.paste(picture, (0 if right else PANEL + SEAM, 0))
-        left = SIZE[0] - PANEL if right else 0
-        cover.paste(ground, (left, 0, left + PANEL, SIZE[1]))
-        side = 400 if len(panel) == 1 else 320
-        gap = 80
-        top = (SIZE[1] - side * len(panel) - gap * (len(panel) - 1)) // 2
-        for name in panel:
-            mark = logo(name, side)
-            cover.paste(mark, (left + (PANEL - mark.width) // 2, top + (side - mark.height) // 2), mark)
-            top += side + gap
-        return cover
-    cover = ImageOps.fit(photo, SIZE, Image.Resampling.LANCZOS, centering=(focus, 0.5))
-    if tiles:
-        side = 270
-        for index, name in enumerate(tiles):
-            mark = tile(name, side)
-            centre = SIZE[0] * (index + 0.5) / len(tiles) if len(tiles) > 1 else SIZE[0] - side / 2 - 60
-            at = (round(centre - side / 2), 50)
-            shadow = Image.new("RGBA", SIZE, (0, 0, 0, 0))
-            shadow.paste((0, 0, 0, 110), (at[0], at[1] + 10), mark.getchannel("A"))
-            cover = Image.alpha_composite(cover.convert("RGBA"), shadow.filter(ImageFilter.GaussianBlur(18)))
-            cover.alpha_composite(mark, at)
-        cover = cover.convert("RGB")
+def compose(photo, places=()):
+    from PIL import Image, ImageOps
+    cover = ImageOps.fit(ImageOps.exif_transpose(photo).convert("RGB"), SIZE, Image.Resampling.LANCZOS)
+    for name, *numbers in places:
+        cover = place(cover, name, *numbers)
     return cover
+
+
+def spot(text):
+    name, _, numbers = text.partition(":")
+    values = [float(n) for n in numbers.split(",")]
+    if not 3 <= len(values) <= 5:
+        raise argparse.ArgumentTypeError("--place name:x,y,side[,turn[,blur]]")
+    return (name, *values)
 
 
 def main():
@@ -82,15 +72,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("photo")
     parser.add_argument("cover")
-    parser.add_argument("--panel", default="")
-    parser.add_argument("--tiles", default="")
-    parser.add_argument("--ground", default="#FFFFFF")
-    parser.add_argument("--right", action="store_true", help="panel on the right")
-    parser.add_argument("--focus", type=float, default=0.5, help="0 keeps the left of the photograph, 1 the right")
+    parser.add_argument("--place", action="append", default=[], type=spot)
     args = parser.parse_args()
-    names = lambda text: [n.strip() for n in text.split(",") if n.strip()]
     with Image.open(args.photo) as photo:
-        compose(photo, names(args.panel), names(args.tiles), args.ground, args.right, args.focus).save(args.cover, "WEBP", quality=86, method=6)
+        compose(photo, args.place).save(args.cover, "WEBP", quality=86, method=6)
 
 
 if __name__ == "__main__":

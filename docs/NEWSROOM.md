@@ -68,24 +68,24 @@ Optional lines: `follows: <story id>` when there is real news in a story we have
 
 ## Covers
 
-They look like pictures on a news site, and the owner's own examples are the standard: open `docs/design/references/2026-12-31-front-page.png` before making any. He turned down single objects on coloured paper, cut-out collages and flat illustrations.
+They look like pictures on a news site, and the owner's own examples are the standard: open `docs/design/references/2026-12-31-front-page.png` before making any. **The photograph fills the whole frame, always.** He turned down single objects on coloured paper, cut-out collages, flat illustrations, pictures split into a photograph and a logo panel, and logo boxes laid over a photograph.
 
-**1. The photograph.** Show the situation the story is about, with people in it: someone reading over a shoulder for privacy, a student copying in an exam for one model trained on another, an older woman with a worrying phone call for cloned voices. A reader should guess the subject before reading the headline. Test: could the picture sit on any other AI story? Then think again.
+**1. The photograph.** Show the situation the story is about, with people in it: someone reading over a shoulder for privacy, a student peeking at another's laptop for one model trained on another, an older woman with a worrying phone call for cloned voices. A reader should guess the subject before reading the headline. Test: could the picture sit on any other AI story? Then think again.
 
-Make it with the ChatGPT image tool (`chatgpt_image`, part of the owner's plan, no cost per picture), png, `size` 1600x1000, or 1000x1000 when a logo panel goes beside it:
+Make it with the ChatGPT image tool (`chatgpt_image`, part of the owner's plan, no cost per picture), png, `size` 1600x1000:
 
 > <Who is where, doing what, with which face>. Realistic editorial news photograph, photojournalism look, 35mm lens, natural light, true-to-life colours, <the main thing> large in frame so it reads at thumbnail size. Fictional people. No readable text, no letters, no logos, no brand names, no watermark.
 
-**2. The logo.** When the story is about a company or a tool, add its real logo with `scripts/edition/cover.py` (never let the image tool draw one):
+**2. The logo, inside the scene.** When the story is about a company or a tool, plan a blank surface for its logo into the photograph: a wall, a sign, a screen, the back of a laptop, facing the camera straight on and "completely blank". Then print the real logo on it:
 
-- `cover.py photo.png cover.webp --panel google,gemini --ground "#E9F0FC"` puts one or two logos beside the photograph. Add `--right` to vary the side. The ground is a light tint, never white, which disappears on the page.
-- `cover.py photo.png cover.webp --tiles grok,claude` lays them over the top, for two sides of a story or when the photograph needs its full width.
-- `cover.py photo.png cover.webp` for a story about no company in particular.
+`scripts/edition/cover.py photo.png cover.webp --place google:1050,450,540`
 
-A missing logo comes from `@lobehub/icons-static-svg` or `simple-icons` on npm, saved as a 320 px png in `content/media/logos`. Add its name to `HeadlineMarks.kt` at the next app release.
+The numbers are the middle and the size, then a turn and a blur if the surface needs them. The logo takes the light of the surface. Two sides of a story get a surface each. Never let the image tool draw a logo. When no surface fits, leave the logo out: the headline already carries it.
 
-- Vary the day: no two covers with the same kind of person, room and light, and at most two with a panel on the same side.
-- Never a real person's face, made or downloaded. Never a scene that shows the event itself as if somebody had been there with a camera.
+A missing logo comes from `@lobehub/icons-static-svg` or `simple-icons` on npm, saved as a 640 px png in `content/media/logos`. Add its name to `HeadlineMarks.kt` at the next app release.
+
+- Vary the day: no two covers with the same kind of person, room and light.
+- Never a real person's face, made or downloaded. The people are invented and the credit says the picture is made with AI.
 - If a picture has odd letters, broken shapes or a mark in a corner, make a new one.
 
 If pictures cannot be made that day, publish nothing and say why. A story without a cover looks broken.
