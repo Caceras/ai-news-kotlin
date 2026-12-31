@@ -149,7 +149,8 @@
           "url": "https://axios.com/2026/09/19/google-safety-incidents-testing-hacks"
         }
       ],
-      "mark": "google"
+      "mark": "google",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ad72f95d3e9a85562f79b952072512af.mp3"
     },
     {
       "id": "2026-12-31-claude-umber-finch",
@@ -300,7 +301,8 @@
           "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan"
         }
       ],
-      "mark": "anthropic"
+      "mark": "anthropic",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/87f831e0247ca82a3d4ca05c27d4655f.mp3"
     },
     {
       "id": "2026-12-31-langlands-lean-proof",
@@ -461,7 +463,8 @@
           "url": "https://www.scientificamerican.com/article/landmark-langlands-proof-advances-grand-unified-theory-of-math/"
         }
       ],
-      "mark": "anthropic"
+      "mark": "anthropic",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/ddf8df14ee5d2013ba249633505ff474.mp3"
     },
     {
       "id": "2026-12-31-bytedance-seedworld",
@@ -597,7 +600,8 @@
           "url": "https://the-decoder.com/bytedance-launches-seedworld-a-programmable-world-model-for-creating-interactive-4d-worlds/"
         }
       ],
-      "mark": "bytedance"
+      "mark": "bytedance",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/f5cc66d5da6cd0a1292bd4db0066fd99.mp3"
     },
     {
       "id": "2026-12-31-grok-trained-on-claude",
@@ -741,7 +745,8 @@
           "url": "https://artificialanalysis.ai/leaderboards/models"
         }
       ],
-      "mark": "xai"
+      "mark": "xai",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/cdf1ff162fdfa487861033973df23fd1.mp3"
     },
     {
       "id": "2026-12-31-playstation-ai-training",
@@ -896,7 +901,8 @@
           "text": "IBTimes UK: Can players object?",
           "url": "https://www.ibtimes.co.uk/sony-playstation-player-data-ai-training-privacy-policy-1841438"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/d0c41568dcbd519ea428542bb8ea6e86.mp3"
     },
     {
       "id": "2026-12-31-meta-wang-recording",
@@ -1035,7 +1041,8 @@
           "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
         }
       ],
-      "mark": "meta"
+      "mark": "meta",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/4612f285211b0fc9fc35d55eb322cbf8.mp3"
     },
     {
       "id": "2026-12-31-turn-off-gemini-google-docs",
@@ -1185,7 +1192,8 @@
           "url": "https://support.google.com/docs/answer/13447609"
         }
       ],
-      "mark": "gemini"
+      "mark": "gemini",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2026-12/a789d2173ea542cc56d43fd004308696.mp3"
     },
     {
       "id": "2026-11-05-pick-up-the-phone",
