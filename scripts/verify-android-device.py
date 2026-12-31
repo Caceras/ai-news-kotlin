@@ -87,7 +87,7 @@ def capture(name):
 
 
 def scroll_until(needle, reverse=False):
-    for _ in range(12):
+    for _ in range(30):
         if visible(needle):
             checks.append('Readable after scrolling: ' + needle)
             return
