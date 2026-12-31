@@ -147,23 +147,42 @@ val LocalReadStories = compositionLocalOf<Set<String>> { emptySet() }
 fun Headline(article: NewsArticle, style: TextStyle, modifier: Modifier = Modifier, maxLines: Int = 4,
              color: Color? = null) {
     val read = article.id in LocalReadStories.current
-    val mark = article.mark
-    val words = kickerHeadline(article)
-    Text(if (mark == null) words else remember(words) { buildAnnotatedString { appendInlineContent(MARK, " "); append(" "); append(words) } },
-        style = style, inlineContent = if (mark == null) emptyMap() else remember(mark, style) {
-            // The logo of whoever the story is about, as tall as the capitals beside it.
-            mapOf(MARK to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
-                LogoMark(mark, "", with(LocalDensity.current) { style.fontSize.toDp() })
-            })
-        },
-        color = color ?: if (read) Brief.colors.inkMuted else Brief.colors.ink, maxLines = scaledLines(maxLines),
-        overflow = TextOverflow.Ellipsis, modifier = modifier.semantics {
+    MarkedText(kickerHeadline(article), article.mark, style, color ?: if (read) Brief.colors.inkMuted else Brief.colors.ink,
+        modifier.semantics {
             heading()
             if (read) stateDescription = "Read"
-        })
+        }, scaledLines(maxLines))
 }
 
-private const val MARK = "mark"
+/** Words with the logo of each company or tool they name set right before the name. */
+@Composable
+internal fun MarkedText(words: AnnotatedString, fallback: String?, style: TextStyle, color: Color, modifier: Modifier = Modifier,
+                        maxLines: Int = Int.MAX_VALUE) {
+    val marks = remember(words, fallback) { headlineMarks(words.text, fallback) }
+    val marked = remember(words, marks) {
+        buildAnnotatedString {
+            var from = 0
+            marks.forEach { (at, logo) ->
+                append(words.subSequence(from, at))
+                appendInlineContent(logo, " ")
+                append(NO_BREAK)
+                from = at
+            }
+            append(words.subSequence(from, words.length))
+        }
+    }
+    val content = remember(marks, style) {
+        // Each logo is as tall as the capitals beside it and never parts from its name at a line end.
+        marks.associate { (_, logo) ->
+            logo to InlineTextContent(Placeholder(1.em, 1.em, PlaceholderVerticalAlign.TextCenter)) {
+                LogoMark(logo, "", with(LocalDensity.current) { style.fontSize.toDp() })
+            }
+        }
+    }
+    Text(marked, style = style, inlineContent = content, color = color, maxLines = maxLines, overflow = TextOverflow.Ellipsis, modifier = modifier)
+}
+
+private const val NO_BREAK = "\u00A0"
 
 /**
  * How many lines a capped headline or deck may use at the reader's font scale.

@@ -68,14 +68,24 @@ Optional lines: `follows: <story id>` when there is real news in a story we have
 
 ## Covers
 
-One idea, made physical, photographed like a magazine cover. A stolen secret is an empty glass case with a neat round hole. A hidden module is a small bird taking a laptop apart. Test: could the picture sit on any other AI story? Then think again.
+They look like pictures on a news site, and the owner's own examples are the standard: open `docs/design/references/2026-12-31-front-page.png` before making any. He turned down single objects on coloured paper, cut-out collages and flat illustrations.
 
-Make them with the ChatGPT image tool (`chatgpt_image`, part of the owner's plan, no cost per picture), `size` 1600x1000, webp:
+**1. The photograph.** Show the situation the story is about, with people in it: someone reading over a shoulder for privacy, a student copying in an exam for one model trained on another, an older woman with a worrying phone call for cloned voices. A reader should guess the subject before reading the headline. Test: could the picture sit on any other AI story? Then think again.
 
-> Concept: <objects and what they are doing>. <one saturated colour> seamless backdrop. Editorial magazine cover photograph, real studio still life of hand-built objects, medium format camera, one hard key light with crisp shadow, realistic materials, one clear idea, subject large in frame so it reads at thumbnail size. Purely photographic, no graphic marks. No people, no text, no letters, no logos, no screens, no robots, no circuit boards, no glowing effects.
+Make it with the ChatGPT image tool (`chatgpt_image`, part of the owner's plan, no cost per picture), png, `size` 1600x1000, or 1000x1000 when a logo panel goes beside it:
 
-- A different colour from the last two days, and four different colours the same day.
-- Never a real person, a real product or a logo. Never something that could be taken for a news photo of the event.
+> <Who is where, doing what, with which face>. Realistic editorial news photograph, photojournalism look, 35mm lens, natural light, true-to-life colours, <the main thing> large in frame so it reads at thumbnail size. Fictional people. No readable text, no letters, no logos, no brand names, no watermark.
+
+**2. The logo.** When the story is about a company or a tool, add its real logo with `scripts/edition/cover.py` (never let the image tool draw one):
+
+- `cover.py photo.png cover.webp --panel google,gemini --ground "#E9F0FC"` puts one or two logos beside the photograph. Add `--right` to vary the side. The ground is a light tint, never white, which disappears on the page.
+- `cover.py photo.png cover.webp --tiles grok,claude` lays them over the top, for two sides of a story or when the photograph needs its full width.
+- `cover.py photo.png cover.webp` for a story about no company in particular.
+
+A missing logo comes from `@lobehub/icons-static-svg` or `simple-icons` on npm, saved as a 320 px png in `content/media/logos`. Add its name to `HeadlineMarks.kt` at the next app release.
+
+- Vary the day: no two covers with the same kind of person, room and light, and at most two with a panel on the same side.
+- Never a real person's face, made or downloaded. Never a scene that shows the event itself as if somebody had been there with a camera.
 - If a picture has odd letters, broken shapes or a mark in a corner, make a new one.
 
 If pictures cannot be made that day, publish nothing and say why. A story without a cover looks broken.

@@ -1,5 +1,6 @@
 package com.caceras.aibrief
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -25,7 +26,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
-import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.CircularProgressIndicator
@@ -54,6 +54,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
@@ -61,11 +62,15 @@ import com.caceras.aibrief.data.ForumPost
 import com.caceras.aibrief.data.ForumSort
 import com.caceras.aibrief.data.ForumThread
 import com.caceras.aibrief.data.ReportReason
+import com.caceras.aibrief.data.StorySearch
 import com.caceras.aibrief.data.ago
+import com.caceras.aibrief.ui.components.MainButton
+import com.caceras.aibrief.ui.components.MarkedText
 import com.caceras.aibrief.ui.components.MemberFace
 import com.caceras.aibrief.ui.components.Note
 import com.caceras.aibrief.ui.components.PageBar
 import com.caceras.aibrief.ui.components.Rule
+import com.caceras.aibrief.ui.components.SearchField
 import com.caceras.aibrief.ui.components.TabHeader
 import com.caceras.aibrief.ui.components.TabStrip
 import com.caceras.aibrief.ui.components.TextAction
@@ -94,14 +99,18 @@ internal fun ForumScreen(state: ForumState, list: LazyListState, panel: Dp, acti
     var sort by rememberSaveable { mutableStateOf(ForumSort.LATEST) }
     LaunchedEffect(sort, active) { if (active) load(sort) }
     val current = state.lists[sort]
-    val threads = state.visible(current?.value.orEmpty())
+    var query by rememberSaveable { mutableStateOf("") }
+    val all = state.visible(current?.value.orEmpty())
+    val threads = remember(all, query) { all.matching(query) }
+    BackHandler(enabled = active && query.isNotEmpty()) { query = "" }
     var pulled by remember { mutableStateOf(false) }
     LaunchedEffect(current?.loading) { if (current?.loading == false) pulled = false }
     Column(Modifier.fillMaxSize()) {
         TabHeader("Forum") {
-            IconButton(onClick = { doors.compose(null) }) { Icon(Icons.Outlined.Edit, "Start a discussion", tint = Brief.colors.ink) }
+            MainButton("New thread", Modifier.padding(end = Space.m)) { doors.compose(null) }
         }
         TabStrip(ForumSort.entries, sort, { it.label }) { sort = it; list.requestScrollToItem(0) }
+        if (all.isNotEmpty() || query.isNotEmpty()) SearchField(query, "Search the forum") { query = it; list.requestScrollToItem(0) }
         PullToRefreshBox(pulled && current?.loading == true, { pulled = true; load(sort) }, Modifier.weight(1f)) {
             LazyColumn(Modifier.fillMaxSize(), list, PaddingValues(bottom = Space.xl + panel)) {
                 items(threads, key = { it.id }) { thread -> ThreadRow(thread) { doors.talk(thread.id) } }
@@ -113,6 +122,7 @@ internal fun ForumScreen(state: ForumState, list: LazyListState, panel: Dp, acti
                                 Note("Couldn't reach the forum.")
                                 TextAction("Try again", Modifier.padding(horizontal = Space.l)) { load(sort) }
                             }
+                            all.isNotEmpty() -> Note("No thread with those words.")
                             else -> {
                                 Note(when (sort) {
                                     ForumSort.MINE -> "Discussions you take part in are collected here."
@@ -129,6 +139,16 @@ internal fun ForumScreen(state: ForumState, list: LazyListState, panel: Dp, acti
     }
 }
 
+/** Threads whose title, subject or author holds every word typed. */
+internal fun List<ForumThread>.matching(query: String): List<ForumThread> {
+    val words = StorySearch.wordsOf(query)
+    if (words.isEmpty()) return this
+    return filter { thread ->
+        val text = StorySearch.fold("${thread.title} ${thread.subjectTitle.orEmpty()} ${thread.name}")
+        words.all { it in text }
+    }
+}
+
 @Composable
 internal fun ThreadRow(thread: ForumThread, showSubject: Boolean = true, onClick: () -> Unit) {
     val c = Brief.colors
@@ -137,7 +157,7 @@ internal fun ThreadRow(thread: ForumThread, showSubject: Boolean = true, onClick
             MemberFace(thread.author)
             Spacer(Modifier.width(Space.m))
             Column(Modifier.weight(1f)) {
-                Text(thread.title, style = Brief.type.rowTitle, color = c.ink)
+                MarkedText(AnnotatedString(thread.title), null, Brief.type.rowTitle, c.ink)
                 Spacer(Modifier.height(Space.xxs))
                 val subject = when {
                     !showSubject -> null
@@ -148,7 +168,7 @@ internal fun ThreadRow(thread: ForumThread, showSubject: Boolean = true, onClick
             }
             if (thread.replies > 0) {
                 val spoken = if (thread.replies == 1) "1 reply" else "${thread.replies} replies"
-                Row(Modifier.padding(start = Space.m).semantics(mergeDescendants = true) { contentDescription = spoken },
+                Row(Modifier.align(Alignment.Top).padding(start = Space.m).semantics(mergeDescendants = true) { contentDescription = spoken },
                     verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.ChatBubbleOutline, null, Modifier.size(Space.gutter), tint = c.inkMuted)
                     Text("${thread.replies}", style = Brief.type.meta, color = c.inkMuted, modifier = Modifier.padding(start = Space.xs))

@@ -81,7 +81,7 @@ internal fun EntryPage(
             index == null -> item { Note("Opening…") }
             entity != null -> {
                 item("head") { Heading(entity.name, entity.type, entity.about) {
-                    LogoMark(entity.logo, entity.name, Measure.markLarge, round = entity.kind == EntityKind.PERSON) } }
+                    EntityMark(entity, Measure.markLarge) } }
                 items(entity.facts) { (label, value) -> FactRow(label, value) }
                 if (entity.kind == EntityKind.COMPANY) {
                     val made = index.modelsBy(entity)
@@ -97,7 +97,7 @@ internal fun EntryPage(
                 val related = index.related(id)
                 if (related.isNotEmpty()) {
                     item("related") { PartHeading("Related") }
-                    items(related.take(8), key = { "related-" + it.id }) { EntityEntry(it, doors.entry) }
+                    items(related.take(8), key = { "related-" + it.id }) { EntityEntry(it, index, doors.entry) }
                 }
             }
             model != null -> modelPage(model, index, doors)
@@ -180,7 +180,7 @@ private fun LazyListScope.modelPage(model: ModelCard, index: DirectoryIndex, doo
     }
     index.makerOf(model)?.let { maker ->
         item("maker") { PartHeading("Made by") }
-        item("company") { EntityEntry(maker, doors.entry) }
+        item("company") { EntityEntry(maker, index, doors.entry) }
         val siblings = index.modelsBy(maker).filter { it.id != model.id }.take(4)
         if (siblings.isNotEmpty()) {
             item("siblings") { PartHeading("Also from ${maker.name}") }

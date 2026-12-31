@@ -206,7 +206,8 @@
    "lisa-su",
    "world-labs",
    "nvidia"
-  ]
+  ],
+  "logo": "amd"
  },
  {
   "id": "spacexsi",
@@ -705,7 +706,8 @@
   "aliases": [
    "PlayStation",
    "Sony Interactive Entertainment"
-  ]
+  ],
+  "logo": "sony"
  },
  {
   "id": "coreweave",
@@ -861,7 +863,7 @@
   "name": "Microsoft Copilot",
   "type": "Assistant",
   "about": "Microsoft's assistant for Windows, Edge and Office.",
-  "logo": "microsoft",
+  "logo": "copilot",
   "facts": [
    [
     "Launched",
@@ -978,7 +980,7 @@
   "name": "Google Docs",
   "type": "Writing",
   "about": "Google's word processor, with Gemini built in. The AI prompts can be turned off.",
-  "logo": "google",
+  "logo": "googledocs",
   "facts": [
    [
     "Launched",
@@ -1000,7 +1002,7 @@
   "name": "NotebookLM",
   "type": "Research helper",
   "about": "Answers only from the sources you give it, and can turn them into a spoken conversation.",
-  "logo": "google",
+  "logo": "notebooklm",
   "facts": [
    [
     "Launched",
@@ -1053,7 +1055,8 @@
     "Works on",
     "Web"
    ]
-  ]
+  ],
+  "logo": "midjourney"
  },
  {
   "id": "suno",
@@ -1066,7 +1069,8 @@
     "Works on",
     "Web, phone"
    ]
-  ]
+  ],
+  "logo": "suno"
  },
  {
   "id": "openrouter",
@@ -1105,7 +1109,8 @@
   "related": [
    "open-weights",
    "quantisation"
-  ]
+  ],
+  "logo": "ollama"
  },
  {
   "id": "hermes-agent",
@@ -1113,7 +1118,7 @@
   "name": "Hermes Agent",
   "type": "Personal agent",
   "about": "An open-source agent that lives on your own machine and works through chat apps.",
-  "logo": "nousresearch",
+  "logo": "hermesagent",
   "facts": [
    [
     "Launched",
@@ -1251,7 +1256,8 @@
   ],
   "related": [
    "amd"
-  ]
+  ],
+  "logo": "amd"
  },
  {
   "id": "satya-nadella",
@@ -1636,7 +1642,8 @@
   "related": [
    "rise",
    "national-library-of-sweden"
-  ]
+  ],
+  "logo": "flagse"
  },
  {
   "id": "national-library-of-sweden",
@@ -1657,7 +1664,8 @@
   "aliases": [
    "Kungliga biblioteket",
    "KBLab"
-  ]
+  ],
+  "logo": "flagse"
  },
  {
   "id": "rise",
@@ -1673,7 +1681,8 @@
   ],
   "related": [
    "ai-sweden"
-  ]
+  ],
+  "logo": "flagse"
  },
  {
   "id": "imy",
@@ -1693,7 +1702,8 @@
   ],
   "aliases": [
    "Integritetsskyddsmyndigheten"
-  ]
+  ],
+  "logo": "flagse"
  },
  {
   "id": "eu-ai-office",
@@ -1709,7 +1719,8 @@
   ],
   "related": [
    "eu-ai-act"
-  ]
+  ],
+  "logo": "flageu"
  },
  {
   "id": "nist",
@@ -1725,7 +1736,8 @@
   ],
   "related": [
    "benchmark"
-  ]
+  ],
+  "logo": "flagus"
  },
  {
   "id": "uk-aisi",
@@ -1746,7 +1758,8 @@
   "related": [
    "benchmark",
    "jailbreak"
-  ]
+  ],
+  "logo": "flaggb"
  },
  {
   "id": "epoch-ai",
@@ -1772,7 +1785,8 @@
   ],
   "related": [
    "yoshua-bengio"
-  ]
+  ],
+  "logo": "flagca"
  },
  {
   "id": "ai-now",
@@ -1874,7 +1888,8 @@
   "related": [
    "ai-agent",
    "anthropic"
-  ]
+  ],
+  "logo": "mcp"
  },
  {
   "id": "ai-agent",
@@ -2045,7 +2060,8 @@
   "related": [
    "imy",
    "eu-ai-act"
-  ]
+  ],
+  "logo": "flageu"
  },
  {
   "id": "eu-ai-act",
@@ -2062,7 +2078,8 @@
   "related": [
    "eu-ai-office",
    "gdpr"
-  ]
+  ],
+  "logo": "flageu"
  },
  {
   "id": "device-fingerprinting",

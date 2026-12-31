@@ -57,6 +57,15 @@ data class BriefColors(
     val accent: Color,
     val onAccent: Color,
     /** The fill behind breaking labels, flags and banners. Never used for anything else. */
+    /** The house red: the chosen tab and the one main button of a screen. */
+    val brand: Color,
+    val onBrand: Color,
+    /** The same red set as text on paper. */
+    val brandInk: Color,
+    /** The ground of a search field and of a concept's icon. */
+    val field: Color,
+    /** The filled part of a ranking bar. */
+    val bar: Color,
     val breaking: Color,
     val onBreaking: Color,
     /** Breaking red set as text on paper and cards: the kicker before a headline. */
@@ -86,6 +95,11 @@ internal val LightBrief = BriefColors(
     ribbonLabel = Color(0xFF2A66F5),
     accent = Color(0xFF151515),
     onAccent = Color(0xFFFFFFFF),
+    brand = Color(0xFFCB2F18),
+    onBrand = Color(0xFFFFFFFF),
+    brandInk = Color(0xFFC22A14),
+    field = Color(0xFFF4F6F9),
+    bar = Color(0xFFA3AEB9),
     breaking = Color(0xFFD7262E),
     onBreaking = Color(0xFFFFFFFF),
     breakingInk = Color(0xFFC41F27),
@@ -109,6 +123,11 @@ internal val DarkBrief = BriefColors(
     ribbonLabel = Color(0xFF2A66F5),
     accent = Color(0xFF7FA5FF),
     onAccent = Color(0xFF0B0D12),
+    brand = Color(0xFFCB2F18),
+    onBrand = Color(0xFFFFFFFF),
+    brandInk = Color(0xFFFF6B55),
+    field = Color(0xFF171B23),
+    bar = Color(0xFF6B7684),
     breaking = Color(0xFFD7262E),
     onBreaking = Color(0xFFFFFFFF),
     breakingInk = Color(0xFFFF4A52),
@@ -272,6 +291,8 @@ object Measure {
     val markLarge = 64.dp
     /** The picture at the start of a story row. */
     val thumb = 116.dp
+    /** The maker's logo in the line under a name. */
+    val markSmall = 14.dp
     /** The column every screen is centred in. */
     val page = 840.dp
     /** The widest a column of reading text gets, about 70 characters of body type. */
@@ -290,7 +311,7 @@ object ReaderScale {
 
 /**
  * Backgrounds and figures for the small pixel faces of forum members, picked by the member's id.
- * They never carry text.
+ * Only a person's initials are ever set on them.
  */
 object Faces {
     val backgrounds = listOf(Color(0xFFFFD9C2), Color(0xFFD6E4FF), Color(0xFFD9F2DC), Color(0xFFE9DFFF),
@@ -298,6 +319,8 @@ object Faces {
     val figures = listOf(Color(0xFF2A66F5), Color(0xFFE4572E), Color(0xFF2F9E4F), Color(0xFF5B3FA8),
         Color(0xFFB4232F), Color(0xFF0F7C86), Color(0xFF8A4B2A), Color(0xFF1E2A4A))
     val eye = Color(0xFFFFFFFF)
+    /** A person's initials on one of the backgrounds, in both themes. */
+    val initials = Color(0xFF1E2A4A)
 }
 
 /** Motion values shared by every screen. */
