@@ -53,6 +53,9 @@ def tap(needle):
     candidates = visible(needle)
     if not candidates:
         raise AssertionError('Cannot tap: ' + needle)
+    # The exact words win over a longer text that contains them.
+    exact = [n for n in candidates if needle in (n.get('text'), n.get('content-desc'))]
+    candidates = exact or candidates
     node = next((n for n in candidates if n.get('clickable') == 'true'), candidates[0])
     x1, y1, x2, y2 = map(int, re.findall(r'\d+', node.get('bounds')))
     adb('shell', 'input', 'tap', str((x1+x2)//2), str((y1+y2)//2))
