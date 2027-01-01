@@ -194,7 +194,8 @@
           "url": "https://agihunt.info/en/e/1a2ce709c708406ddc346e3a921"
         }
       ],
-      "mark": "grok"
+      "mark": "grok",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/dcc671d2a0a25eb66905d8f2de57ca33.mp3"
     },
     {
       "id": "2027-01-01-california-right-to-a-human",
@@ -382,7 +383,8 @@
           "text": "Baseline Labs: The AI Act's chatbot rule",
           "url": "https://baselinelabs.ai/blog/ai-act-article-50-website-chatbots"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/3f257708bf7eb20e90e5c064c608bc8e.mp3"
     },
     {
       "id": "2027-01-01-pangram-one-word-flip",
@@ -561,7 +563,8 @@
           "text": "Pangram: Technical report",
           "url": "https://arxiv.org/pdf/2402.14873"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/9f4a3f2a8f68e0b0604d3b40d8883ec4.mp3"
     },
     {
       "id": "2027-01-01-vinyl-record-iphone-camera",
@@ -736,7 +739,8 @@
           "text": "Lawrence Berkeley National Laboratory: The method behind IRENE",
           "url": "https://irene.lbl.gov/?p=45"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/dee9d7105c849b063762d71f4d6f277e.mp3"
     },
     {
       "id": "2026-12-31-gemini-code-stolen",
