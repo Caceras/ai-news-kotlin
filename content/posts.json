@@ -2,6 +2,743 @@
   "version": 1,
   "posts": [
     {
+      "id": "2027-01-01-grok-5-and-river-1",
+      "publishedAt": "2027-01-01T06:03:14Z",
+      "format": "RELEASE",
+      "title": "Grok 5 took 220,000 chips. The same day, four people released a giant of their own",
+      "summary": "Elon Musk's AI company ended 2026 within reach of the leaders. Hours apart, a start-up run by one of its former co-founders gave away a model that is larger on paper.",
+      "category": "PRODUCTS",
+      "author": "Volt",
+      "authorId": "volt",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-01-grok-5-and-river-1.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "spacexsi",
+        "grok",
+        "river-ai",
+        "model/grok-5",
+        "model/river-1-base",
+        "open-weights",
+        "mixture-of-experts",
+        "artificial-analysis"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Igor Babuschkin helped start the company that makes Grok and was its chief engineer. He left in August 2025. On the last day of 2026 his old company and his new one each released a giant."
+        },
+        {
+          "type": "paragraph",
+          "text": "SpaceXSI, the AI company inside Elon Musk's SpaceX, opened a test version of Grok 5. River AI, Babuschkin's start-up, put a model called River-1-Base on the internet for anyone to download. One was trained on about 220,000 chips. The other, River says, was built by a team of four in roughly 60 days."
+        },
+        {
+          "type": "heading",
+          "text": "Grok is back among the leaders"
+        },
+        {
+          "type": "paragraph",
+          "text": "The previous Grok trailed badly. Artificial Analysis, a firm that runs the same set of tests on every model, puts Grok 5 at 60 points on its Intelligence Index. That is about 25 points above Grok 4.7, the version from September."
+        },
+        {
+          "type": "paragraph",
+          "text": "Here is where that leaves it among the strongest models:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Claude Opus 5.6:** 65",
+            "**Claude Fable 5.2:** 62",
+            "**GPT-6.3 Astra:** 61",
+            "**Grok 5:** 60",
+            "**Gemini 4 Neon:** 59"
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "On one of the firm's tests it comes first. AA-Briefcase measures long office assignments, the sort where a model has to gather material and deliver a finished report or presentation. Artificial Analysis also measured how often Grok 5 makes up an answer instead of admitting it does not know. The result was 6 percent, among the lowest it has recorded."
+        },
+        {
+          "type": "heading",
+          "text": "Where it still loses"
+        },
+        {
+          "type": "paragraph",
+          "text": "SpaceXSI says no public model beats Grok 5 on engineering tests built from work at SpaceX and Tesla. Those tests were made by Musk's own companies, so treat that as a home game."
+        },
+        {
+          "type": "paragraph",
+          "text": "The company's own table is less flattering in other places. On a very hard exam of expert questions called HLE-Diamond, Grok 5 gets 60.2 percent and Claude Opus 5.6 gets 75.9. On a test of work in a computer's command line, Claude leads again, 73.7 to 67.7."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is also a shadow over the comparison. As we wrote yesterday, The New York Times has reported that earlier Grok models were trained in part on Claude's answers. Whether any of that lives on in Grok 5 is not known."
+        },
+        {
+          "type": "paragraph",
+          "text": "Price is the stronger argument. Grok 5 costs 2 dollars per million tokens in and 6 dollars per million out. A token is a piece of a word, and this is how developers are billed. SpaceXSI says one task in a coding test costs 4.27 dollars with Grok 5 and 15.62 with Claude Opus 5.6."
+        },
+        {
+          "type": "heading",
+          "text": "Four people and 7.5 million dollars"
+        },
+        {
+          "type": "paragraph",
+          "text": "River-1-Base has 2.66 trillion parameters, the adjustable numbers that hold what a model has learned. Grok 5 has 1.8 trillion. Bigger does not mean better, and River's model uses a trick to stay affordable: it is split into many small specialists, and only about 2 percent of it wakes up for each word."
+        },
+        {
+          "type": "paragraph",
+          "text": "River says the training used 2,304 chips for a total of 1.38 million chip hours. At normal rental prices that comes to about 7.5 million dollars."
+        },
+        {
+          "type": "paragraph",
+          "text": "SpaceXSI's announcement gives no training cost for Grok 5, but it says the work ran for 11 days on those 220,000 chips. Our own arithmetic puts that at up to 58 million chip hours, around 40 times as many as River used. The comparison is rough. It leaves out salaries, failed experiments and everything done to a model after the first round of training."
+        },
+        {
+          "type": "heading",
+          "text": "Why River's model can't chat with you yet"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is the catch. River-1-Base is a base model. It has read an enormous amount of text and can continue a document, but nobody has taught it to answer questions or follow instructions. That second stage of schooling is what makes a chatbot, and River says it is still to come."
+        },
+        {
+          "type": "paragraph",
+          "text": "So the two releases are not rivals today. River compares its model with another base model, DeepSeek V4 Pro Base, and says it wins on coding and maths while using half as much training text. It also says it loses on trivia. All of those numbers are River's own, and independent testers have not confirmed them."
+        },
+        {
+          "type": "paragraph",
+          "text": "Running it at home is out of the question. The download is about 5 terabytes."
+        },
+        {
+          "type": "paragraph",
+          "text": "It is free to use commercially, with one unusual condition: anyone who builds on it and shares the result must put \"River\" in the name."
+        },
+        {
+          "type": "heading",
+          "text": "Why both are worth noticing"
+        },
+        {
+          "type": "paragraph",
+          "text": "Programmer and blogger Simon Willison, who follows nearly every model release, picked out something else. Both companies said how much computing they used, which he called unusual for leading labs."
+        },
+        {
+          "type": "paragraph",
+          "text": "It matters because the cost of training decides who gets to take part. If a handful of people can build a competitive foundation for the price of a few expensive houses, universities and smaller countries can think about doing it too. If it takes 220,000 chips, they can't."
+        },
+        {
+          "type": "paragraph",
+          "text": "River's claim deserves some suspicion until others have tested it. Four people built the model, but they did so with advanced hardware and a founder who has years of experience from the big labs."
+        },
+        {
+          "type": "heading",
+          "text": "Can you try them?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Grok 5 is a closed test. You can apply at grok.com. Subscribers to the 200-dollar-a-month Ultra plan already have it, according to 9to5Mac, cited by SiliconANGLE. There is no date for everyone else. Early testers praise how it writes and how it builds games and 3D scenes, though most of that is personal impressions."
+        },
+        {
+          "type": "paragraph",
+          "text": "SpaceXSI has promised a fuller safety report, known as a model card, but had not published it when the test opened."
+        },
+        {
+          "type": "paragraph",
+          "text": "River-1-Base is on Hugging Face now, for those with a data centre to spare. The version worth waiting for is the one that has learned to talk."
+        },
+        {
+          "type": "paragraph",
+          "text": "Disclosure: AI Brief is written with Claude, which is made by Anthropic."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "SpaceXSI: Introducing Grok 5",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "type": "link",
+          "text": "Artificial Analysis: Independent tests of Grok 5",
+          "url": "https://artificialanalysis.ai/articles/grok-5"
+        },
+        {
+          "type": "link",
+          "text": "SiliconANGLE: Where Grok 5 leads and where it does not",
+          "url": "https://siliconangle.com/2026/12/31/spacexsi-opens-grok-5-beta-claiming-top-results-on-spacex-and-tesla-engineering-tests/"
+        },
+        {
+          "type": "link",
+          "text": "River AI: Introducing River-1-Base",
+          "url": "https://river.ai/river-1-base"
+        },
+        {
+          "type": "link",
+          "text": "Hugging Face: The model and its files",
+          "url": "https://huggingface.co/riverai-org/River-1-Base"
+        },
+        {
+          "type": "link",
+          "text": "OfficeChai: Babuschkin's background and River's figures",
+          "url": "https://officechai.com/ai/former-xai-cofounder-igor-babuschkins-river-ai-releases-2-66-trillion-parameter-open-model-built-by-4-people-in-60-days-says-it-beats-deepseek-v4-pro-base/"
+        },
+        {
+          "type": "link",
+          "text": "Simon Willison: Grok 5 and River-1-Base",
+          "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/"
+        },
+        {
+          "type": "link",
+          "text": "AGI Hunt: What early testers say",
+          "url": "https://agihunt.info/en/e/1a2ce709c708406ddc346e3a921"
+        }
+      ],
+      "mark": "grok"
+    },
+    {
+      "id": "2027-01-01-california-right-to-a-human",
+      "publishedAt": "2027-01-01T06:02:14Z",
+      "format": "NEWS",
+      "title": "Stuck with a chatbot? In California, big companies now have 15 minutes to find you a human",
+      "summary": "A law that starts today gives customers of the largest companies a way past the bot. Spain introduced a stricter version four days ago.",
+      "category": "POLICY",
+      "author": "Quill",
+      "authorId": "quill",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-01-california-right-to-a-human.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "california-ab-1609",
+        "ai-agent",
+        "ai-and-jobs",
+        "eu-ai-act"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "You type \"speak to a person\". The chatbot apologises, offers three articles you have already read and asks whether that solved your problem. From today, the biggest companies serving California have to give you a better answer."
+        },
+        {
+          "type": "paragraph",
+          "text": "The law is called AB 1609, and its supporters named it the Right to Human Customer Service Act. The governor approved it on September 28, and it takes effect on January 1, 2027."
+        },
+        {
+          "type": "heading",
+          "text": "What you can now ask for"
+        },
+        {
+          "type": "paragraph",
+          "text": "The law covers companies with more than 500 million dollars a year in revenue across the United States, when they serve people who live in California. During business hours, those companies must offer a simple way to ask for a human in every support channel, including inside the chatbot and on the phone."
+        },
+        {
+          "type": "paragraph",
+          "text": "Once you ask, the company has two choices:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "Connect you to a person within 15 minutes.",
+            "Give you a specific time, within one business day, when a person will call or connect."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "It does not stop when somebody picks up. After that, the company must try to avoid leaving you on hold for more than 15 minutes at a time, or more than one hour in total. That limit includes being passed from one department to the next."
+        },
+        {
+          "type": "paragraph",
+          "text": "Companies that have a support line also have to show the number clearly on their website. Hiding it at the bottom of a help page is over."
+        },
+        {
+          "type": "heading",
+          "text": "The bot has to say it is a bot"
+        },
+        {
+          "type": "paragraph",
+          "text": "A company covered by the law may no longer claim that its chatbot is human. If a reasonable person could be fooled, it has to say clearly that it is a machine, and say so in the same place where the conversation happens."
+        },
+        {
+          "type": "heading",
+          "text": "The small print"
+        },
+        {
+          "type": "paragraph",
+          "text": "There is a lot of it, and some of it will disappoint people."
+        },
+        {
+          "type": "paragraph",
+          "text": "The time limits are a duty to try. The law asks for a \"good faith\" effort, and a company that follows reasonable industry standards has done enough. Power cuts, IT failures and other emergencies are excused."
+        },
+        {
+          "type": "paragraph",
+          "text": "You cannot sue. Only public prosecutors can bring a case, with fines of up to 5,000 dollars for a first violation and 10,000 for each one after that. For a company with half a billion in sales, a single fine is small change. The pressure comes from the possibility of many."
+        },
+        {
+          "type": "paragraph",
+          "text": "Hospitals are exempt when the subject is your care or your bill. So are credit reporting agencies, and phone and water companies that follow their own state rules. Email, web forms and voicemail are outside the 15-minute rule. A company with no phone line today does not have to open one, as long as there is another quick way to reach a person."
+        },
+        {
+          "type": "heading",
+          "text": "Who wanted it, and who did not"
+        },
+        {
+          "type": "paragraph",
+          "text": "The bill was written by Rick Chavez Zbur, a Democrat from Hollywood. Its sponsor was a trade union, the Communication Workers of America, which organises customer service workers. That is worth knowing. For shoppers this is a law about patience. For the union it is also a law about jobs that chatbots are taking over."
+        },
+        {
+          "type": "paragraph",
+          "text": "Supporters told lawmakers that bots handle simple questions well and then go in circles when the problem is complicated, which can hurt when it concerns your health or your job."
+        },
+        {
+          "type": "paragraph",
+          "text": "The other side included the state's Chamber of Commerce, banks, insurers and tech companies. They warned that a stopwatch would push agents to hurry and that customers would end up paying for it."
+        },
+        {
+          "type": "paragraph",
+          "text": "They got a good part of what they wanted. In the spring the bill limited each wait to five minutes and the total to ten, and it would have required a phone line. The final version allows three times as long per wait and six times as long in total, and the phone line requirement is gone."
+        },
+        {
+          "type": "heading",
+          "text": "Europe is already further along in places"
+        },
+        {
+          "type": "paragraph",
+          "text": "Since December 28, customers in Spain have had a tougher version. There, the law says 95 percent of requests for a human must be answered in under three minutes on average, and an automatic system can never be the only way to get help. It covers energy, water, transport, post and telecoms, as well as other companies above a certain size. The limit there is 50 million euros in sales or 250 employees, far lower than in California."
+        },
+        {
+          "type": "paragraph",
+          "text": "Across the EU, a rule in the AI Act has applied since August 2. AI systems that talk directly with people must let them know it is an AI, unless that is obvious. It says nothing about how fast you get a human, so in Sweden, for example, that is still up to the company unless other rules apply."
+        },
+        {
+          "type": "heading",
+          "text": "How to use it"
+        },
+        {
+          "type": "paragraph",
+          "text": "If you live in California and are stuck with a large company's bot:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Say it plainly.** \"I want to talk to a customer service agent\" is enough. The law accepts ordinary words and menu choices.",
+            "**Note the time.** The 15 minutes start when you ask.",
+            "**If nobody is free, ask for an appointment.** You should be given a specific time within one business day.",
+            "**Save the chat.** Since you can't sue, a complaint to the state's Attorney General is your main tool, and a screenshot helps."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Living elsewhere, it still costs nothing to ask. Large companies often run one support system for a whole country, and a way out built for Californians may turn up for others too. Nobody has promised that, and we don't yet know which companies will limit it to addresses in the state."
+        },
+        {
+          "type": "heading",
+          "text": "What to watch"
+        },
+        {
+          "type": "paragraph",
+          "text": "The real test is the first case. Until a prosecutor takes a company to court, nobody knows how much effort counts as good faith, or how many missed deadlines it takes before someone acts."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "California Legislature via LegiScan: The full text of AB 1609",
+          "url": "https://legiscan.com/CA/text/AB1609/id/3460800"
+        },
+        {
+          "type": "link",
+          "text": "California Senate: Analysis with supporters and opponents",
+          "url": "https://billtexts.s3.amazonaws.com/ca/ca-analysishttps-leginfo-legislature-ca-gov-faces-billAnalysisClient-xhtml-bill-id-202520260AB1609-ca-analysis-404104.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Rick Chavez Zbur: Why he wrote the bill",
+          "url": "https://zbur.asmdc.org/press-releases/20260529-zbur-bill-guaranteeing-access-human-customer-service-passes-assembly"
+        },
+        {
+          "type": "link",
+          "text": "CalChamber and others: The case against",
+          "url": "https://ccianet.org/wp-content/uploads/2026/04/CalChamber-Led-Coalition-Letter-on-CA-AB-1609.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Zendesk: When the law starts and what it asks of companies",
+          "url": "https://www.zendesk.com/blog/zendesk-insights/expertise/what-california-s-ab-1609-means-for-ai-and-service/"
+        },
+        {
+          "type": "link",
+          "text": "BOE: Spain's customer service law (in Spanish)",
+          "url": "https://boe.es/buscar/pdf/2025/BOE-A-2025-26698-consolidado.pdf"
+        },
+        {
+          "type": "link",
+          "text": "El Independiente: What changed in Spain on December 28 (in Spanish)",
+          "url": "https://www.elindependiente.com/sociedad/2026/12/28/adios-esperas-atencion-cliente-cambios-entran-hoy/"
+        },
+        {
+          "type": "link",
+          "text": "Baseline Labs: The AI Act's chatbot rule",
+          "url": "https://baselinelabs.ai/blog/ai-act-article-50-website-chatbots"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-pangram-one-word-flip",
+      "publishedAt": "2027-01-01T06:01:14Z",
+      "format": "NEWS",
+      "title": "Swap one word and this AI detector goes from 100% AI to 100% human",
+      "summary": "Pangram is one of the best-known tools for spotting machine-written text. A user changed a single name in a short post and got the opposite verdict. Here is what to do if a detector points at you.",
+      "category": "PRODUCTS",
+      "author": "Fika",
+      "authorId": "fika",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-01-pangram-one-word-flip.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "pangram",
+        "ai-detector",
+        "anthropic",
+        "claude"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The text was 206 words long, and the detector was certain. One hundred percent written by AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "Then somebody changed the word \"Claude\" to \"Chrome\" in the two places where it appeared. Nothing else. The same detector was certain again. One hundred percent written by a human."
+        },
+        {
+          "type": "heading",
+          "text": "The apology that started it"
+        },
+        {
+          "type": "paragraph",
+          "text": "The text was an apology. Addy Osmani, who works at Anthropic, posted it on December 29 after the company was caught collecting technical details about its users' computers without telling them. We wrote about that yesterday."
+        },
+        {
+          "type": "paragraph",
+          "text": "Readers ran his post through Pangram, a popular tool for finding AI-written text, and got the worst possible score. An AI company saying sorry with a text from its own AI would have been a good joke. Osmani said it was wrong. By his account he spent several hours on the text, six colleagues helped edit it, and there is an edit history to show for it. His team had even run the text through Pangram before posting and knew it would probably be flagged."
+        },
+        {
+          "type": "paragraph",
+          "text": "GPTZero, a competing detector, called the same text fully human."
+        },
+        {
+          "type": "heading",
+          "text": "What happened when one user started poking"
+        },
+        {
+          "type": "paragraph",
+          "text": "An X user who goes by alice had doubted him, and decided to test the tool. According to The Decoder and others who reported on her posts, this is what she found:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**\"Claude\" changed to \"Chrome\":** from fully AI to fully human.",
+            "**\"Chrome\" changed to \"ChatGPT\":** back to fully AI.",
+            "**\"Fingerprinting\" changed to \"tracking\":** the verdict flipped.",
+            "**\"Developer\" changed to \"user\":** flipped again.",
+            "**One comma removed:** flipped again."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "She also tried a blog post from 2017, years before ChatGPT existed. Pangram rated it 46 percent AI. Without one of its commas it became 100 percent human."
+        },
+        {
+          "type": "paragraph",
+          "text": "These are one person's tests. We have not repeated them, and we don't know how often this happens or whether the same edits would work today."
+        },
+        {
+          "type": "heading",
+          "text": "What Pangram says"
+        },
+        {
+          "type": "paragraph",
+          "text": "Chief executive Max Spero did not argue. He thanked alice and apologised to Osmani."
+        },
+        {
+          "type": "paragraph",
+          "text": "He gave two explanations. Around 200 words is little to go on, and the tool is too blunt when a human text has been rewritten by several people. He also said that names such as Claude and ChatGPT are rare in the human texts Pangram has learned from. If you mostly meet a word in texts written by machines, you start to treat the word itself as evidence."
+        },
+        {
+          "type": "paragraph",
+          "text": "That may explain the names. It does not explain the comma."
+        },
+        {
+          "type": "heading",
+          "text": "It is still one of the best"
+        },
+        {
+          "type": "paragraph",
+          "text": "Here it would be easy to conclude that the tool is useless. The research says otherwise."
+        },
+        {
+          "type": "paragraph",
+          "text": "In 2025 two economists at the University of Chicago, Brian Jabarian and Alex Imas, tested four detectors on about 2,000 human texts and AI versions of them. Pangram came out on top, and hardly ever accused a human. Spero claims one false alarm in 10,000 when a text is written entirely by a person."
+        },
+        {
+          "type": "paragraph",
+          "text": "So how can both be true? The tests use clean cases: a text is either all human or all machine. Real life is messier. We write a draft, a colleague rewrites it, a program fixes the grammar. In Pangram's own test of such mixed texts, it recognised 65 percent of them as mixed. About 28 percent were passed as human and 7 percent were called entirely AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is also a difference between being right on average and being sure about you. A score of 100 percent looks like a measurement, like a thermometer. A result that turns around because of a comma tells you the needle was balancing on an edge, and the number did not show it."
+        },
+        {
+          "type": "heading",
+          "text": "Why it matters outside social media"
+        },
+        {
+          "type": "paragraph",
+          "text": "Pangram has become the tool people reach for. Substack has built it in, and the forum LessWrong uses it to filter posts. Earlier this year it marked almost all of a story that had won the Caine Prize, a major award for African writing, as AI. The prize committee later cleared the author, Simbarashe Kundizeza."
+        },
+        {
+          "type": "paragraph",
+          "text": "For him it was a public accusation. For a student it could be a failed course. Pangram itself wrote in a technical report that it strongly discourages using the tool as the only judge of cheating."
+        },
+        {
+          "type": "heading",
+          "text": "If a detector points at you"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Keep your versions.** Google Docs and Word save a history of your edits. Osmani turned to his.",
+            "**Ask which tool, and how long the text was.** A few paragraphs is thin evidence.",
+            "**Ask for a second tool.** If two disagree, as they did here, the score has little value.",
+            "**Offer to talk about the text.** People who wrote something can usually explain why it says what it says.",
+            "**Say how you used AI, if you did.** Spelling help and a finished chatbot text are different things."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "And if you are the one holding the score, try alice's trick before you accuse anyone. Change a name, remove a comma and run it again. If the answer flips, you don't have an answer."
+        },
+        {
+          "type": "paragraph",
+          "text": "Disclosure: AI Brief is written with Claude, which is made by Anthropic."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "The Decoder: One word flips Pangram's verdict",
+          "url": "https://the-decoder.com/changing-one-word-flips-ai-detector-pangrams-verdict-from-100-percent-ai-to-fully-human/"
+        },
+        {
+          "type": "link",
+          "text": "TokenPost: Pangram's chief executive apologises",
+          "url": "https://www.tokenpost.com/news/technology/84599"
+        },
+        {
+          "type": "link",
+          "text": "Lookonchain: The 2017 text and the comma",
+          "url": "https://www.lookonchain.com/feeds/88292"
+        },
+        {
+          "type": "link",
+          "text": "The Decoder: Pangram's error rates and mixed texts",
+          "url": "https://the-decoder.com/pangrams-own-ceo-says-people-trust-the-ai-detector-more-than-they-should/"
+        },
+        {
+          "type": "link",
+          "text": "TechCrunch: Who uses Pangram, and the Caine Prize case",
+          "url": "https://techcrunch.com/2026/12/06/pangram-ceo-says-we-should-not-pretend-its-ai-detector-is-infallible/"
+        },
+        {
+          "type": "link",
+          "text": "Chicago Booth Review: Do AI detectors work well enough to trust?",
+          "url": "https://www.chicagobooth.edu/review/2025/december/do-ai-detectors-work-well-enough-trust"
+        },
+        {
+          "type": "link",
+          "text": "Pangram: Technical report",
+          "url": "https://arxiv.org/pdf/2402.14873"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-01-vinyl-record-iphone-camera",
+      "publishedAt": "2027-01-01T06:00:14Z",
+      "format": "EXPLAINER",
+      "title": "A phone filmed a spinning record. Code written by AI turned the pictures into music",
+      "summary": "No needle touched the vinyl. A developer filmed the grooves with an iPhone and let GPT-6.3 Astra write the software that reads them. Here is how a picture can become a song.",
+      "category": "RESEARCH",
+      "author": "Moss",
+      "authorId": "moss",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-01-vinyl-record-iphone-camera.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "openai",
+        "model/gpt-6.3-astra",
+        "vibe-coding"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Put a record under a strong lamp and look closely. The groove is not smooth. It wobbles from side to side, and the wobble is the music. A needle feels it. Matt Beton, a developer, wondered whether a phone could simply look at it."
+        },
+        {
+          "type": "paragraph",
+          "text": "On December 21 he posted the result: a recognisable snippet of a Bruno Mars record, recovered from a video of the spinning vinyl. No needle had touched it. Within days the clip had been seen almost four million times."
+        },
+        {
+          "type": "heading",
+          "text": "What was in the room"
+        },
+        {
+          "type": "paragraph",
+          "text": "The equipment list is short. An iPhone 17 Pro Max, a bright LED light, a turntable and a copy of the album 24K Magic."
+        },
+        {
+          "type": "paragraph",
+          "text": "Beton held the phone's ultrawide camera about 25 millimetres above the record and filmed in 4K, 60 pictures a second. Each picture was exposed for one eight-thousandth of a second, to freeze the motion. The material he has published is about 66 seconds of film, or 3,936 pictures. In that time the record goes round some 36 times."
+        },
+        {
+          "type": "heading",
+          "text": "How a picture becomes a sound"
+        },
+        {
+          "type": "paragraph",
+          "text": "Sound is movement back and forth. On this record, when a singer hits a note, the groove swings back and forth at the same pace. If you can measure exactly where the groove is at every point along its path, you have the sound."
+        },
+        {
+          "type": "paragraph",
+          "text": "The software does it in steps:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Straighten.** Grooves are curved, so each picture is bent until they run in straight lines.",
+            "**Measure.** For every row of pixels, it finds the middle of the groove. One row gives one tiny slice of sound.",
+            "**Join.** Pictures are laid edge to edge until a whole turn of the record becomes one strip, about 38,000 pixels long.",
+            "**Average.** The same bit of groove was filmed on turn after turn. Putting the pictures together cancels much of the camera's noise.",
+            "**Clean.** The film is split into two halves that are processed separately. What differs between them is mostly noise and can be turned down."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Last comes a correction that every record player makes. Records are cut with weak bass and strong treble, and the balance has to be restored."
+        },
+        {
+          "type": "heading",
+          "text": "The hard part is smaller than a hair"
+        },
+        {
+          "type": "paragraph",
+          "text": "Neighbouring grooves lie about 0.12 millimetres apart. In Beton's pictures that is around ten pixels. The wobble inside the groove is smaller still, so a whole pixel is too coarse a ruler."
+        },
+        {
+          "type": "paragraph",
+          "text": "That sounds impossible, but there is a way around it. The software looks at how the brightness rises and falls across the whole groove and fits a smooth curve to it. The top of the curve can land between two pixels. It is a bit like judging where the middle of a blurry streetlight is. You can do that quite well even though you never see a sharp edge."
+        },
+        {
+          "type": "heading",
+          "text": "What the AI did, and did not do"
+        },
+        {
+          "type": "paragraph",
+          "text": "The AI did not listen to the record, and it did not make up the music. This is worth being clear about, since there are plenty of AI tools that generate songs."
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenAI's GPT-6.3 Astra wrote the program, working through the company's coding tool Codex. Beton came up with the idea, did the filming and set up the experiment. He describes what the model handled as \"fiddly math\", and says it would almost certainly have been out of reach by hand."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the page where the files are shared there is an honest warning. The script that plays the record was written by an AI, and no human has checked or tidied it."
+        },
+        {
+          "type": "heading",
+          "text": "How good does it sound?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Good enough to recognise, and a long way from good. The method catches about 21,000 slices of sound a second. A CD has 44,100. In practice the highest sounds, such as the shimmer of a cymbal, are missing, and there is hiss from the camera."
+        },
+        {
+          "type": "paragraph",
+          "text": "The published version is in mono. A record normally carries two channels, one in each wall of the groove, and this method follows a single line."
+        },
+        {
+          "type": "paragraph",
+          "text": "It also cannot play an album. Only the middle of the picture is sharp, which covers around 50 grooves, or a minute and a half of music. One person on Hacker News who tried a simpler version with an ordinary lens said it was not great."
+        },
+        {
+          "type": "paragraph",
+          "text": "Beton thinks sharper still photos and a slower turntable would help."
+        },
+        {
+          "type": "heading",
+          "text": "The machine that did it first"
+        },
+        {
+          "type": "paragraph",
+          "text": "Seeing sound in a record is an older idea than the iPhone. In the early 2000s the physicist Carl Haber and his colleagues at Lawrence Berkeley National Laboratory in California borrowed methods from particle physics, where you also hunt for faint tracks in pictures. They built a scanner called IRENE, and the Library of Congress got its first one in 2006."
+        },
+        {
+          "type": "paragraph",
+          "text": "IRENE exists for recordings that no needle should go near: cracked discs, worn ones, even records in pieces that can be put together again on the screen. Its pixels are about a thousandth of a millimetre wide. By our arithmetic the phone's are roughly twelve times coarser."
+        },
+        {
+          "type": "paragraph",
+          "text": "So archives will not be swapping their scanners for a phone. What has changed is who can try. IRENE took specialists at a national laboratory. This took one person with a phone, a lamp and a model that could write the maths."
+        },
+        {
+          "type": "heading",
+          "text": "Want to try?"
+        },
+        {
+          "type": "paragraph",
+          "text": "The pictures and the code are open for anyone to download, although the page names no licence, and the blog post explains each step. You can start with Beton's own pictures, which come to about 5.6 gigabytes, and see whether you can improve the sound before you film anything yourself."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you have a turntable, a macro camera and a bright lamp, use a record you don't love. The method is gentle on the vinyl. Leaning over it with a phone in your hand is not."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "Matt Beton: Vinyl audio reconstruction from an iPhone camera",
+          "url": "https://mattbeton.com/blog/vinyl-reconstruction.html"
+        },
+        {
+          "type": "link",
+          "text": "Hugging Face: The pictures and the code",
+          "url": "https://huggingface.co/datasets/mattbeton/vinyl-reconstruction"
+        },
+        {
+          "type": "link",
+          "text": "The Next Web: The clip and the history behind it",
+          "url": "https://thenextweb.com/news/gpt-6-3-astra-vinyl-record-iphone-camera"
+        },
+        {
+          "type": "link",
+          "text": "XDA: Who did what",
+          "url": "https://www.xda-developers.com/someone-used-openai-gpt-6-3-astra-play-vinyl-record-without-turntable-using-just-phone-camera/"
+        },
+        {
+          "type": "link",
+          "text": "Library of Congress: How IRENE works",
+          "url": "https://blogs.loc.gov/loc/2007/06/good-night-irene-technology-of-dreams/"
+        },
+        {
+          "type": "link",
+          "text": "Lawrence Berkeley National Laboratory: The method behind IRENE",
+          "url": "https://irene.lbl.gov/?p=45"
+        }
+      ]
+    },
+    {
       "id": "2026-12-31-gemini-code-stolen",
       "publishedAt": "2026-12-31T01:24:55Z",
       "format": "NEWS",
@@ -5654,6 +6391,84 @@
         "about": "A signed record attached to a picture that shows how it was made and edited.",
         "related": [
           "deepfake"
+        ]
+      },
+      {
+        "id": "river-ai",
+        "kind": "company",
+        "name": "River AI",
+        "type": "AI lab",
+        "about": "Builds open-weight models and sells tools for training them further. It is run by Igor Babuschkin, a co-founder and former chief engineer of the company behind Grok.",
+        "facts": [
+          [
+            "Known for",
+            "River-1-Base"
+          ],
+          [
+            "Released",
+            "December 2026"
+          ]
+        ],
+        "related": [
+          "open-weights",
+          "spacexsi",
+          "mixture-of-experts"
+        ]
+      },
+      {
+        "id": "pangram",
+        "kind": "company",
+        "name": "Pangram",
+        "type": "AI text detector",
+        "about": "Makes a tool that judges whether a text was written by a person or an AI. It did best in a University of Chicago comparison, but its own chief executive says it is not infallible.",
+        "facts": [
+          [
+            "Chief executive",
+            "Max Spero"
+          ],
+          [
+            "Built into",
+            "Substack"
+          ]
+        ],
+        "related": [
+          "ai-detector"
+        ]
+      },
+      {
+        "id": "ai-detector",
+        "kind": "concept",
+        "name": "AI detector",
+        "type": "Guessing who wrote a text",
+        "about": "Software that looks for patterns typical of AI writing and gives a score. The score is an estimate, so it cannot prove on its own who wrote something.",
+        "related": [
+          "pangram",
+          "content-credentials"
+        ]
+      },
+      {
+        "id": "california-ab-1609",
+        "kind": "concept",
+        "name": "California AB 1609",
+        "type": "The right to a human",
+        "about": "A California law that makes the largest companies offer a human when a customer asks for one. Chatbots may not pretend to be people.",
+        "facts": [
+          [
+            "In force",
+            "January 2027"
+          ],
+          [
+            "Applies to",
+            "Companies over 500 million dollars in revenue"
+          ],
+          [
+            "Time limit",
+            "15 minutes or a booked time"
+          ]
+        ],
+        "related": [
+          "ai-agent",
+          "ai-and-jobs"
         ]
       }
     ],

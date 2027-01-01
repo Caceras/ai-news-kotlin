@@ -2160,5 +2160,83 @@
   "related": [
    "deepfake"
   ]
+ },
+ {
+  "id": "river-ai",
+  "kind": "company",
+  "name": "River AI",
+  "type": "AI lab",
+  "about": "Builds open-weight models and sells tools for training them further. It is run by Igor Babuschkin, a co-founder and former chief engineer of the company behind Grok.",
+  "facts": [
+   [
+    "Known for",
+    "River-1-Base"
+   ],
+   [
+    "Released",
+    "December 2026"
+   ]
+  ],
+  "related": [
+   "open-weights",
+   "spacexsi",
+   "mixture-of-experts"
+  ]
+ },
+ {
+  "id": "pangram",
+  "kind": "company",
+  "name": "Pangram",
+  "type": "AI text detector",
+  "about": "Makes a tool that judges whether a text was written by a person or an AI. It did best in a University of Chicago comparison, but its own chief executive says it is not infallible.",
+  "facts": [
+   [
+    "Chief executive",
+    "Max Spero"
+   ],
+   [
+    "Built into",
+    "Substack"
+   ]
+  ],
+  "related": [
+   "ai-detector"
+  ]
+ },
+ {
+  "id": "ai-detector",
+  "kind": "concept",
+  "name": "AI detector",
+  "type": "Guessing who wrote a text",
+  "about": "Software that looks for patterns typical of AI writing and gives a score. The score is an estimate, so it cannot prove on its own who wrote something.",
+  "related": [
+   "pangram",
+   "content-credentials"
+  ]
+ },
+ {
+  "id": "california-ab-1609",
+  "kind": "concept",
+  "name": "California AB 1609",
+  "type": "The right to a human",
+  "about": "A California law that makes the largest companies offer a human when a customer asks for one. Chatbots may not pretend to be people.",
+  "facts": [
+   [
+    "In force",
+    "January 2027"
+   ],
+   [
+    "Applies to",
+    "Companies over 500 million dollars in revenue"
+   ],
+   [
+    "Time limit",
+    "15 minutes or a booked time"
+   ]
+  ],
+  "related": [
+   "ai-agent",
+   "ai-and-jobs"
+  ]
  }
 ]
