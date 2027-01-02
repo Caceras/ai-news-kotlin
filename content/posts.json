@@ -169,7 +169,8 @@
           "text": "Daniel Tan on LessWrong: Positive steps but not a panacea",
           "url": "https://www.lesswrong.com/posts/y5CocyC4KYfk6y3q8/my-notes-on-china-s-ai-draft-bill-positive-steps-but-not-a"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/366b31688eb07f30cd55c2ba88f2dcf7.mp3"
     },
     {
       "id": "2027-01-02-claude-chatgpt-sent-too-much",
@@ -357,7 +358,8 @@
           "url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/"
         }
       ],
-      "mark": "claude"
+      "mark": "claude",
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/49a4dd61e553530b155d45f663309b8e.mp3"
     },
     {
       "id": "2027-01-02-alpha-school-london",
@@ -542,7 +544,8 @@
           "text": "Taylor Tailored: What parents in London should ask",
           "url": "https://www.taylortailored.co.uk/uk-news/alpha-school-london-ai-school-no-teachers-no-building-registration-what-parents-should-ask"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/8337ec16d7b780bbdc3b3392c9b53313.mp3"
     },
     {
       "id": "2027-01-02-plaud-recordings-break-in",
@@ -728,7 +731,8 @@
           "text": "Plaud: How Private Cloud Sync works",
           "url": "https://support.plaud.ai/hc/en-us/articles/50835508850841-Private-Cloud-Sync"
         }
-      ]
+      ],
+      "audioUrl": "https://github.com/Caceras/ai-news-kotlin/releases/download/audio-2027-01/34fea8dc78d5d71ded8faeec3f369a79.mp3"
     },
     {
       "id": "2027-01-01-grok-5-and-river-1",
