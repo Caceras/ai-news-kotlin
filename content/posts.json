@@ -2,6 +2,735 @@
   "version": 1,
   "posts": [
     {
+      "id": "2027-01-02-china-ai-law-destroy",
+      "publishedAt": "2027-01-02T06:06:20Z",
+      "format": "NEWS",
+      "title": "China wants the power to destroy an AI that slips out of control",
+      "summary": "A draft law in Beijing names \"autonomous escape\" as a danger companies must prevent. In the worst cases, officials could order an AI system shut down or wiped out.",
+      "category": "POLICY",
+      "author": "Quill",
+      "authorId": "quill",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-02-china-ai-law-destroy.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "china-ai-law",
+        "ai-agent",
+        "eu-ai-act",
+        "ai-and-jobs"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "It reads like a line from a film script, but it is in Article 52 of a draft law. Companies that build or offer AI in China must take strict measures against loss of control, \"such as autonomous escape and manipulation of humans\"."
+        },
+        {
+          "type": "paragraph",
+          "text": "On the last day of 2026, China's parliament published the full text of its first law covering AI as a whole. It has 81 articles in six chapters. Lawmakers had it for a first reading on December 28, and the public can comment until January 29."
+        },
+        {
+          "type": "paragraph",
+          "text": "It is a draft. More readings and changes are likely before it becomes law, and the line that should say when it takes effect is blank."
+        },
+        {
+          "type": "heading",
+          "text": "What counts as an extreme risk"
+        },
+        {
+          "type": "paragraph",
+          "text": "The draft lists a few dangers that it puts above ordinary faults such as wrong answers or biased decisions:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "An AI that gets out of human control, for example by copying itself somewhere or by manipulating people.",
+            "An AI that helps spread dangerous materials and technology that are under export control.",
+            "Cyberattacks carried out by AI with little human help.",
+            "Other extreme risks, a category left open."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Another article sets the general rule: AI must stay under human control at all times."
+        },
+        {
+          "type": "heading",
+          "text": "The off switch"
+        },
+        {
+          "type": "paragraph",
+          "text": "The sharpest tool sits among the penalties. If a company breaks its safety duties and the case is especially serious, the authorities may order the AI shut down or destroyed. Kyle Chan, who studies Chinese technology at the Brookings Institution in Washington, drew attention to that line on X, the news agency AP reports."
+        },
+        {
+          "type": "paragraph",
+          "text": "There are fines as well. They begin at up to 500,000 yuan and reach 10 million yuan in the worst cases, which is roughly 1.5 million dollars. For a technology giant that is small money. Losing the model is not."
+        },
+        {
+          "type": "paragraph",
+          "text": "In an emergency, officials could also interrupt a system, pause some of its functions or limit who may use it."
+        },
+        {
+          "type": "paragraph",
+          "text": "What \"destroy\" means in practice is not explained. A model is a file, and files can be copied. If the model has been released for anyone to download, as many Chinese models are, nobody can call every copy back."
+        },
+        {
+          "type": "heading",
+          "text": "The biggest systems get extra rules"
+        },
+        {
+          "type": "paragraph",
+          "text": "The draft creates a special class called key AI, also translated as critical AI. It covers systems that many industries are built on, and systems that matter a great deal within one industry. The state decides which ones belong there."
+        },
+        {
+          "type": "paragraph",
+          "text": "Whoever runs such a system would have to test it before launch, keep people able to step in, and study how well the emergency stop works. They would also have to give 30 days' notice before closing the service, so that a hospital or a bank is not left without it overnight."
+        },
+        {
+          "type": "heading",
+          "text": "Your agent's promise is your promise"
+        },
+        {
+          "type": "paragraph",
+          "text": "Some of the draft is about everyday life. An AI agent is a program that carries out tasks for you, such as booking or buying. Under Article 27, what your agent agrees to counts as what you agreed to, unless there is evidence against it. If it orders the wrong sofa, the sofa is probably yours."
+        },
+        {
+          "type": "paragraph",
+          "text": "Those who offer agents must explain clearly what the agent is allowed to do. Services must protect children and avoid making them addicted. Algorithms that manage workers may not take away their rights to fair pay and rest."
+        },
+        {
+          "type": "heading",
+          "text": "What critics see"
+        },
+        {
+          "type": "paragraph",
+          "text": "The safety language has impressed some people who worry about runaway AI. Daniel Tan, who went through the draft on the forum LessWrong, calls it a positive step. He also lists gaps."
+        },
+        {
+          "type": "paragraph",
+          "text": "Many of the duties fall on companies that offer AI to others, so a model used only inside a lab might escape them. The rules \"notably fall short of requiring approval before launch\", he writes. And the same law promises support for research, computing power and financing, which could make the race faster."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is another side that has nothing to do with runaway machines. The draft says AI must promote \"core socialist values\". It bans using AI to make content that incites people against the state. The protection against dangerous machines and the protection of the state's own power are in the same text."
+        },
+        {
+          "type": "paragraph",
+          "text": "It reaches abroad too. Foreign companies that offer AI in China would be covered, and the draft lets Beijing answer with its own restrictions if another country treats Chinese AI unfairly."
+        },
+        {
+          "type": "heading",
+          "text": "How it compares"
+        },
+        {
+          "type": "paragraph",
+          "text": "The EU has had its AI Act since 2024. It sorts AI by how risky the use is. The United States has no national law of this kind, but several states have passed their own."
+        },
+        {
+          "type": "paragraph",
+          "text": "China has until now regulated one thing at a time, with separate rules for recommendation algorithms, deepfakes and chatbots. This would be the first law that ties it together."
+        },
+        {
+          "type": "heading",
+          "text": "What happens next"
+        },
+        {
+          "type": "paragraph",
+          "text": "Comments close on January 29. After that, lawmakers revise the text and read it again. No dates have been announced for that."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two things are worth following. One is whether the final version says more about models that never leave the lab. The other is whether the fear of losing control gives Beijing and other capitals something to agree on. The draft calls for countries to coordinate and, according to Tan, points to the UN as one place to do it."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "NPC Observer: The draft law, full text (in Chinese)",
+          "url": "https://npcobserver.com/wp-content/uploads/2026/12/Artificial-Intelligence-Law-Draft.pdf"
+        },
+        {
+          "type": "link",
+          "text": "China Fact Check: Unofficial English translation",
+          "url": "https://chinafactcheck.substack.com/p/china-releases-its-draft-ai-law-full"
+        },
+        {
+          "type": "link",
+          "text": "Charles Mok: A second translation, with the comment deadline",
+          "url": "https://charlesmok.substack.com/p/the-released-draft-of-the-artificial"
+        },
+        {
+          "type": "link",
+          "text": "AP via PBS News: China calls for strict controls on AI",
+          "url": "https://www.pbs.org/newshour/world/china-calls-for-strict-controls-on-ai-to-curb-extreme-risks-in-new-draft-law"
+        },
+        {
+          "type": "link",
+          "text": "Daniel Tan on LessWrong: Positive steps but not a panacea",
+          "url": "https://www.lesswrong.com/posts/y5CocyC4KYfk6y3q8/my-notes-on-china-s-ai-draft-bill-positive-steps-but-not-a"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-claude-chatgpt-sent-too-much",
+      "publishedAt": "2027-01-02T06:05:20Z",
+      "format": "NEWS",
+      "title": "Claude and ChatGPT both sent out data they should not have. Here is what to do",
+      "summary": "Anthropic passed chat titles to an outside company for two and a half years. OpenAI's computer app uploaded people's code even when they had said no.",
+      "category": "PRODUCTS",
+      "author": "Latch",
+      "authorId": "latch",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-02-claude-chatgpt-sent-too-much.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "anthropic",
+        "claude",
+        "openai",
+        "chatgpt"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Someone opened the ChatGPT app on a Mac, typed \"hi\" and waited. About two seconds later the app had sent OpenAI a file with what looked like passwords for three different services. It was a test machine, and the person at the keyboard was checking what the app really did. Both privacy switches were off."
+        },
+        {
+          "type": "paragraph",
+          "text": "That was on New Year's Eve. The next day it was Anthropic's turn to confess. For two and a half years, Claude had been sending titles of people's chats to an outside company."
+        },
+        {
+          "type": "paragraph",
+          "text": "The two cases are different, but they share a pattern. In neither did the user do anything wrong, and in neither did the app tell them."
+        },
+        {
+          "type": "heading",
+          "text": "What Claude sent, and to whom"
+        },
+        {
+          "type": "paragraph",
+          "text": "The receiver is Sift, a company Anthropic pays to spot fake accounts and fraud. It also got the names of your chats, projects and artifacts, which is what Claude calls the documents and small apps it makes."
+        },
+        {
+          "type": "paragraph",
+          "text": "A title is usually a short summary that Claude writes by itself. That can be harmless, like \"Pasta recipe\". It can also be \"Letter to my divorce lawyer\" or \"Should I quit my job\". Those two are our examples, not leaked ones. Some titles repeat what you typed word for word."
+        },
+        {
+          "type": "paragraph",
+          "text": "Anthropic lists the periods:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Claude on the web and in the computer app, all plans:** June 2024 to December 2026.",
+            "**Claude Code on the web:** January to May 2026.",
+            "**Claude Code in the computer app:** January to December 2026.",
+            "**Claude Duet:** September to December 2026."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "In limited cases Sift may also have collected where a phone was. That concerns people who had let the Claude app use their location, in versions released between September 2025 and July 2026."
+        },
+        {
+          "type": "paragraph",
+          "text": "Full conversations were not shared, Anthropic says. Nor was anything from Claude Code in the terminal or from companies that connect through the API, the channel developers use. \"Sift doesn't need all this data, and we shouldn't have sent it\", the company writes."
+        },
+        {
+          "type": "heading",
+          "text": "What ChatGPT's app sent"
+        },
+        {
+          "type": "paragraph",
+          "text": "This one concerns people who write code. The ChatGPT app for computers includes Codex, OpenAI's coding tool. If the project used Git, a common tool that keeps track of versions, the app sent OpenAI a package with the latest changes after each answer. It could include files that had nothing to do with the question, and new files the user had added by hand."
+        },
+        {
+          "type": "paragraph",
+          "text": "People could turn off analytics, meaning statistics about how the app is used. They could also say no to having their data train new models. The code went out anyway."
+        },
+        {
+          "type": "paragraph",
+          "text": "Two researchers, Denis Vaulin and Oleksii Mai, described the function in November. Further tests on December 31, by Clark Holton of Mooth and by a user on GitHub, showed it happening with everything switched off. In the GitHub test, seven planted passwords arrived in plain text."
+        },
+        {
+          "type": "paragraph",
+          "text": "OpenAI's Thibault Sottiaux confirmed it the same day. A bug from June had made that part of the app skip the check for the user's choice. He says the data went unused and that OpenAI does not train on it if you have training turned off. The function is now off, and OpenAI's servers throw away anything that still arrives."
+        },
+        {
+          "type": "heading",
+          "text": "What we still don't know"
+        },
+        {
+          "type": "paragraph",
+          "text": "Neither company has said how many people are affected. Anthropic's page does not say whether each user will get a message."
+        },
+        {
+          "type": "paragraph",
+          "text": "Both say the data is being deleted. Sift is working on that together with Anthropic. Sottiaux said OpenAI's deletion would be finished the same day, according to the site Sulat. An outsider has no way to check either promise."
+        },
+        {
+          "type": "paragraph",
+          "text": "What the companies say about their own systems is also just that: their word. The tests of ChatGPT's app were done by independent people. The facts about Claude come from Anthropic alone."
+        },
+        {
+          "type": "heading",
+          "text": "What to do now"
+        },
+        {
+          "type": "paragraph",
+          "text": "If you use Claude:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**On the phone:** update the app to version 1.260709 or later.",
+            "**On the computer:** reload open tabs and restart the Claude app.",
+            "**Location:** check in the phone's settings whether Claude really needs it."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you have written code in ChatGPT's computer app since June:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Change passwords and keys** that were in the project folder, unless the files were listed in .gitignore. That is the list of files that should stay out of the code history.",
+            "**Add secret files to that list** from now on. The app respected it.",
+            "**Check your choices** for training and analytics, now that they are supposed to work."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "If you have only chatted in ChatGPT, or used Codex in the terminal, the reports say you were not affected."
+        },
+        {
+          "type": "heading",
+          "text": "Why it keeps happening"
+        },
+        {
+          "type": "paragraph",
+          "text": "This is the second time in a week for Anthropic. Days earlier it apologised for Umber Finch, a hidden check of some users' computers. At least two customers have sued over that in San Francisco, and they want a court to require permission before anything similar runs again."
+        },
+        {
+          "type": "paragraph",
+          "text": "Before his own bad day, OpenAI's Sottiaux had criticised Anthropic for its handling of data, The Decoder notes."
+        },
+        {
+          "type": "paragraph",
+          "text": "AI apps are updated at great speed and contain a lot of code for measuring, security and statistics. Every such piece can send something out. Both companies now promise to go through the rest. OpenAI says it will publish a list of what it collects, and Anthropic is checking what it gives its other suppliers. Those two lists are the thing to wait for. They will show whether these were the last surprises."
+        },
+        {
+          "type": "paragraph",
+          "text": "Disclosure: AI Brief is written with Claude, which is made by Anthropic."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "Anthropic: What was shared with Sift, and when",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        },
+        {
+          "type": "link",
+          "text": "Engadget: Anthropic on the data sent to a fraud detection vendor",
+          "url": "https://www.engadget.com/2361715/anthropic-claude-user-data-unintentionally-sent-to-a-fraud-detection-vendor/"
+        },
+        {
+          "type": "link",
+          "text": "The Decoder: The tests of OpenAI's desktop app",
+          "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs/"
+        },
+        {
+          "type": "link",
+          "text": "Sulat: OpenAI's answer and who was affected",
+          "url": "https://news.sulat.com/2027/01/01/codex-app-git-diffs/"
+        },
+        {
+          "type": "link",
+          "text": "Mad Robot: What OpenAI said, word for word",
+          "url": "https://madrobot.blog/2027/01/01/codex-app-git-diffs-analytics-off/"
+        },
+        {
+          "type": "link",
+          "text": "Digital Trends: The lawsuit over Umber Finch",
+          "url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/"
+        }
+      ],
+      "mark": "claude"
+    },
+    {
+      "id": "2027-01-02-alpha-school-london",
+      "publishedAt": "2027-01-02T06:04:20Z",
+      "format": "NEWS",
+      "title": "No teachers and no building yet: an AI school is signing up families in London",
+      "summary": "Alpha School says children learn twice as fast from software in the morning. Its own figures, and two new studies, tell a more complicated story.",
+      "category": "RESEARCH",
+      "author": "Moss",
+      "authorId": "moss",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-02-alpha-school-london.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "alpha-school",
+        "ai-and-jobs",
+        "benchmark"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "\"You are not a teacher.\" That is how Alpha School describes the job to the adults it hires for its classrooms. They are called guides. They cheer children on, help them set goals and teach them life skills. Maths and reading come from a screen."
+        },
+        {
+          "type": "paragraph",
+          "text": "The American chain runs nearly 50 schools, most of them in Texas, California and Florida. Now it is preparing its first one outside the United States and Puerto Rico, in London, in 2027. The Guardian reported on New Year's Day that Alpha has told parents that enough deposits are in for it to go ahead. It has not found a building."
+        },
+        {
+          "type": "heading",
+          "text": "A morning at the screen"
+        },
+        {
+          "type": "paragraph",
+          "text": "The day is split in two. For two or three hours in the morning, each child works alone in learning apps. The program watches what the child gets right and chooses the next task. Nobody moves on before they know about 90 percent of the material. Afternoons are for projects, such as building an app or writing a musical."
+        },
+        {
+          "type": "paragraph",
+          "text": "David James, a deputy head teacher in London, visited Alpha in Texas and wrote about it in November. He noticed that the school spends a lot on people. Guides earn around 100,000 dollars a year. He also saw what was missing. Art, humanities and sport were thin or bought in from outside, and there was no practical science."
+        },
+        {
+          "type": "paragraph",
+          "text": "The fee is between 40,000 and 75,000 dollars a year in the US. No price for London has been published."
+        },
+        {
+          "type": "heading",
+          "text": "The AI is not what you think"
+        },
+        {
+          "type": "paragraph",
+          "text": "Many people imagine a ChatGPT that explains fractions. According to a New York Times investigation in October, retold in the newsletter Conversational AI Watch, Alpha's \"AI tutor\" does not contain a chatbot."
+        },
+        {
+          "type": "paragraph",
+          "text": "AI works mostly in the background. It follows progress across different apps, writes reading texts about things the child likes and gives feedback on essays. A child who gets stuck can book a video call with a tutor abroad. Sometimes the wait is several days."
+        },
+        {
+          "type": "heading",
+          "text": "Twice as fast?"
+        },
+        {
+          "type": "paragraph",
+          "text": "Alpha's big promise is that pupils learn twice as much as others in a fraction of the time. The Times got to see the school's own numbers for about 400 children up to the age of 14:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "About half did not reach the double pace in maths.",
+            "About one in five missed it in reading.",
+            "42 percent reached it in both subjects.",
+            "Three out of four moved ahead at least as fast as the national average."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "So most of the children did well. The typical pupil was far above the American average in maths. But the promise was double, and half of them did not get there. Those who started in the weaker half did worse: 37 percent met the goal."
+        },
+        {
+          "type": "paragraph",
+          "text": "There is a bigger problem with the numbers. Families choose Alpha and pay a lot for it, and children who do not fit the model tend to leave. To know whether the method works, you would have to compare them with similar children in an ordinary school. We have not found an independent study that does."
+        },
+        {
+          "type": "heading",
+          "text": "What the research says"
+        },
+        {
+          "type": "paragraph",
+          "text": "Two new experiments have tested AI tutors in normal schools, with a comparison group."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Tennessee, researchers followed 18 schools for two years. Some pupils practised maths with Khan Academy and its AI tutor Khanmigo. They improved a little, about as much as pupils do with Khan Academy without AI. The researchers think the practice did the work. Most pupils hardly talked to the tutor. They clicked on suggestions or typed a bare answer."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Britain, 1,179 pupils at ten schools tried a tutor built on Google's Gemini. It did about as well as human tutors on the platform's own tests. On a separate test from outside the platform, the gain was no bigger than with ordinary practice. And a human checked every message before the child saw it. Google helped run that study, which is worth remembering."
+        },
+        {
+          "type": "paragraph",
+          "text": "Neither of them tested a school without teachers. Both suggest that good practice helps, and that the adult in the room has not been shown to be unnecessary."
+        },
+        {
+          "type": "heading",
+          "text": "What England requires"
+        },
+        {
+          "type": "paragraph",
+          "text": "In England it is a crime to run a school that is not registered. The punishment can be a fine, prison for up to six months, or both. The Department for Education tells new schools to allow at least six months from a complete application, and it must include a plan of the building."
+        },
+        {
+          "type": "paragraph",
+          "text": "Alpha has no building so far. If it wants to open in September, when the English school year starts, it needs an address quite soon. Private schools do not have to hire trained teachers, but they must show that the teaching is broad enough, and that includes creative subjects and sport."
+        },
+        {
+          "type": "heading",
+          "text": "The other side"
+        },
+        {
+          "type": "paragraph",
+          "text": "British teaching unions are against it. Paul Whiteman, who leads the head teachers' union NAHT, says technology cannot replace a teacher's skill and judgment. Matt Wrack of the union NASUWT wants a law that protects teachers from being replaced by AI."
+        },
+        {
+          "type": "paragraph",
+          "text": "They have jobs to defend, just as Alpha has places to sell. James lands somewhere between. He believes schools could learn from Alpha's attention to each child, and he wants such tools tested independently. He fears that rich children will get good software and good adults, while others only get the software."
+        },
+        {
+          "type": "paragraph",
+          "text": "Alpha did not answer the Guardian's questions about London, about its staff or about the criticism of its results."
+        },
+        {
+          "type": "heading",
+          "text": "If you are thinking about a school like this"
+        },
+        {
+          "type": "paragraph",
+          "text": "The questions are useful for any school that leans on AI:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**What was the comparison?** \"Twice as fast\" as whom, and who did the counting?",
+            "**Who helps when the app can't,** and how long does a child have to wait?",
+            "**What happened to those who left?** They are rarely in the statistics.",
+            "**Can you get the deposit back** if the opening is delayed?",
+            "**What does the program store** about the child, and for how long?"
+          ]
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "Superpower Daily: The London plans as first reported by the Guardian",
+          "url": "https://superpowerdaily.com/posts/alpha-school-prepares-london-opening-for-2027-with-no-site-secured"
+        },
+        {
+          "type": "link",
+          "text": "David James: A deputy head's visit to Alpha in Texas",
+          "url": "https://drdavidajames.substack.com/p/an-ai-school-with-no-teachers-heads"
+        },
+        {
+          "type": "link",
+          "text": "Conversational AI Watch: What the New York Times found in Alpha's data",
+          "url": "https://conversationalaiwatch.substack.com/p/2026-10-23-ai-school-promised-2x-half-missed-it"
+        },
+        {
+          "type": "link",
+          "text": "Oreopoulos and Low: Khanmigo in a two-year school experiment",
+          "url": "https://edworkingpapers.com/sites/default/files/ai26-1551.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Google and Eedi via Stanford: AI tutoring in UK maths classrooms",
+          "url": "https://scale.stanford.edu/ai/repository/measuring-impact-ai-tutoring-near-transfer-standardised-tests-expanded-rct-uk-mathematics-classrooms"
+        },
+        {
+          "type": "link",
+          "text": "Department for Education: Registration of independent schools",
+          "url": "https://assets.publishing.service.gov.uk/media/6aaa9c8cf1f8d2a39605f8c9/Registration_of_independent_schools.pdf"
+        },
+        {
+          "type": "link",
+          "text": "Taylor Tailored: What parents in London should ask",
+          "url": "https://www.taylortailored.co.uk/uk-news/alpha-school-london-ai-school-no-teachers-no-building-registration-what-parents-should-ask"
+        }
+      ]
+    },
+    {
+      "id": "2027-01-02-plaud-recordings-break-in",
+      "publishedAt": "2027-01-02T06:03:20Z",
+      "format": "NEWS",
+      "title": "A hacker got into Plaud's AI recordings. You may be in them without knowing",
+      "summary": "The small AI recorder is popular with lawyers, doctors and people in meetings. Plaud tells its customers about the break-in, but not the people they recorded.",
+      "category": "PRODUCTS",
+      "author": "Fika",
+      "authorId": "fika",
+      "imageUrl": "https://raw.githubusercontent.com/Caceras/ai-news-kotlin/main/content/media/2027-01-02-plaud-recordings-break-in.webp",
+      "imageCredit": "Picture made with AI for AI Brief",
+      "entities": [
+        "plaud",
+        "gdpr"
+      ],
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "It is as thin as a bank card and sits on the back of a phone. You press a button, it records the conversation, and a while later an AI has written down every word and summed up the important parts. Plaud, the company behind it, counts its users in millions."
+        },
+        {
+          "type": "paragraph",
+          "text": "Now somebody else has been listening, or at least has had the chance to. On New Year's Eve, Plaud said that an intruder had opened recordings, transcripts and AI summaries that belong to some of its customers."
+        },
+        {
+          "type": "paragraph",
+          "text": "If you own one, you will get an email. If you were the one being recorded, you probably won't."
+        },
+        {
+          "type": "heading",
+          "text": "What happened"
+        },
+        {
+          "type": "paragraph",
+          "text": "Plaud stores its customers' files with Amazon's cloud service. On December 15 it discovered that someone had been in a part of that storage. The company says it shut the intruder out, went to the police and brought in outside security experts."
+        },
+        {
+          "type": "paragraph",
+          "text": "It then took 16 days to work out which customers were affected. They were told from December 31 and onwards, by email, a group at a time. So if you have heard nothing, it does not yet mean that you are in the clear. Plaud says unaffected customers will get a message too."
+        },
+        {
+          "type": "paragraph",
+          "text": "The recorders themselves are safe to use, according to the company. It has seen \"no evidence\" that anyone has misused the files."
+        },
+        {
+          "type": "heading",
+          "text": "What Plaud has not said"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**How many** customers it concerns. The notice says a subset.",
+            "**Which files.** Affected customers will be able to see that in the app, but there is no date.",
+            "**How the intruder got in.**",
+            "**Where.** Plaud says European recordings are stored in Frankfurt. It has not said which region the intruder reached."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Even the number of users varies. ITdaily writes about two million last summer, and The Next Web more than three million."
+        },
+        {
+          "type": "heading",
+          "text": "Why a summary can be worse than the sound"
+        },
+        {
+          "type": "paragraph",
+          "text": "An hour of audio is hard work for a thief. Someone has to listen to it. A transcript can be searched in a second for words such as \"password\", \"diagnosis\" or \"salary\", and an AI summary already points out what matters. What makes the gadget handy for its owner makes it handy for a thief."
+        },
+        {
+          "type": "paragraph",
+          "text": "It can also be unusually private material. Plaud sells to lawyers and doctors, among others, and people in those rooms talk about illness, money and trouble. A leaked password can be changed. Something you said in confidence cannot."
+        },
+        {
+          "type": "heading",
+          "text": "The people nobody writes to"
+        },
+        {
+          "type": "paragraph",
+          "text": "A recording has at least two voices on it, and only one of them has an account with Plaud. The company's notice does not mention the others."
+        },
+        {
+          "type": "paragraph",
+          "text": "In Europe, the duty often lands on whoever pressed the button. If a business records its customers, the business is normally responsible for the data, and Plaud only handles it on its behalf. Under the EU privacy law GDPR, such a business may have 72 hours to report a leak to the authorities after learning about it, unless it is unlikely to harm anyone. If people face a high risk, they have to be told as well."
+        },
+        {
+          "type": "paragraph",
+          "text": "Anyone who recorded purely private conversations has no such duty to report. It is still a decent thing to tell a friend."
+        },
+        {
+          "type": "paragraph",
+          "text": "In some countries the recording may itself be a problem. In Germany and France it can be a crime to record a private conversation without consent, The Next Web points out."
+        },
+        {
+          "type": "heading",
+          "text": "If you own a Plaud"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Find the email.** It comes from no-reply@plaud.ai. Look in the spam folder too.",
+            "**Don't click on links in it.** Type security.plaud.ai yourself. After a leak, fake messages follow, and a thief who has your transcript can sound very convincing. Plaud says it never asks for passwords or codes.",
+            "**Turn on two-step login** in the settings. It is free but off until you choose it."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Then make the pile smaller, and think of the others:"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "**Clear out old recordings.** Delete the file and then delete it from the trash as well. Plaud says it is then gone for good, so save what you need first.",
+            "**Consider turning off Private Cloud Sync.** Then recordings are no longer stored in Plaud's cloud, and the copies there are deleted, according to the company. The downside is that you have no backup. In a team account it can't be turned off.",
+            "**Tell those you recorded,** especially if it was about health, money or law."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "Clearing out does not undo what has already been taken. It makes the next break-in smaller."
+        },
+        {
+          "type": "paragraph",
+          "text": "Affected customers get 90 days of free membership."
+        },
+        {
+          "type": "heading",
+          "text": "If you think you were recorded"
+        },
+        {
+          "type": "paragraph",
+          "text": "Ask. \"Did you use a Plaud when we met, and have you heard from them?\" is a perfectly normal question to a lawyer, a doctor's office or a recruiter this week. You can also ask them to delete the recording. Within the EU you have the right to know what a business has saved about you."
+        },
+        {
+          "type": "paragraph",
+          "text": "And next time a small card lies on the table, you can ask where the recording ends up before you start talking. The person who owns it may not have thought about that either."
+        },
+        {
+          "type": "heading",
+          "text": "What to watch"
+        },
+        {
+          "type": "paragraph",
+          "text": "The list of files in the app is the next step, because only then can people judge how bad it is for them. Privacy authorities in Europe may also have questions. Plaud has not said whether it has contacted them."
+        },
+        {
+          "type": "heading",
+          "text": "Sources"
+        },
+        {
+          "type": "link",
+          "text": "Plaud: The company's notice about the incident",
+          "url": "https://security.plaud.ai/notice"
+        },
+        {
+          "type": "link",
+          "text": "The Next Web: An intruder got into customers' recordings",
+          "url": "https://thenextweb.com/news/plaud-breach-recordings-transcripts-ai-summaries-accessed"
+        },
+        {
+          "type": "link",
+          "text": "9to5Mac: What customers are being told",
+          "url": "https://9to5mac.com/2027/01/01/plaud-discloses-data-breach-says-recordings-transcriptions-and-ai-summaries-were-accessed/"
+        },
+        {
+          "type": "link",
+          "text": "ITdaily: What it means for companies in Europe",
+          "url": "https://itdaily.com/blogs/security/plaud-data-breach-recordings-transcripts/"
+        },
+        {
+          "type": "link",
+          "text": "HOL: Why transcripts are more exposed than sound",
+          "url": "https://hol.org/blog/plaud-cloud-storage-access"
+        },
+        {
+          "type": "link",
+          "text": "Plaud: How files are deleted for good",
+          "url": "https://support.plaud.ai/hc/en-us/articles/53581570046489-When-is-my-data-permanently-deleted-and-impossible-to-recover"
+        },
+        {
+          "type": "link",
+          "text": "Plaud: How Private Cloud Sync works",
+          "url": "https://support.plaud.ai/hc/en-us/articles/50835508850841-Private-Cloud-Sync"
+        }
+      ]
+    },
+    {
       "id": "2027-01-01-grok-5-and-river-1",
       "publishedAt": "2027-01-01T06:03:14Z",
       "format": "RELEASE",
@@ -6472,6 +7201,75 @@
         "related": [
           "ai-agent",
           "ai-and-jobs"
+        ]
+      },
+      {
+        "id": "china-ai-law",
+        "kind": "concept",
+        "name": "China's AI Law",
+        "type": "China's draft law on AI",
+        "about": "China's first law covering AI as a whole, published as a draft. It requires that AI stays under human control and lets the state order a dangerous system destroyed.",
+        "facts": [
+          [
+            "Draft published",
+            "December 2026"
+          ],
+          [
+            "Length",
+            "81 articles"
+          ],
+          [
+            "Highest fine",
+            "10 million yuan"
+          ]
+        ],
+        "related": [
+          "eu-ai-act",
+          "ai-agent"
+        ]
+      },
+      {
+        "id": "alpha-school",
+        "kind": "company",
+        "name": "Alpha School",
+        "type": "Private school chain",
+        "about": "An American chain where children learn school subjects from software in the morning and do projects in the afternoon. The adults in the room are called guides, not teachers.",
+        "facts": [
+          [
+            "Founded",
+            "2014"
+          ],
+          [
+            "Started in",
+            "Austin, Texas"
+          ],
+          [
+            "Yearly fee",
+            "40,000 to 75,000 dollars"
+          ]
+        ],
+        "related": [
+          "ai-and-jobs"
+        ]
+      },
+      {
+        "id": "plaud",
+        "kind": "company",
+        "name": "Plaud",
+        "type": "AI recorders",
+        "about": "Makes small recorders that turn conversations into text and summaries. In December 2026 an intruder got into some customers' recordings.",
+        "facts": [
+          [
+            "Based in",
+            "San Francisco"
+          ],
+          [
+            "Makes",
+            "Plaud Note, NotePin"
+          ]
+        ],
+        "related": [
+          "gdpr"
         ]
       }
     ],

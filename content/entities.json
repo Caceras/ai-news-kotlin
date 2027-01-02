@@ -2238,5 +2238,74 @@
    "ai-agent",
    "ai-and-jobs"
   ]
+ },
+ {
+  "id": "china-ai-law",
+  "kind": "concept",
+  "name": "China's AI Law",
+  "type": "China's draft law on AI",
+  "about": "China's first law covering AI as a whole, published as a draft. It requires that AI stays under human control and lets the state order a dangerous system destroyed.",
+  "facts": [
+   [
+    "Draft published",
+    "December 2026"
+   ],
+   [
+    "Length",
+    "81 articles"
+   ],
+   [
+    "Highest fine",
+    "10 million yuan"
+   ]
+  ],
+  "related": [
+   "eu-ai-act",
+   "ai-agent"
+  ]
+ },
+ {
+  "id": "alpha-school",
+  "kind": "company",
+  "name": "Alpha School",
+  "type": "Private school chain",
+  "about": "An American chain where children learn school subjects from software in the morning and do projects in the afternoon. The adults in the room are called guides, not teachers.",
+  "facts": [
+   [
+    "Founded",
+    "2014"
+   ],
+   [
+    "Started in",
+    "Austin, Texas"
+   ],
+   [
+    "Yearly fee",
+    "40,000 to 75,000 dollars"
+   ]
+  ],
+  "related": [
+   "ai-and-jobs"
+  ]
+ },
+ {
+  "id": "plaud",
+  "kind": "company",
+  "name": "Plaud",
+  "type": "AI recorders",
+  "about": "Makes small recorders that turn conversations into text and summaries. In December 2026 an intruder got into some customers' recordings.",
+  "facts": [
+   [
+    "Based in",
+    "San Francisco"
+   ],
+   [
+    "Makes",
+    "Plaud Note, NotePin"
+   ]
+  ],
+  "related": [
+   "gdpr"
+  ]
  }
 ]
